@@ -59,7 +59,7 @@ flowchart LR
 | `third_party/<來源>/original` | 兩份外來原始快照、授權／告示與來源版本／雜湊 |
 | `integrations/<來源>/revit` | 實際編譯的兩份外來 C# 適配版 |
 | `server/src/integrations/<來源>` | 上游 MCP 工具 schema、統一 bridge 適配與 SQLite |
-| `private/revit`、`server/src/private` | 新增私人功能的獨立入口，已排除 Git |
+| `private/revit`、`server/src/private` | 新增私人功能的獨立入口，授權見 [自有功能聲明](private/LICENSE.md) |
 | `scripts` | 前置檢查、建置與產生部署套件 |
 | `docs` | 比較、架構規則、擴充教學及驗收流程 |
 | `artifacts/<year>` | 本機部署套件與 MCP 用戶端設定範例（不進版本控制） |

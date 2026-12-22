@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><UseWPF>false</UseWPF><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../revit/AutoBuild/JoinPairTransaction.cs" />
+    <Compile Include="../../revit/AutoBuild/AutoJoinCommand.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="../../revit/AutoBuild/CadWallJoinCommand.cs" Link="private/revit/AutoBuild/CadWallJoinCommand.cs" />
+    <Compile Include="../../revit/AutoBuild/Models/CadWallInfo.cs" Link="private/revit/AutoBuild/Models/CadWallInfo.cs" />
+    <Compile Include="../../revit/Common/ExtensionResult.cs" Link="private/revit/Common/ExtensionResult.cs" />
+  </ItemGroup>
+</Project>

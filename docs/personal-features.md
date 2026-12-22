@@ -70,7 +70,7 @@
 - 私人幾何／MCP 測試：`private/tests`。
 - 私人聲明：`private/LICENSE.md`，安裝套件會附 `personal-features/LICENSE.md`；原始碼標頭與 Commands DLL 的 AssemblyMetadata 亦標明 拓源數位科技 的權利聲明。
 
-上述私人來源目錄已排除 Git，請另做私人備份。內部 MSI 會包含編譯後的個人功能；「原始碼不進 Git」不代表編譯後的功能沒有進入安裝包。`OWNERSHIP.json` 記錄分類，既有兩份上游原始快照與授權保持不變。
+自有原始碼、測試與授權聲明由私人儲存庫追蹤。內部 MSI 包含編譯後功能，第三方授權保持不變。
 
 使用步驟：
 

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><UseWPF>false</UseWPF><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../../revit/AutoBuild/WallRegionGeometry.cs" Link="private/revit/AutoBuild/WallRegionGeometry.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../revit/AutoBuild/StructureDetector.cs" Link="private/revit/AutoBuild/StructureDetector.cs" />
+    <Compile Include="../../revit/AutoBuild/WallLayerDetector.cs" Link="private/revit/AutoBuild/WallLayerDetector.cs" />
+    <Compile Include="../../revit/AutoBuild/WallPairBuilder.cs" Link="private/revit/AutoBuild/WallPairBuilder.cs" />
+    <Compile Include="../../revit/AutoBuild/OpeningDetector.cs" Link="private/revit/AutoBuild/OpeningDetector.cs" />
+    <Compile Include="../../revit/AutoBuild/OpeningSelection.cs" Link="private/revit/AutoBuild/OpeningSelection.cs" />
+    <Compile Include="../../revit/AutoBuild/Models/CadWallInfo.cs" Link="private/revit/AutoBuild/Models/CadWallInfo.cs" />
+  </ItemGroup>
+</Project>

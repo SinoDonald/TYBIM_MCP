@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><UseWPF>false</UseWPF><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../revit/AutoBuild/CadWallTypeSelector.cs" Link="private/revit/AutoBuild/CadWallTypeSelector.cs" />
+    <Compile Include="../../revit/AutoBuild/CadWallFailureHandler.cs" Link="private/revit/AutoBuild/CadWallFailureHandler.cs" />
+    <Compile Include="../../revit/AutoBuild/CadWallPlacement.cs" Link="private/revit/AutoBuild/CadWallPlacement.cs" />
+  </ItemGroup>
+</Project>

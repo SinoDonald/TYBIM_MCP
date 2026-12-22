@@ -23,7 +23,7 @@
     "Pic",
     "TYBIM_MCP_Setup"
   ],
-  "ignoredPrivateExtensions": [
+  "proprietaryExtensions": [
     "private",
     "server/src/private"
   ],

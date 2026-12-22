@@ -122,7 +122,7 @@ Revit 2024／2025／2026 的 0.8.2 安裝檔均已完成：包含回合結束與
 | 外來原始快照，保持原樣供更新比對 | `third_party/mcp-servers-for-revit/original`、`third_party/revit-mcp-study/original` |
 | 實際編譯的外來適配程式 | `integrations/<來源>/revit`、`src/Tybim.Revit.Upstream`、`src/Tybim.Revit.Study` |
 | 外來 MCP 工具適配 | `server/src/integrations/<來源>` |
-| 新增私人業務功能 | `private/revit`、`server/src/private`，已排除 Git |
+| 新增私人業務功能 | `private/revit`、`server/src/private`，納入私人 Git 儲存庫 |
 | 安裝檔產生及驗證 | `TYBIM_MCP_Setup/Build-Msi.ps1`、`Generate-Setup.mjs`、`Verify-Msi.ps1` |
 
 兩份外來來源與 TYBIM 自有程式分開管理；更新上游先比較，再合併至適配版。完整規則見 [原始碼分類](source-ownership.md)。
