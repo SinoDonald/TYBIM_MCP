@@ -15,11 +15,11 @@ async function setup(t, answer = () => ({ success: true })) {
   t.after(async () => { await client.close(); await server.close(); });
   return { client, calls };
 }
-test('Study exposes only the 220 implemented commands with document/write guards', async t => {
+test('Study exposes only the 276 implemented commands with document/write guards', async t => {
   const { client } = await setup(t);
   const tools = (await client.listTools()).tools, study = tools.filter(t => t.name.startsWith('revit_study_'));
-  assert.equal(study.length, 220); assert.equal(tools.length, 258);
-  assert.equal(tools.filter(t => t.annotations.readOnlyHint).length, 109);
+  assert.equal(study.length, 276); assert.equal(tools.length, 314);
+  assert.equal(tools.filter(t => t.annotations.readOnlyHint).length, 117);
   assert.ok(!study.some(t => t.name.endsWith('check_sanitary_fixture_requirements')));
   for (const tool of study) {
     assert.ok(tool.inputSchema.required.includes('documentId'));

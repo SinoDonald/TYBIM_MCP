@@ -66,6 +66,9 @@ foreach($directory in $directories.Values){
  Sql "INSERT INTO ``RemoveFile`` (``FileKey``,``Component_``,``DirProperty``,``InstallMode``) VALUES ('TYBIM_Dir$index','$component','$property',2)"
 }
 if($index -eq 0){throw 'No owned year directory for cleanup'}
+# Remove the previous MSI in the rollback transaction before planning new
+# component writes. Late removal leaves unversioned JS/JSON at old versions.
+Sql 'UPDATE `InstallExecuteSequence` SET `Sequence`=1501 WHERE `Action`=''RemoveExistingProducts'''
 [void]$database.Commit()
 [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($database)
 [void][Runtime.InteropServices.Marshal]::FinalReleaseComObject($installer)

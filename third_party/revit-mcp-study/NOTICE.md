@@ -2,7 +2,7 @@
 
 來源：https://github.com/shuotao/REVIT_MCP_study
 
-匯入版本：9a6ebf52958f2c5c69bcf570ca1d5ff5e2a88f68。
+匯入版本：690c4c7e84ef3db6d1894d873f7a2d8270bb1150。
 
 本快照的 README.md／README.zh-TW.md 聲明「MIT License」；MCP-Server/package.json 的 author 為 shuotao、license 為 MIT。本機快照未找到獨立 LICENSE 檔，因此保留原 README 與 package.json 作為原始授權聲明，未自行填寫或冒用作者版權告示。
 

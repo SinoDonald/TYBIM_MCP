@@ -73,6 +73,11 @@ try {
  'keep-other-year' | Set-Content -LiteralPath (Join-Path $otherYear 'keep.txt')
  'keep-other-addin' | Set-Content -LiteralPath (Join-Path $registrationRoot 'Other.Addin.keep')
  if($TestUpgrade){
+  # Simulate a modified, unversioned runtime file left by the previous installation.
+  $catalog=Join-Path $owned 'runtime/build/integrations/revit-mcp-study/catalog.json'
+  $catalogHash=(Get-FileHash -LiteralPath $catalog).Hash
+  '[]' | Set-Content -LiteralPath $catalog -Encoding ascii
+  [IO.File]::SetLastWriteTimeUtc($catalog,[DateTime]::UtcNow.AddMinutes(5))
   $newCode='{'+[Guid]::NewGuid().ToString().ToUpperInvariant()+'}'
   $productsToRemove=@($newCode,$productCode)
   $nextVersion=([version]$version).Major.ToString()+'.'+([version]$version).Minor+'.'+(([version]$version).Build+1)
@@ -94,6 +99,7 @@ try {
   $registrationPaths+=@(ProductRegistryPaths $newCode | Where-Object {Test-Path -LiteralPath $_})
   if(!(Test-Path -LiteralPath (Join-Path $owned 'Tybim.Revit.Addin.dll')) -or !(Test-Path -LiteralPath (Join-Path $owned 'bridge.config.json')) -or !(Test-Path -LiteralPath (Join-Path $owned 'runtime/generated-test.tmp'))){throw 'Old-product cleanup deleted new payload or runtime state during upgrade'}
   & (Join-Path $PSScriptRoot 'Test-PayloadAssembly.ps1') -RevitVersion $RevitVersion -PayloadPath $owned
+  if((Get-FileHash -LiteralPath $catalog).Hash -ne $catalogHash){throw 'Upgrade retained a stale Study runtime catalog'}
   $upgradeVerified=$true
  }
 } finally {

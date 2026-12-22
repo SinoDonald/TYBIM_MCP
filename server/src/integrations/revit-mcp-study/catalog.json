@@ -63,6 +63,111 @@
   },
   {
     "tool": {
+      "name": "adjust_wall_tops_to_structure",
+      "description": "牆頂貼齊梁底或樓板底：沿每道牆取幾個測站往正上方打射線（含連結模型），找最近的結構梁底或樓板底，把牆的「頂部約束＋頂部偏移」改到那個高度（原本有頂部約束就沿用，沒有就取不高於目標的最高樓層）。和 join_wall_tops 不同：join_wall_tops 只做幾何接合、不改牆高；本工具改牆高。牆只有一部分在梁下時取板底並在 Note 提醒，寫入後可再跑 join_wall_tops 讓梁切牆。落在柱內的測站（牆端埋進柱、柱把梁切斷）略過，Hits 標 column、Note 註明個數。已附著（attach）的牆頂、非基本牆不處理。梁板之後移動不會自動跟著，要重跑。dryRun=true（預設）只列出每道牆的目前牆頂、目標牆頂與命中的梁板。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "要處理的牆 ElementId。優先於 levelNames；兩者都省略＝目前視圖可見的牆。"
+          },
+          "levelNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "處理這些樓層（以牆的基準樓層判斷）的全部牆。"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "description": "連結模型裡的梁、樓板也算（結構常在連結檔）。",
+            "default": true
+          },
+          "clearanceMm": {
+            "type": "number",
+            "description": "牆頂距梁底／板底留的縫（mm），例如 20 留填縫。",
+            "default": 0
+          },
+          "minHeightMm": {
+            "type": "number",
+            "description": "距牆底多少以內的命中忽略，避開牆站著的那片樓板（mm）。",
+            "default": 1500
+          },
+          "maxHeightMm": {
+            "type": "number",
+            "description": "往上找多高（mm，從牆底算）。超過就視為上方沒有梁板。",
+            "default": 8000
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只列出結果，不改牆。確認後以 false 寫入（單一交易）。",
+            "default": true
+          }
+        }
+      },
+      "title": "牆頂貼齊梁底或樓板底：沿每道牆取幾個測站往正上方打射線（含連結模型），找最近的結構梁底或樓板底，把牆的「頂部約束＋頂部偏",
+      "annotations": {
+        "title": "牆頂貼齊梁底或樓板底：沿每道牆取幾個測站往正上方打射線（含連結模型），找最近的結構梁底或樓板底，把牆的「頂部約束＋頂部偏",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "adjust_wall_tops_to_structure",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "align_structural_framing",
+      "description": "自動將結構構架（梁）端點的實體延伸切齊到相接的樑面或柱面，含連結檔 (RVT Links) 中的構材。只寫起點/終點延伸參數，構架的軸線位置不會被移動。相接構材貫穿本樑（T 接）時退到近端面貼齊；相接構材在此終止（L 轉角）時延伸到遠端面。節點過於繁忙（相接候選超過 4 個）的端點會跳過不動並回報，需人工確認。支援單一/多支構架或當前視圖中的所有結構構架。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "framingIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "可選。指定要對齊的結構構架 Element ID 清單。若未指定，則自動對齊當前視圖內的所有結構構架。"
+          },
+          "targetCategoryTypes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "可選。對齊目標類別清單，可用值 'framing' / 'column' / 'floor' / 'wall'。預設為 ['framing', 'column']；'floor' 與 'wall' 不在預設內，因為樓板 bbox 中心可能離樑端十幾公尺，實測會把樑對到離譜位置。"
+          },
+          "maxDistanceMm": {
+            "type": "number",
+            "description": "可選。沿樑軸的搜尋窗口（毫米 mm），預設 700.0 mm。此值經真模型校準：容得下相接大梁半寬與 600 柱半寬，同時排除軸線外約 900 mm、實際並未相接的柱。調大可能重新引入該誤判。"
+          },
+          "disallowJoinAtEnds": {
+            "type": "boolean",
+            "description": "可選。對齊後是否自動禁用端點自動接合 (Disallow Join)，避免 Revit 自動縮回，預設為 true。"
+          },
+          "viewId": {
+            "type": "number",
+            "description": "可選。指定視圖 Element ID，預設為當前啟用視圖。"
+          }
+        }
+      },
+      "title": "自動將結構構架（梁）端點的實體延伸切齊到相接的樑面或柱面，含連結檔 (RVT Links) 中的構材",
+      "annotations": {
+        "title": "自動將結構構架（梁）端點的實體延伸切齊到相接的樑面或柱面，含連結檔 (RVT Links) 中的構材",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "align_structural_framing",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "align_titleblocks_on_sheets",
       "description": "批次將多個 sheet 上的 titleblock 移動到同一個 anchor 座標。可用『referenceSheetNumber』指定要拷貝某張 sheet 上 titleblock 的位置，或用『referencePositionMm』直接給絕對座標。anchor 決定要對齊 titleblock bbox 的哪個角（top-left / top-right / bottom-left / bottom-right / center）。建議先 dryRun=true 預覽 delta，確認後再實際執行。觸發條件：使用者提到 titleblock 對齊、圖框對齊、把所有 sheet 圖框對齊到 X、change_element_type 後圖框沒跟著移動、align titleblock、move titleblock to match。",
       "inputSchema": {
@@ -302,7 +407,7 @@
   {
     "tool": {
       "name": "analyze_floor_slopes",
-      "description": "分析樓板頂面排水坡度：以 Solid→PlanarFace 法向量與 Z 軸夾角計算每片朝上頂面的坡度百分比，回傳每片樓板的 Min/Max 坡度，並可回寫至指定參數（預設 Comments）。未指定 elementIds 時自動收集 Function=Exterior 的樓板。",
+      "description": "分析樓板頂面排水坡度：以 Solid→PlanarFace 法向量與 Z 軸夾角計算每片朝上頂面的坡度百分比，回傳每片樓板的 Min/Max 坡度。預設只分析、不寫入模型（不開 Transaction）；只有明確指定 paramName 時才會回寫該參數。未指定 elementIds 時自動收集 Function=Exterior 的樓板。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -315,14 +420,14 @@
           },
           "paramName": {
             "type": "string",
-            "description": "坡度回寫的目標參數名稱，預設 Comments"
+            "description": "選填。坡度回寫的目標參數名稱；**省略即完全不寫入模型**，分析結果仍會回傳。指定後會覆寫該參數既有內容：填 \"Comments\" 會寫入內建註解參數（BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS，不受 Revit 介面語言影響），其他名稱則以 LookupParameter 解析自訂／共用參數或本地化顯示名（例如「註解」）"
           }
         }
       },
       "title": "分析樓板頂面排水坡度：以 Solid→PlanarFace 法向量與 Z 軸夾角計算每片朝上頂面的坡度百分比，回傳每片樓",
       "annotations": {
         "title": "分析樓板頂面排水坡度：以 Solid→PlanarFace 法向量與 Z 軸夾角計算每片朝上頂面的坡度百分比，回傳每片樓",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
@@ -578,6 +683,147 @@
   },
   {
     "tool": {
+      "name": "audit_dwg_import",
+      "description": "以 DWG 為基準稽核柱、樑、網格線的翻模結果。用獨立的 ezdxf 萃取器重讀目前平面視圖中連結 CAD 的原始檔，和本樓層、CAD 範圍內的結構柱／建築柱、結構樑、網格線逐一配對，列出缺漏、多出、位置偏差、尺寸不符、寬深對調、型別或軸號不符。不修改模型；差異寫成 issues.csv（每列帶 DXF handle、ElementId 與空白 verdict 欄供人工判定）。\n前置：CAD 須以「連結」加入（匯入的讀不到原始檔）；本機要有 Python 3 與 ezdxf（py -3 -m pip install ezdxf），DWG 另需 ODA File Converter，DXF 不需要。\n判讀：回傳 summary 每類附「dwg N、revit M、paired K」分母；outcome 為 audited 才可逐筆判讀。outcome 為 failed 表示某類萃取到 0 個（多半是圖層名給錯，layersAvailable 有圖層清單）；為 withheld 表示 CAD 連結疑似錯位，逐筆差異不輸出，先修正連結位置。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "columnLayer": {
+            "type": "string",
+            "description": "柱輪廓圖層（與 create_columns_from_dwg 的 layerName 相同）。三個構件圖層至少給一個，沒給的那類標記「未稽核」"
+          },
+          "beamLayer": {
+            "type": "string",
+            "description": "樑輪廓（雙線）圖層"
+          },
+          "gridLayer": {
+            "type": "string",
+            "description": "網格線圖層"
+          },
+          "columnTextLayer": {
+            "type": "string",
+            "description": "（選填）柱號文字圖層；給了才比對柱號與型別名"
+          },
+          "beamTextLayer": {
+            "type": "string",
+            "description": "（選填）樑號文字圖層；給了才比對樑號與型別名"
+          },
+          "gridTextLayer": {
+            "type": "string",
+            "description": "（選填）軸號泡泡文字圖層；給了才比對軸號與 Grid 名稱"
+          },
+          "cadId": {
+            "type": "number",
+            "description": "（選填）CAD 連結的 ElementId。視圖內只有一支連結時可省略；有多支時必填，否則報錯並列出可選的 id"
+          },
+          "elementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "（選填）只稽核這些 ElementId 的柱、樑、網格線；省略則收本樓層、CAD 範圍內全部"
+          },
+          "outputDir": {
+            "type": "string",
+            "description": "（選填）issues.csv 與 input.json 的輸出資料夾；預設 文件\\RevitMCP\\dwg-audit\\<時間>"
+          },
+          "unitScaleMm": {
+            "type": "number",
+            "description": "（選填）每個圖面單位等於幾 mm，用來覆寫 $INSUNITS；省略時依 $INSUNITS，無單位時自動試 mm/cm/m"
+          }
+        }
+      },
+      "title": "以 DWG 為基準稽核柱、樑、網格線的翻模結果",
+      "annotations": {
+        "title": "以 DWG 為基準稽核柱、樑、網格線的翻模結果",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "audit_dwg_import",
+    "implemented": true,
+    "externalEffects": true
+  },
+  {
+    "tool": {
+      "name": "audit_room_egress",
+      "title": "房間避難步行距離檢核（法規正確性未驗證）",
+      "description": "【狀態】路徑計算已於 Revit 2025 以單一範例模型實機驗證；法規上限與條文引用的正確性未驗證，不得未經人工複核作為送審依據。執行房間避難步行距離法規檢核。自動建立房間避難共用參數、由房間外圈頂點內縮 0.3m 計算至各避難出口門的室內逃生路徑，多出口時自動為每個房間擇定最近出口並僅保留 1 條最不利路徑、寫入合格狀態參數、隨距離檢討自動於 Revit 專案中建立或更新「避難步行距離檢討表」明細表（ViewSchedule，僅存於專案明細表清單、不直接排版至圖紙上）、套用視圖紅綠線型覆寫、中點標籤，並於每個轉折線段（>= 10cm）建立 Revit 原生線性尺寸標註。此工具會修改模型（Transaction）且具破壞性，會刪除：(a) 先前由本工具建立並標記（標記含房間 ID）、且標記房間為目標房間的 PathOfTravel——在專案所有視圖刪除，連同掛在其上的標籤；未標記的路徑（使用者手繪、範例模型原有、舊版工具建立者）在任何樓層與視圖都不會被刪；僅當 removeUnmarkedPathsInAuditView=true 時，才額外刪除「檢核視圖本身」中起點落在目標房間內的未標記路徑（會刪除使用者在該視圖手繪的路徑）；(b) 視圖中中點距舊路徑端點 2 ft 內的任何 Dimension（含手動標註），以及長度約 0.5 ft 且中點距舊路徑端點 0.15 ft 內的詳圖線；(c) 每次執行都刪除並重建明細表「避難步行距離檢討表」，其在所有圖紙上的既有放置一併消失；(d) 計算期間建立的臨時阻斷牆（算完移除）。其中 (a) 回傳 RemovedPreviousPaths：[{ViewId, ViewName, Count, TagCount}]（只含本工具標記的路徑）、RemovedUnmarkedPathsInAuditView（僅 opt-in 時）、UnmarkedPathsLeftInAuditView（檢核視圖中起點在目標房間、未標記而被保留的路徑數，畫面上可能出現重複路徑）、PathMarkerStorage（本次標記寫入 Comments 或 ExtensibleStorage 的數量）；(b) 的尺寸與詳圖線刪除仍只在檢核視圖內，其他視圖的尺寸與詳圖線不會被刪。沒有 dryRun，建議在檔案副本上執行，並先檢查視圖中舊路徑附近是否有手動放置的尺寸標註。【失敗與診斷】若所有房間都失敗，整組 TransactionGroup 會回復（RolledBack: true，模型完全不變，不重建明細表）；部分成功則保留成功的房間。【診斷模式永不修改模型】interiorCheck=\"off\" 或 createBarriers=false 時照常計算並回報距離與 Diagnostics，但一律回復整組 TransactionGroup（RolledBack: true）：不留下路徑、標籤、尺寸、房間參數或明細表變更；每房間 IsCompliant 改為「診斷模式（非有效檢核）」，僅保留實測距離；已不存在的元素 ID（PathOfTravelId、TagId、ScheduleId 等）回傳 null。每個失敗房間回傳 ErrorCode（ROOM_NOT_FOUND / ROOM_NOT_ENCLOSED / NO_FLOOR_PLAN / NO_START_POINTS / CREATE_MAPPED_EXCEPTION / CREATE_MAPPED_NULL / CREATE_MAPPED_EMPTY / ALL_PATHS_INVALID / ALL_REJECTED_INTERIOR）、Error 文字，與該房間的 Diagnostics（StartPoints、CreateMapped、InteriorCheck）；頂層 Diagnostics 含 View（視圖、階段、裁剪、樣板、樓層、選視圖分支）、ExitTargets（出口目標點產生分支與所在房間）、Barriers（臨時阻斷牆統計與 Wall.Create 失敗訊息）、PrepTransactionStatus。失敗時先讀 ErrorCode 與 Diagnostics 再決定下一步，不要盲目重試。室內房間查詢一律使用檢核平面視圖的階段（VIEW_PHASE；無則專案最後階段）；房間必須存在於該階段。回傳的 CandidateExits[].CoveredVertices 指「至少有一條通過全程室內檢核的路徑可到達該出口的內縮起點數」（PathOfTravel.CreateMapped 對每個起點×每個出口各算一條路徑，並非只連最近出口），TotalVertices 為內縮後起點總數。CandidateExits[] 對每個要求的出口門各有一筆；沒有任何通過室內檢核之路徑的出口以 Usable: false、CoveredVertices: 0、無距離列出，Reason 由該出口的狀態計數組成（例如 NoPathOfTravel × N、全程室內檢核剔除 × M）。【出口門前置驗證】在任何 Transaction 之前驗證每扇出口門：元素必須存在（EXIT_DOOR_NOT_FOUND）、必須是門（EXIT_DOOR_NOT_A_DOOR）、所在樓層必須等於檢核視圖樓層（EXIT_DOOR_WRONG_LEVEL）；違反時整個呼叫失敗，錯誤訊息開頭帶 [錯誤碼]，模型未被修改；樓層無法判定的門不拒絕，改於 Diagnostics.ExitDoorChecks 警告。【單位】每個回報的距離保留公尺欄位（…Meters）並新增專案單位顯示字串（ActualDistanceDisplay、MaxAllowedDisplay、SegmentLengthsDisplay、CandidateExits[].FarthestDistanceDisplay、頂層 MaxAllowedDisplay），頂層 ProjectLengthUnit 與 UnitsNote 說明明細表使用專案長度單位。【明細表只列有結果的房間】明細表以篩選器（結果欄位 Egress_Is_Compliant：HasValue 加 NotEqual 空字串，回傳於 ScheduleFilter）只列出有檢核結果的房間；先前執行遺留、不在本次 roomIds 內的結果會讓明細表混合不同次執行，這些房間列於 RoomsWithPreviousResults；clearPreviousResults=true 時，執行前先清除不在本次 roomIds 內房間的四個結果參數並移除本工具為這些房間標記的舊路徑與標籤（所有視圖；ClearedPreviousResults 列出；數值參數若定義不支援清除則退回寫 0 並計於 ClearedNumericParamsZeroFallbackCount）。maxAllowedMeters 須由使用者確認，不可自行假設；伺服器會拒絕缺少 maxAllowedMeters 的呼叫，且從不依距離推斷法規條款（occupancyCategory 未填時回傳「未指定（須由使用者確認）」）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "roomIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "欲檢核的房間 ElementId 清單"
+          },
+          "exitDoorIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "作為避難出口的門 ElementId 清單（可傳入多個候選出口；每個房間會自動擇定最近出口，僅繪製 1 條動線）"
+          },
+          "maxAllowedMeters": {
+            "type": "number",
+            "description": "法規容許最大步行距離公尺數"
+          },
+          "dimensionSegments": {
+            "type": "boolean",
+            "description": "是否自動於逃生路徑每個轉折線段（>= 10cm）上建立 Revit 原生線性尺寸標註（預設 true）"
+          },
+          "exitSideRoomIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "（選填）位於避難路徑側的房間 ElementId（例如走廊）。當出口門兩側都有房間時，用來指定路徑側；未指定時優先採用 roomIds 內的房間，仍無法判定則取面積較大者，並於 Diagnostics.ExitTargets 回報選擇與原因"
+          },
+          "interiorCheck": {
+            "type": "string",
+            "enum": [
+              "strict",
+              "off"
+            ],
+            "description": "【診斷開關，非正式檢核用】\"strict\"（預設）剔除任何不在室內的路徑；\"off\" 不剔除，但仍回報「若啟用會被剔除」的條數與取樣點。非預設值時結果帶 DiagnosticMode: true，且不是有效的法規檢核"
+          },
+          "createBarriers": {
+            "type": "boolean",
+            "description": "【診斷開關，非正式檢核用】是否建立臨時外門阻斷牆（預設 true）。設為 false 時結果帶 DiagnosticMode: true，且不是有效的法規檢核"
+          },
+          "clearPreviousResults": {
+            "type": "boolean",
+            "description": "（選填，預設 false）true 時，寫入本次結果前先清除「不在本次 roomIds 內」房間的四個避難結果參數，並移除本工具為這些房間標記的舊路徑與標籤（所有視圖，不刪未標記路徑）；false 時保留它們並於 RoomsWithPreviousResults 列出（明細表會混合不同次執行的結果）。診斷模式下不執行清除（整組回復）"
+          },
+          "removeUnmarkedPathsInAuditView": {
+            "type": "boolean",
+            "description": "（選填，預設 false）true 時，額外刪除「檢核視圖本身」中起點落在目標房間內的未標記 PathOfTravel——這會刪除使用者在該視圖手繪的路徑，也會刪除舊版工具（無標記）建立的路徑。其他視圖與其他樓層的未標記路徑永遠不會被刪。false 時這類路徑被保留並計入 UnmarkedPathsLeftInAuditView"
+          },
+          "occupancyCategory": {
+            "type": "string",
+            "description": "法規適用類組與構造說明文字（例如：'辦公場所（主要構造：防火構造）'，類組代碼與條款須由使用者確認）"
+          }
+        },
+        "required": [
+          "roomIds",
+          "exitDoorIds",
+          "maxAllowedMeters"
+        ]
+      },
+      "annotations": {
+        "title": "房間避難步行距離檢核（法規正確性未驗證）",
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    "command": "audit_room_egress",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "auto_convert_rotated_viewport_patterns",
       "description": "Automatically fix fill patterns on rotated viewports so hatch orientation follows the rotation correctly. Takes no parameters.",
       "inputSchema": {
@@ -639,6 +885,44 @@
       }
     },
     "command": "auto_dimension_walls",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "auto_layout_sheets",
+      "description": "自動排版出圖：在 set_layout_boundary 設定的範圍內，將指定剖面/視圖以二維裝箱 (MaxRects) 塞入圖紙並自動放置視埠、換頁建立新圖紙。規則：跨圖紙依剖面編號『號段連續』(第一張 1–N、第二張 N+1–M…不跳號)，同一張圖紙內部放寬排列以最大化空間利用率；最後一張填充率過低時自動做末尾平衡。需先呼叫 set_layout_boundary。第一張目標圖紙（來源圖紙）上與邊界相交的既有視埠（視埠框∪標題框）視為已佔用空間，新視圖不會與之重疊，剩餘空間放不下的視圖改放新圖紙；回傳 ExistingViewportsOnSheet 為被視為已佔用的既有視埠數。新圖紙圖號延續來源圖號尾端整數（無則附加 -1，並跳過專案中已存在的圖號），名稱以同一規則遞增；CreatedSheets 每項格式為「圖號 — 名稱 [新增圖紙／現有圖紙]」。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "要排版放置的剖面/視圖 Element ID 列表 (會依名稱末尾的剖面編號自動排序)"
+          },
+          "rowMarginMm": {
+            "type": "number",
+            "description": "列(垂直)間距 mm，預設 15。調小可讓上下更密"
+          },
+          "colMarginMm": {
+            "type": "number",
+            "description": "欄(水平)間距 mm，預設 10。調小可讓左右更密"
+          }
+        },
+        "required": [
+          "viewIds"
+        ]
+      },
+      "title": "自動排版出圖：在 set_layout_boundary 設定的範圍內，將指定剖面/視圖以二維裝箱 (MaxRects)",
+      "annotations": {
+        "title": "自動排版出圖：在 set_layout_boundary 設定的範圍內，將指定剖面/視圖以二維裝箱 (MaxRects)",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "auto_layout_sheets",
     "implemented": true,
     "externalEffects": false
   },
@@ -860,6 +1144,194 @@
       }
     },
     "command": "batch_create_wall_sections",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "batch_modify_elements",
+      "title": "安全批次調整模型",
+      "description": "安全地批次調整現有模型（改參數、換類型、移動、複製、旋轉），全部包在同一個交易群組，任一步失敗就整批回滾。預設 dryRun=true：實際跑過 Revit 的接合/約束/警告檢查後回滾，回報每個元素修改前後的值與會產生的警告，模型不變。流程：先 dryRun 檢查 → 向使用者說明結果 → 取得同意後 dryRun=false 正式執行（可在 Revit Ctrl+Z 復原）。參數值以專案顯示單位解讀（台灣專案通常 mm）。位移與旋轉中心一律 mm。不支援刪除（請用 delete_element）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "operations": {
+            "type": "array",
+            "description": "依序執行的操作（最多 200）",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "set_parameter",
+                    "change_type",
+                    "move",
+                    "copy",
+                    "rotate"
+                  ]
+                },
+                "elementIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "parameterName": {
+                  "type": "string",
+                  "description": "set_parameter：參數名稱（顯示名稱或 BuiltInParameter 名稱）"
+                },
+                "value": {
+                  "description": "set_parameter：新值。數值依專案單位；樓層/類型/材料參數可給名稱；是否參數可給 true/false"
+                },
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "instance",
+                    "type"
+                  ],
+                  "description": "set_parameter：改實例或類型參數（預設 instance；type 會影響同類型所有實例）"
+                },
+                "typeName": {
+                  "type": "string",
+                  "description": "change_type：目標類型名稱"
+                },
+                "familyName": {
+                  "type": "string",
+                  "description": "change_type：類型名稱重複時指定族群名稱"
+                },
+                "typeId": {
+                  "type": "number",
+                  "description": "change_type：目標類型 ID"
+                },
+                "dx": {
+                  "type": "number",
+                  "description": "move/copy：X 位移 mm"
+                },
+                "dy": {
+                  "type": "number",
+                  "description": "move/copy：Y 位移 mm"
+                },
+                "dz": {
+                  "type": "number",
+                  "description": "move/copy：Z 位移 mm"
+                },
+                "angleDeg": {
+                  "type": "number",
+                  "description": "rotate：角度（逆時針為正）"
+                },
+                "centerX": {
+                  "type": "number",
+                  "description": "rotate：旋轉中心 X mm（省略 = 元素外框中心）"
+                },
+                "centerY": {
+                  "type": "number",
+                  "description": "rotate：旋轉中心 Y mm"
+                }
+              },
+              "required": [
+                "action",
+                "elementIds"
+              ]
+            }
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "試跑不改模型（預設 true）"
+          },
+          "rollbackOnWarning": {
+            "type": "boolean",
+            "description": "出現任何 Revit 警告也整批回滾（預設 false）"
+          },
+          "transactionName": {
+            "type": "string",
+            "description": "交易名稱（Revit 復原清單顯示為「AI: 名稱」）"
+          }
+        },
+        "required": [
+          "operations"
+        ]
+      },
+      "annotations": {
+        "title": "安全批次調整模型",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "batch_modify_elements",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "batch_replace_text",
+      "description": "批次文字替換：在全專案（或指定視圖／樓層）把 TextNote 文字、Room 名稱、Room 編號中的 find 換成 replace，例如「客廳 → 臥室」、舊案圖面改新案案名。TextNote 只替換比對到的那一段，其他文字的粗體、底線等格式保留。預設子字串比對、不分大小寫；wholeMatch=true 只換整段文字完全等於 find 的。dryRun=true（預設）只列出每一筆 Before/After 不寫入；確認後以 dryRun=false 在單一交易寫入，Revit 可一次復原。房間編號替換後若撞號會在 Warnings 提醒。圖紙名稱、圖框與專案資訊參數不在範圍內。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "find": {
+            "type": "string",
+            "description": "要找的文字（不可為空）。"
+          },
+          "replace": {
+            "type": "string",
+            "description": "換成的文字；空字串＝刪除比對到的文字。"
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "textNote",
+                "roomName",
+                "roomNumber"
+              ]
+            },
+            "description": "要替換的對象。省略＝三種都做。"
+          },
+          "wholeMatch": {
+            "type": "boolean",
+            "description": "true＝整段文字完全等於 find 才換（「客廳」不會動到「客廳走道」）。",
+            "default": false
+          },
+          "matchCase": {
+            "type": "boolean",
+            "description": "區分英文大小寫。",
+            "default": false
+          },
+          "viewIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只換這些視圖（含圖紙、製圖視圖）裡的 TextNote。省略＝全專案。不影響 Room。"
+          },
+          "levelNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "只換這些樓層的 Room。省略＝全部樓層。不影響 TextNote。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只列出 Changes，不寫入。",
+            "default": true
+          }
+        },
+        "required": [
+          "find",
+          "replace"
+        ]
+      },
+      "title": "批次文字替換：在全專案（或指定視圖／樓層）把 TextNote 文字、Room 名稱、Room 編號中的 find 換成",
+      "annotations": {
+        "title": "批次文字替換：在全專案（或指定視圖／樓層）把 TextNote 文字、Room 名稱、Room 編號中的 find 換成",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "batch_replace_text",
     "implemented": true,
     "externalEffects": false
   },
@@ -1373,6 +1845,176 @@
   },
   {
     "tool": {
+      "name": "check_area_calculation",
+      "description": "面積計算檢核（唯讀，不修改模型）：把面積平面上的每個 Area 自動切成矩形與直角三角形（預設水平條，整張圖同方向），列出計算式並對帳。與 create_floor_area_formula 不同，L 形、缺角、內環（鏤空）與斜邊都會自動切分，不需要先畫分割線；圓弧會先以弦切出弓形（外凸相加、內凹相減，寫成扇形減三角形），其餘照一般規則切；橢圓與雲形線列為錯誤，不硬算。取位規則：邊長取 3 位、每塊面積取 2 位後再加總。對帳包含：各塊無重疊、無漏縫、不超出邊界；列式合計與 Revit 面積的差異不超過捨入可解釋的範圍；同樓層是否有 Area 不在視圖中。給 formulaParameter 時另核對既有計算式，結果在 ExistingFormulas：current＝相符、stale＝合計不符、lengths-changed＝合計相符但有長度在圖上量不到、inconsistent＝自己算不攏、conflicting＝同範圍內寫法不同、unverified／unparsable／empty＝無法核對；並附 ProposedFormula（依目前邊界重列）。預設一個 Area 一條；既有算式是多個 Area 合寫時會列為 stale，要照原範圍核對才給 formulaScopeParameters。Passed 只在整張視圖與既有計算式全部無誤時為 true。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "面積平面（Area Plan）的 ElementId。省略時使用目前作用中的視圖。"
+          },
+          "areaIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只檢核指定的 Area（必須在該視圖中），依給定順序回傳。省略＝視圖中全部。指定時 Passed 一律為 false，因為沒有檢核整層。"
+          },
+          "groupByParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "依哪些 Area 參數分組小計，例如 [\"用途\"]。名稱依專案而異，請先用 get_element_info 看一個 Area 有哪些參數。省略＝不分組。"
+          },
+          "formulaParameter": {
+            "type": "string",
+            "description": "存放既有計算式的 Area 文字參數名稱，格式如 (3.2×1.5)+((0.6×0.6)÷2)=4.98。省略＝不核對既有計算式。"
+          },
+          "formulaScopeParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "哪些參數值相同的 Area 共用一條既有計算式，例如 [\"Name\"] 表示同名的 Area 合寫一條。省略＝每個 Area 各自一條。"
+          },
+          "cutStyle": {
+            "type": "string",
+            "enum": [
+              "horizontal",
+              "vertical",
+              "fewest",
+              "trapezoid"
+            ],
+            "description": "切法。horizontal＝水平條（預設，整張圖同方向，便於連續標註尺寸）；vertical＝垂直條；fewest＝塊數最少；trapezoid＝兩邊平行的條帶整塊保留，寫成 ((上底+下底)×高÷2)（pyRevit 按鈕用這個）。",
+            "default": "horizontal"
+          },
+          "lengthDecimals": {
+            "type": "number",
+            "description": "邊長小數位數（公尺）。",
+            "default": 3
+          },
+          "areaDecimals": {
+            "type": "number",
+            "description": "每塊面積與合計的小數位數（m²）。",
+            "default": 2
+          },
+          "boundaryLocation": {
+            "type": "string",
+            "enum": [
+              "center",
+              "finish",
+              "coreCenter",
+              "coreBoundary"
+            ],
+            "description": "邊界取線位置。邊界是區域邊界線時不影響結果。",
+            "default": "center"
+          },
+          "snapToleranceMm": {
+            "type": "number",
+            "description": "相距在此值內的座標視為對齊（mm，0～5），避免不到 1 mm 的錯位切出薄片。實際位移回報在 MaxSnapMm。",
+            "default": 1
+          },
+          "narrowPieceMm": {
+            "type": "number",
+            "description": "窄於此寬度（mm）的塊列為警告。",
+            "default": 50
+          },
+          "includePieces": {
+            "type": "boolean",
+            "description": "是否回傳每一塊的頂點座標與尺寸。資料量大，建議搭配 areaIds 使用。",
+            "default": false
+          }
+        },
+        "required": []
+      },
+      "title": "面積計算檢核（唯讀，不修改模型）：把面積平面上的每個 Area 自動切成矩形與直角三角形（預設水平條，整張圖同方向），列",
+      "annotations": {
+        "title": "面積計算檢核（唯讀，不修改模型）：把面積平面上的每個 Area 自動切成矩形與直角三角形（預設水平條，整張圖同方向），列",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "check_area_calculation",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "check_beam_clear_height",
+      "title": "梁下淨高檢討",
+      "description": "梁下淨高檢討（含連結的結構模型）：沿每支梁取樣，量測梁底到下方第一片樓板頂面的淨高，與要求值比較；同時量測梁底到天花板頂的管線可用空間與天花高度。回傳不合格清單、各樓層最小淨高，可選擇在模型放置檢討標記或在「AI檢討_結果3D」上色。方法見 domain/beam-clear-height-check.md。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "requiredClearHeightMm": {
+            "type": "number",
+            "description": "要求的梁下淨高 mm。必填、無預設值：依法規或設計條件由使用者指定（例如停車空間依 domain/parking-clearance-check.md）"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "只檢討這些樓層的空間（樓層名稱，例如 [\"3F\",\"4F\"]）。以空間所在樓層為準：3F 代表 3F 樓板到 4F 之間。省略 = 全部樓層"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "要量測其下方淨高的類別（預設 [\"beams\"]；也可加 ducts、pipes、cable_trays 量管線下淨高）"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "description": "包含連結模型的梁與樓板（預設 true）"
+          },
+          "includeCeilings": {
+            "type": "boolean",
+            "description": "同時量測天花板（預設 true）"
+          },
+          "minCeilingSpaceMm": {
+            "type": "number",
+            "description": "梁底到天花頂至少要留的管線空間 mm；不足者標 CEILING_SPACE_LOW（預設不檢查）"
+          },
+          "samplesPerBeam": {
+            "type": "number",
+            "description": "每支梁取樣點數（預設 5）"
+          },
+          "includePassed": {
+            "type": "boolean",
+            "description": "清單也列出合格的梁（預設 false）"
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "清單最多筆數（預設 300）"
+          },
+          "createMarkers": {
+            "type": "boolean",
+            "description": "在不合格位置放置檢討標記（一般模型，可用 clear_review_markers 清除；預設 false）"
+          },
+          "highlightInView": {
+            "type": "boolean",
+            "description": "在「AI檢討_結果3D」把主模型中的不合格元素上紅色（預設 false）"
+          }
+        },
+        "required": [
+          "requiredClearHeightMm"
+        ]
+      },
+      "annotations": {
+        "title": "梁下淨高檢討",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "check_beam_clear_height",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "check_exterior_wall_openings",
       "description": "依據台灣建築技術規則第45條及第110條檢討外牆開口。自動讀取地界線計算距離，以顏色標示違規。",
       "inputSchema": {
@@ -1407,7 +2049,7 @@
       "title": "依據台灣建築技術規則第45條及第110條檢討外牆開口",
       "annotations": {
         "title": "依據台灣建築技術規則第45條及第110條檢討外牆開口",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
@@ -1418,7 +2060,7 @@
   {
     "tool": {
       "name": "check_floor_effective_openings",
-      "description": "無開口樓層判定：檢查樓層外牆有效開口面積是否 ≥ 樓地板面積 1/30。法源：消防§4 + §28③。",
+      "description": "無開口樓層判定：檢查樓層外牆有效開口面積是否 ≥ 樓地板面積 1/30。法源：消防設置標準§4 + §28第1項第3款。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1439,11 +2081,106 @@
       "title": "無開口樓層判定：檢查樓層外牆有效開口面積是否 ≥ 樓地板面積 1/30",
       "annotations": {
         "title": "無開口樓層判定：檢查樓層外牆有效開口面積是否 ≥ 樓地板面積 1/30",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
     "command": "check_floor_effective_openings",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "check_mep_spacing",
+      "title": "管線間距檢討",
+      "description": "管線間預留淨距檢討（管、風管、電纜架、導線管；含連結模型、含保溫）：找出彼此淨距小於要求或已碰撞的管段，可用 rules 依類別組合設定不同淨距，可用 checkAgainst 同時檢查管線與梁/柱等結構的淨距。經由管件相連的同一路由不互相比較。方法見 domain/mep-spacing-clearance-check.md。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clearanceMm": {
+            "type": "number",
+            "description": "要求淨距 mm（外緣到外緣，含保溫）。必填、無預設值：使用者未指定時先詢問，不可自行代入慣例值"
+          },
+          "rules": {
+            "type": "array",
+            "description": "依類別組合覆寫淨距，例如 [{a:\"ducts\",b:\"cable_trays\",clearanceMm:150}]",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "string"
+                },
+                "b": {
+                  "type": "string"
+                },
+                "clearanceMm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "a",
+                "b",
+                "clearanceMm"
+              ]
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "要檢討的管線類別（預設 pipes, ducts, cable_trays, conduits）"
+          },
+          "checkAgainst": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "另外檢查管線與這些類別的淨距，例如 [\"beams\",\"structural_columns\"]（預設不檢查）"
+          },
+          "againstClearanceMm": {
+            "type": "number",
+            "description": "管線與 checkAgainst 類別的要求淨距 mm（預設同 clearanceMm）"
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "只檢討這些樓層的空間（樓層名稱，例如 [\"3F\",\"4F\"]）。以空間所在樓層為準：3F 代表 3F 樓板到 4F 之間。省略 = 全部樓層"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "description": "包含連結模型（預設 true）"
+          },
+          "includeInsulation": {
+            "type": "boolean",
+            "description": "外徑加計保溫厚度（預設 true）"
+          },
+          "maxResults": {
+            "type": "number",
+            "description": "清單最多筆數（預設 300）"
+          },
+          "createMarkers": {
+            "type": "boolean",
+            "description": "在問題位置放置檢討標記（預設 false）"
+          },
+          "highlightInView": {
+            "type": "boolean",
+            "description": "在「AI檢討_結果3D」把主模型中的相關元素上橘色（預設 false）"
+          }
+        },
+        "required": [
+          "clearanceMm"
+        ]
+      },
+      "annotations": {
+        "title": "管線間距檢討",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "check_mep_spacing",
     "implemented": true,
     "externalEffects": false
   },
@@ -1515,7 +2252,7 @@
   {
     "tool": {
       "name": "check_smoke_exhaust_windows",
-      "description": "排煙窗檢討：檢查天花板下 80cm 內可開啟窗面積是否 ≥ 區劃面積 2%。窗型採推射/外推、推開/平開、橫拉、固定的明確分類，並可傳入專案係數與未知窗型假設；假設值會保留人工確認標記。法源：建技規§101① + 消防§188。",
+      "description": "排煙窗檢討：檢查天花板下 80cm 內可開啟窗面積是否 ≥ 區劃面積 2%。窗型採推射/外推、推開/平開、橫拉、固定的明確分類，並可傳入專案係數與未知窗型假設；假設值會保留人工確認標記。法源：建技規§101① + 消防設置標準§188。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1589,7 +2326,7 @@
       "title": "排煙窗檢討：檢查天花板下 80cm 內可開啟窗面積是否 ≥ 區劃面積 2%",
       "annotations": {
         "title": "排煙窗檢討：檢查天花板下 80cm 內可開啟窗面積是否 ≥ 區劃面積 2%",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
@@ -1624,7 +2361,7 @@
       "title": "檢查樓梯淨高是否符合法規要求（190cm + 裝修厚度）",
       "annotations": {
         "title": "檢查樓梯淨高是否符合法規要求（190cm + 裝修厚度）",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
@@ -1664,6 +2401,34 @@
       }
     },
     "command": "clear_element_override",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "clear_review_markers",
+      "title": "清除檢討標記",
+      "description": "清除 check_beam_clear_height / check_mep_spacing 放置的檢討標記（只刪除本工具建立的標記）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "checkName": {
+            "type": "string",
+            "enum": [
+              "beam_clear_height",
+              "mep_spacing"
+            ],
+            "description": "只清除某一種檢討的標記（省略 = 全部）"
+          }
+        }
+      },
+      "annotations": {
+        "title": "清除檢討標記",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "clear_review_markers",
     "implemented": true,
     "externalEffects": false
   },
@@ -1881,6 +2646,40 @@
   },
   {
     "tool": {
+      "name": "copy_link_display_settings",
+      "description": "開啟 Revit 原生繁體中文逐步視窗，先確認來源視圖／樣板，再選目標，最後複製全部連結或指定連結類型。視窗開著時可操作 Revit，不需 pyRevit。使用者要求複製連結顯示設定、Copy Links Display 時使用。呼叫 action=open 後，MCP Server 會在背景持續等待使用者確認並自動下達複製命令。取得 requestId 後請告知使用者到 Revit 完成選擇，表單確認後即會執行，完成結果顯示於 Revit。無須再次呼叫工具觸發執行，也無須輪詢等待填表。使用者需要在聊天讀取結果時，再以 action=status 和同一 requestId 查詢；每次查詢立即回傳目前狀態。awaiting_input、ready、queued、running 均為尚未結束。以 action=cancel 取消尚未執行的工作。指定類型複製受 Revit API 支援範圍限制，Revit 2024 的 Custom 請使用全部複製。需要 Revit 2024 以上。",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "title": "開啟 Revit 原生繁體中文逐步視窗，先確認來源視圖／樣板，再選目標，最後複製全部連結或指定連結類型"
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "open",
+              "status",
+              "cancel"
+            ],
+            "default": "open"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "open 回傳的工作 ID；status、cancel 必填"
+          }
+        },
+        "required": []
+      },
+      "title": "開啟 Revit 原生繁體中文逐步視窗，先確認來源視圖／樣板，再選目標，最後複製全部連結或指定連結類型"
+    },
+    "command": "copy_link_display_settings",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "copy_sheets_from_file",
       "description": "從來源 .rvt 檔案複製圖紙到目前開啟的專案。讀取來源的 sheet/viewport/view metadata，在目標專案中重建 sheets、匹配或建立 views、放置 viewports 並同步設定。View 依四級分類處理：Tier 1（FloorPlan/CeilingPlan）可自動建立；Tier 2（Section/3D/DraftingView）可部分建立；Tier 3（Legend/Schedule）只匹配不建立；Tier 4（Elevation/Callout/AreaPlan）回報 manual_action_required。衝突項目必須在 conflictResolution 中指定處理方式。",
       "inputSchema": {
@@ -2019,8 +2818,130 @@
   },
   {
     "tool": {
+      "name": "copy_template_filter_overrides",
+      "description": "把來源視圖樣板中指定篩選器的圖形覆寫（投影/表面、切割、可見性）複製到一或多個目標樣板，達到樣板一致化。目標樣板尚未套用該篩選器時會先加入再套覆寫；已套用時依 overwriteExisting 決定覆寫或跳過。支援 dryRun 預覽。限同專案（篩選器與圖案/線型需為同一批 ElementId）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceTemplateId": {
+            "type": "number",
+            "description": "來源視圖樣板的 Element ID"
+          },
+          "filterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "要複製的篩選器名稱清單（至少一個）"
+          },
+          "targetTemplateIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "目標視圖樣板的 Element ID 清單（可多個；等於來源者會自動略過）"
+          },
+          "overwriteExisting": {
+            "type": "boolean",
+            "description": "目標已有同一篩選器時是否覆寫其覆寫值。預設 true",
+            "default": true
+          },
+          "copyVisibility": {
+            "type": "boolean",
+            "description": "是否一併複製篩選器的可見/隱藏狀態。預設 true",
+            "default": true
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "只回報將新增/覆寫/跳過什麼、不實際寫入。預設 false",
+            "default": false
+          }
+        },
+        "required": [
+          "sourceTemplateId",
+          "filterNames",
+          "targetTemplateIds"
+        ]
+      },
+      "title": "把來源視圖樣板中指定篩選器的圖形覆寫（投影/表面、切割、可見性）複製到一或多個目標樣板，達到樣板一致化",
+      "annotations": {
+        "title": "把來源視圖樣板中指定篩選器的圖形覆寫（投影/表面、切割、可見性）複製到一或多個目標樣板，達到樣板一致化",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "copy_template_filter_overrides",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_beams_between_columns",
+      "description": "依柱位自動上樑：同一軸線上「相鄰」的兩根結構柱之間放一根樑（X 向、Y 向各自分組，容許 alignToleranceMm 偏差；不會跨過中間的柱連到更遠的柱）。柱讀主模型＋連結模型，撐在該樓層下方的垂直柱才算；新樑建在主模型，樑頂對齊樓層、位置線在兩柱中心。已有樑蓋住該跨距一半以上就跳過。樑類型必須指定，不自動猜。預設 dryRun 只列出要建的樑。建好後可接 align_structural_framing 切齊柱面，再接 create_floors_from_beams。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "levelName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "樓層名稱（完全相符；找不到直接報錯，不會退回其他樓層）。樑建在這個樓層，柱取撐在它下方的。"
+          },
+          "beamType": {
+            "type": "string",
+            "minLength": 1,
+            "description": "結構構架類型，「族群名: 類型名」或唯一的類型名。"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否讀連結模型中的柱與既有樑（新樑一律建在主模型）。"
+          },
+          "skipExisting": {
+            "type": "boolean",
+            "default": true,
+            "description": "已有樑（主模型或連結）蓋住跨距一半以上時跳過。"
+          },
+          "alignToleranceMm": {
+            "type": "number",
+            "default": 50,
+            "description": "兩柱中心在垂直於樑向的偏差容許值（mm）。"
+          },
+          "minSpanMm": {
+            "type": "number",
+            "default": 500,
+            "description": "跨距下限（mm），太近的柱不連。"
+          },
+          "maxSpanMm": {
+            "type": "number",
+            "default": 12000,
+            "description": "跨距上限（mm），太遠的柱不連。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "true 只預覽；false 才建立。"
+          }
+        },
+        "required": [
+          "levelName",
+          "beamType"
+        ]
+      },
+      "title": "依柱位自動上樑：同一軸線上「相鄰」的兩根結構柱之間放一根樑（X 向、Y 向各自分組，容許 alignToleranceM",
+      "annotations": {
+        "title": "依柱位自動上樑：同一軸線上「相鄰」的兩根結構柱之間放一根樑（X 向、Y 向各自分組，容許 alignToleranceM",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_beams_between_columns",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "create_beams_from_dwg",
-      "description": "從 CAD 指定圖層建立 Revit 結構樑（必須搭配文字標注圖層）。\n重要：建議按類型分批執行（先大樑、再次樑、再地樑），\n每批只處理一個線條圖層與對應的文字圖層。\n使用 beamRole 參數標示目前處理的批次。",
+      "description": "從 CAD 指定圖層建立 Revit 結構樑（必須搭配文字標注圖層）。\n重要：建議按類型分批執行（先大樑、再次樑、再地樑），\n每批只處理一個線條圖層與對應的文字圖層。\n使用 beamRole 參數標示目前處理的批次。\n給 sizeTableCsv 時為「尺寸表模式」：樑寬深照人審過的尺寸表 CSV（先用 export_dwg_size_table 匯出），樑號寫進實例參數「梁號」（不存在時自動建立），並回報查表未命中、編號不確定、表圖不一致、無標籤清單。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2047,6 +2968,10 @@
           "beamRole": {
             "type": "string",
             "description": "（選填）標示此批次處理的樑角色，例如「大樑」、「次樑」、「地樑」。除回報顯示外，也用於設定樑的結構用途：大樑／地樑→大樑(Girder)、次樑→格柵樑(Joist)。"
+          },
+          "sizeTableCsv": {
+            "type": "string",
+            "description": "（選填）尺寸表 CSV 完整路徑（export_dwg_size_table 匯出、人審過的那份）。給了就進尺寸表模式：不可同時給 typeName，須給 textLayerNameX 或 textLayerNameY；型別寬深照表（表寬與雙線寬差 >6 mm 列 tableDrawingMismatch），查不到或沒有標籤的樑以雙線寬＋族群預設深建立並列清單；樑號寫進「梁號」參數。"
           }
         },
         "required": [
@@ -2142,7 +3067,7 @@
   {
     "tool": {
       "name": "create_columns_from_dwg",
-      "description": "從 CAD 指定圖層自動建立 Revit 結構柱或建築柱。會自動：辨識矩形輪廓、建立對應尺寸的族群類型、設定底頂樓層、套用旋轉角度。若指定 familyName，會從該族群的現有類型中依尺寸比對，直接使用原有柱名稱（如 C1、C2）；未指定時自動挑選最適族群並按尺寸建立新類型。執行前建議先呼叫 preview_dwg_columns 確認識別結果。此操作會修改 Revit 模型，無法自動復原，請謹慎使用。",
+      "description": "從 CAD 指定圖層自動建立 Revit 結構柱或建築柱。會自動：辨識矩形輪廓、建立對應尺寸的族群類型、設定底頂樓層、套用旋轉角度。若指定 familyName，會從該族群的現有類型中依尺寸比對，直接使用原有柱名稱（如 C1、C2）；未指定時自動挑選最適族群並按尺寸建立新類型。執行前建議先呼叫 preview_dwg_columns 確認識別結果。給 sizeTableCsv 時為「尺寸表模式」：柱尺寸照人審過的尺寸表 CSV（先用 export_dwg_size_table 匯出），柱號寫進實例參數「柱號」（不存在時自動建立），並回報查表未命中、編號不確定、表圖不一致、無標籤清單。此操作會修改 Revit 模型，無法自動復原，請謹慎使用。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -2166,6 +3091,10 @@
           "textLayerName": {
             "type": "string",
             "description": "（選填）CAD 圖面上標注柱名稱（C1、C2 等）文字所在的圖層名稱。指定後會讀取該圖層的 TEXT/MTEXT 文字，依空間距離將最近的標注對應到每根柱，再以標注文字（如 C1）在 familyName 族群中尋找對應類型。DXF 格式可直接讀取；DWG 格式需安裝 ODA File Converter，未安裝時會回傳 labelReadStatus=no_oda 並附上安裝說明，柱仍會建立但不對應名稱。"
+          },
+          "sizeTableCsv": {
+            "type": "string",
+            "description": "（選填）尺寸表 CSV 完整路徑（export_dwg_size_table 匯出、人審過的那份）。給了就進尺寸表模式：須同時給 textLayerName；每根柱取 2000 mm 內最近的柱號查表定寬深（對應到 DWG 輪廓最接近的兩邊、差 >6 mm 列 tableDrawingMismatch 但仍照表），查不到的照 DWG 幾何建並列 tableMiss；柱號寫進「柱號」參數。"
           }
         },
         "required": [
@@ -2754,6 +3683,149 @@
   },
   {
     "tool": {
+      "name": "create_dimensions_from_references",
+      "title": "依參考建立尺寸標註",
+      "description": "用指定的參考字串（get_element_faces_in_view 或 get_view_dimension_references 給的 stable）在視圖裡建線性尺寸標註，可一次建多個。標註線可用舊式兩點（u1,v1）→（u2,v2），或 origin＋direction、through、positionAxis＋positionMm；可指定標註類型、每段文字位置。每個標註各自成敗，整批是一個復原步驟；標註建立後若調整文字位置失敗，該項仍回報 success:true 與 id，並在 textWarnings 說明失敗原因。textPositions 每個非 null 項目必須同時有 u 與 v，否則該項在建立前就失敗。標註線必須垂直於被標註的參考面——方向由參考推得，呼叫端只需給位置（positionAxis＋positionMm，或 through 單點）；要移動標註線只改 positionMm，沿線方向的座標沒有意義。回傳每個標註的 id、量到的數值（mm）、requestedLine（實際採用的線）、datumReferenceSource（基準參考實際成功的取得方式：elementReference／levelPlane／stable／gridCurve／viewSpecificCurve，無基準為 null；Grid／Level 依序嘗試：元件參考→還原字串→曲線參考，Level 的平面參考排在還原字串前）、requestedReferenceCount／createdReferenceCount（要求與標註實際帶的參考數；少於要求時 success 仍為 true，但 textWarnings 第一項為「參考遺失」並列出缺的 references 索引）、visibleInView（建完後在這張視圖上看不看得到——不在視圖篩選結果內，或標註線落在視圖裁剪範圍之外都為 false，並附 textWarnings 說明；參考 Level 常見前者）、createdLine（實際建出的線，與 get_view_dimension_references 的 line 同一形狀；讀不到時為原因字串）與 lineOffsetMm（建出的線與要求的線的垂直距離，> 1 mm 會有警告；無法計算時為原因字串）——建完要核對數值與位置合不合理。references 無法解析時錯誤訊息會指出是第幾個（references[i]）及原因；Revit 拒絕整組參考時（例如 Invalid number of references）會附上逐項診斷（元件 id、類別、是否連結、是否 Grid／Level），並對 Grid／Level 依序嘗試各種取得方式（見 datumReferenceSource），錯誤訊息並附推得的量測方向。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "視圖 Element ID"
+          },
+          "dimensions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "參考字串，至少 2 個，依標註方向排序"
+                },
+                "line": {
+                  "type": "object",
+                  "properties": {
+                    "u1": {
+                      "type": "number"
+                    },
+                    "v1": {
+                      "type": "number"
+                    },
+                    "u2": {
+                      "type": "number"
+                    },
+                    "v2": {
+                      "type": "number"
+                    },
+                    "origin": {
+                      "type": "object",
+                      "properties": {
+                        "u": {
+                          "type": "number"
+                        },
+                        "v": {
+                          "type": "number"
+                        }
+                      },
+                      "description": "標註線通過的點（視圖座標 mm），可直接用 get_view_dimension_references 的 line.origin"
+                    },
+                    "direction": {
+                      "type": "object",
+                      "properties": {
+                        "du": {
+                          "type": "number"
+                        },
+                        "dv": {
+                          "type": "number"
+                        }
+                      },
+                      "description": "標註線方向（視圖平面單位向量），可直接用 line.direction；省略則由參考推得"
+                    },
+                    "through": {
+                      "type": "object",
+                      "properties": {
+                        "u": {
+                          "type": "number"
+                        },
+                        "v": {
+                          "type": "number"
+                        }
+                      },
+                      "description": "單一通過點；方向由參考推得"
+                    },
+                    "positionAxis": {
+                      "type": "string",
+                      "enum": [
+                        "u",
+                        "v"
+                      ],
+                      "description": "與 positionMm 並用：沿 U 的線用 v、沿 V 的線用 u"
+                    },
+                    "positionMm": {
+                      "type": "number",
+                      "description": "標註線的位置座標（垂直於線方向的那個座標，mm）；方向由參考推得"
+                    }
+                  },
+                  "description": "標註線，四種寫法擇一：(1) u1,v1,u2,v2（舊式，兩點）；(2) origin＋direction；(3) through 單點；(4) positionAxis＋positionMm。標註線必須垂直於被標註的參考面，工具會由參考推得方向（面法向／垂直於 Grid 或邊）；給了方向但與推得方向差 > 1° 時自動修正並警告。只有垂直於線方向的座標有意義，沿線方向的座標沒有意義"
+                },
+                "typeId": {
+                  "type": "number",
+                  "description": "尺寸標註類型 ID（選填，不填用預設）"
+                },
+                "textPositions": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "u": {
+                            "type": "number"
+                          },
+                          "v": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "u",
+                          "v"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": "每段文字位置（視圖座標 mm），null＝不動（選填）"
+                }
+              },
+              "required": [
+                "references",
+                "line"
+              ]
+            }
+          }
+        },
+        "required": [
+          "viewId",
+          "dimensions"
+        ]
+      },
+      "annotations": {
+        "title": "依參考建立尺寸標註",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_dimensions_from_references",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "create_door",
       "description": "在指定的牆上建立門。可指定 sourceElementId 來複製現有門的類型、instance 參數與 facing/hand 朝向。",
       "inputSchema": {
@@ -2773,7 +3845,8 @@
           },
           "doorType": {
             "type": "string",
-            "description": "門類型名稱（選填）"
+            "minLength": 1,
+            "description": "門類型名稱（選填；可用「族群名: 類型名」。指定了卻找不到或重名會報錯，不會自動換成別的類型）"
           },
           "sourceElementId": {
             "type": "number",
@@ -3259,7 +4332,7 @@
   {
     "tool": {
       "name": "create_floor",
-      "description": "在 Revit 中建立樓板。需要指定邊界點座標。",
+      "description": "在 Revit 中建立樓板。需要指定邊界點座標。回傳值會揭露實際採用的樓層與樓板類型。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3280,12 +4353,14 @@
           },
           "levelName": {
             "type": "string",
-            "description": "樓層名稱",
+            "minLength": 1,
+            "description": "樓層名稱（找不到會退回最低樓層，並在回傳值的 Warning / LevelFellBackToLowest 回報）",
             "default": "Level 1"
           },
           "floorType": {
             "type": "string",
-            "description": "樓板類型名稱（選填）"
+            "minLength": 1,
+            "description": "樓板類型名稱（選填；可用「族群名: 類型名」。指定了卻找不到或重名會報錯，未指定則用專案預設並以 FloorTypeSource 回報）"
           }
         },
         "required": [
@@ -3300,6 +4375,110 @@
       }
     },
     "command": "create_floor",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_floor_area_formula",
+      "description": "產出建照送審用的樓板面積計算式文字（矩形 長×寬、三角形 底×高÷2），並可寫成圖面上的 TextNote。來源是使用者已用區域邊界線／房間分隔線切分好的封閉區域，本工具不自行分解多邊形；無法判定為矩形或三角形的區域、以及含內環（開口、管道間、樓梯間等鏤空）的區域，都會列入 Undecomposed 回報而不編入計算式。每一項都會拿「四捨五入後的邊長乘積」與「實際幾何面積」對帳，差異超過容差即列入 Mismatches，且 dryRun=false 時預設會擋下寫入。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "目標視圖 ElementId。省略時使用目前作用中的視圖（建議在建地平面視圖作業）。"
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "指定要列入計算式的 Area／Room ElementId，順序即計算式列出順序。省略時取該視圖內所有已放置的 Area（若無 Area 則取 Room），並依上到下、左到右排序。"
+          },
+          "sourceType": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "area",
+              "room"
+            ],
+            "description": "sourceIds 省略時的自動收集對象。auto（預設）＝先找 Area，找不到才找 Room。",
+            "default": "auto"
+          },
+          "boundaryLocation": {
+            "type": "string",
+            "enum": [
+              "center",
+              "finish",
+              "coreCenter",
+              "coreBoundary"
+            ],
+            "description": "邊界取線位置。送照樓地板面積慣例算到牆心，故預設 center；若你的區域邊界線本身就是分割線（非牆），此參數不影響結果。",
+            "default": "center"
+          },
+          "label": {
+            "type": "string",
+            "description": "計算式抬頭文字，例如「一樓樓地板面積」。省略則不加抬頭。"
+          },
+          "itemPrefix": {
+            "type": "string",
+            "description": "每一項的編號前綴，例如 A 會產生 A1、A2。留空則不編號，直接列算式。",
+            "default": ""
+          },
+          "decimals": {
+            "type": "number",
+            "description": "邊長與面積的小數位數（四捨五入）。送審慣例為 2。",
+            "default": 2
+          },
+          "x": {
+            "type": "number",
+            "description": "TextNote 放置點 X（mm，專案座標）。dryRun=false 時必填。"
+          },
+          "y": {
+            "type": "number",
+            "description": "TextNote 放置點 Y（mm，專案座標）。dryRun=false 時必填。"
+          },
+          "textTypeName": {
+            "type": "string",
+            "description": "指定 TextNoteType 名稱。省略時使用專案中第一個文字類型，回傳值會列出實際用到哪一個。"
+          },
+          "areaUnitLabel": {
+            "type": "string",
+            "description": "合計列的面積單位文字。字型缺字時可改成 m2。",
+            "default": "㎡"
+          },
+          "angleToleranceDeg": {
+            "type": "number",
+            "description": "判定直角的角度容差（度）。四頂點且四角皆在容差內才視為矩形。",
+            "default": 1
+          },
+          "areaToleranceM2": {
+            "type": "number",
+            "description": "計算式乘積與實際幾何面積的允許差異（m²）。超過即列入 Mismatches；四捨五入本身就會產生微小差異，故不可設為 0。",
+            "default": 0.05
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只回傳算式與對帳結果，不在圖面建立 TextNote。確認對帳全過後再以 false 執行（需同時給 x/y）。",
+            "default": true
+          },
+          "allowMismatches": {
+            "type": "boolean",
+            "description": "false（預設）＝只要有任何一項對帳不符（Mismatches 非空），dryRun=false 就丟例外、不建立 TextNote。確認過那些差異是可接受的才帶 true 強制寫入。",
+            "default": false
+          }
+        },
+        "required": []
+      },
+      "title": "產出建照送審用的樓板面積計算式文字（矩形 長×寬、三角形 底×高÷2），並可寫成圖面上的 TextNote",
+      "annotations": {
+        "title": "產出建照送審用的樓板面積計算式文字（矩形 長×寬、三角形 底×高÷2），並可寫成圖面上的 TextNote",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_floor_area_formula",
     "implemented": true,
     "externalEffects": false
   },
@@ -3359,6 +4538,75 @@
   },
   {
     "tool": {
+      "name": "create_floors_from_beams",
+      "description": "樑圍出的封閉區自動建樓板：每格一塊，邊界在樑內緣，柱子也當邊界（樓板在柱位凹進去）。讀該樓層樑頂在 ±beamTopToleranceMm 內的樑與撐在下方的柱（含連結模型），依各自軸向取平面輪廓（樑端延伸 gapMm 補接縫），以 Revit 幾何核心把輪廓聯集，聯集中每個被圍住的洞就是一格；格內孤立的柱會變成開口。回傳的 Diagnostics 列出聯集底面與洞的數量，格子少於預期時先看這裡。已有樓板的格子跳過。樓板類型必須指定。預設 dryRun 只列出各格面積與開口數。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "levelName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "樓層名稱（完全相符；找不到直接報錯）。樓板建在這個樓層、板頂對齊樓層。"
+          },
+          "floorType": {
+            "type": "string",
+            "minLength": 1,
+            "description": "樓板類型，「族群名: 類型名」或唯一的類型名。"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否讀連結模型中的樑、柱與既有樓板（新樓板一律建在主模型）。"
+          },
+          "includeColumns": {
+            "type": "boolean",
+            "default": true,
+            "description": "柱子是否當邊界。"
+          },
+          "skipExisting": {
+            "type": "boolean",
+            "default": true,
+            "description": "格子內已有樓板時跳過。"
+          },
+          "gapMm": {
+            "type": "number",
+            "default": 20,
+            "description": "樑端沿樑軸延伸的長度（mm），補樑與樑／柱之間的小縫；格子比預期少時調大。"
+          },
+          "minAreaM2": {
+            "type": "number",
+            "default": 1,
+            "description": "小於此面積（m²）的區塊不建。"
+          },
+          "beamTopToleranceMm": {
+            "type": "number",
+            "default": 300,
+            "description": "樑頂（或既有板頂）與樓層高程的容許差（mm）。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "true 只預覽；false 才建立。"
+          }
+        },
+        "required": [
+          "levelName",
+          "floorType"
+        ]
+      },
+      "title": "樑圍出的封閉區自動建樓板：每格一塊，邊界在樑內緣，柱子也當邊界（樓板在柱位凹進去）",
+      "annotations": {
+        "title": "樑圍出的封閉區自動建樓板：每格一塊，邊界在樑內緣，柱子也當邊界（樓板在柱位凹進去）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_floors_from_beams",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "create_green_material",
       "description": "在 Revit 專案材質庫 (OST_Materials) 中實體發動 Duplicate/Create 獨立建立純淨綠建材或測試 Material (如 'test材質' 或 'GBM0104106_水性漆(居室外用)')。",
       "inputSchema": {
@@ -3397,6 +4645,115 @@
       }
     },
     "command": "create_green_material",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_grids",
+      "description": "依座標（公釐）批次建立直線網格線（軸線），可逐條指定名稱（如 1、2、A、B）。與既有網格線共線重疊者會略過（status=duplicate）；名稱已被其他網格線使用者不建立（status=name_conflict）。Revit 預設把軸號圓圈放在終點端，需要軸號在哪一端就把該端當 end。回傳逐筆 Results（status: created / duplicate / name_conflict / invalid / failed）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "grids": {
+            "type": "array",
+            "description": "要建立的網格線清單",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "網格線名稱（選填，未填用 Revit 自動編號）"
+                },
+                "startX": {
+                  "type": "number",
+                  "description": "起點 X（公釐）"
+                },
+                "startY": {
+                  "type": "number",
+                  "description": "起點 Y（公釐）"
+                },
+                "endX": {
+                  "type": "number",
+                  "description": "終點 X（公釐）"
+                },
+                "endY": {
+                  "type": "number",
+                  "description": "終點 Y（公釐）"
+                }
+              },
+              "required": [
+                "startX",
+                "startY",
+                "endX",
+                "endY"
+              ]
+            }
+          }
+        },
+        "required": [
+          "grids"
+        ]
+      },
+      "title": "依座標（公釐）批次建立直線網格線（軸線），可逐條指定名稱（如 1、2、A、B）",
+      "annotations": {
+        "title": "依座標（公釐）批次建立直線網格線（軸線），可逐條指定名稱（如 1、2、A、B）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_grids",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_grids_from_dwg",
+      "description": "依 CAD 指定圖層的直線建立 Revit 網格線（軸線）。參數與 preview_dwg_grids 相同，請先用相同參數預覽並經使用者確認。同一直線上被軸號圓圈打斷的線段會合併成一條；與既有網格線共線重疊者略過，名稱衝突者不建立。垂直軸線由下往上、水平軸線由左往右建立（軸號圓圈在上方／右方端）。此操作會修改 Revit 模型。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layerName": {
+            "type": "string",
+            "description": "CAD 軸線圖層名稱"
+          },
+          "minLengthMm": {
+            "type": "number",
+            "default": 3000,
+            "description": "合併後短於此長度（mm）的線不建立，預設 3000"
+          },
+          "extendMm": {
+            "type": "number",
+            "default": 0,
+            "description": "兩端各延伸長度（mm），預設 0"
+          },
+          "verticalLabels": {
+            "type": "string",
+            "enum": [
+              "numbers",
+              "letters"
+            ],
+            "default": "numbers",
+            "description": "垂直向軸線用數字或字母；水平向自動用另一種"
+          },
+          "autoName": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否自動命名"
+          }
+        },
+        "required": [
+          "layerName"
+        ]
+      },
+      "title": "依 CAD 指定圖層的直線建立 Revit 網格線（軸線）",
+      "annotations": {
+        "title": "依 CAD 指定圖層的直線建立 Revit 網格線（軸線）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_grids_from_dwg",
     "implemented": true,
     "externalEffects": false
   },
@@ -3608,6 +4965,74 @@
   },
   {
     "tool": {
+      "name": "create_opening_types",
+      "description": "批次建立門/窗『型別』（FamilySymbol）：複製指定的種子型別（seed）→ 命名 → 設定寬×高。輸入寬高單位為公分（cm），內部自動換算為 Revit 英尺。**只建立型別，絕不在模型中放置任何門窗實體**。可重複執行（idempotent）：同一族群中已存在同名型別則略過。適合把 CAD 門窗表的『編號→寬×高』一次生成整套型別，供後續 door-window-legend-tools 產生門窗圖例使用。寬或高任一參數設定不到即回滾該筆並列入 failed（不留尺寸錯一半的型別）。回傳 created / skipped / failed 三個清單。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "description": "要建立的型別清單，每筆對應一個門或窗型別。",
+            "items": {
+              "type": "object",
+              "properties": {
+                "typeName": {
+                  "type": "string",
+                  "description": "新型別名稱（如 D1f、W11）。"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "door",
+                    "window"
+                  ],
+                  "description": "門或窗：door=門（OST_Doors）、window=窗（OST_Windows）。"
+                },
+                "seedFamilyName": {
+                  "type": "string",
+                  "description": "種子族群名稱（要複製的來源 Family）。可先用 list_family_symbols 查詢可用族群。"
+                },
+                "seedTypeName": {
+                  "type": "string",
+                  "description": "種子型別名稱（該 Family 下要複製的來源 Type）。"
+                },
+                "widthCm": {
+                  "type": "number",
+                  "description": "寬度，單位公分（cm）。"
+                },
+                "heightCm": {
+                  "type": "number",
+                  "description": "高度，單位公分（cm）。"
+                }
+              },
+              "required": [
+                "typeName",
+                "category",
+                "seedFamilyName",
+                "seedTypeName",
+                "widthCm",
+                "heightCm"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "title": "批次建立門/窗『型別』（FamilySymbol）：複製指定的種子型別（seed）→ 命名 → 設定寬×高",
+      "annotations": {
+        "title": "批次建立門/窗『型別』（FamilySymbol）：複製指定的種子型別（seed）→ 命名 → 設定寬×高",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_opening_types",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "create_parallel_section_view",
       "description": "依牆面開孔位置自動建立平行剖面視圖。自動偵測牆上的套管族群，以開孔群組為單位裁剪剖面範圍；支援長牆分割（相鄰開孔 > 3m 則各自建立獨立剖面）、房間方向自動判定。無開孔時建立整面牆的全寬剖面。",
       "inputSchema": {
@@ -3813,6 +5238,198 @@
   },
   {
     "tool": {
+      "name": "create_sequence_numbers",
+      "description": "在視圖上依順序放置編號 TextNote，對象可以是任意元件（車位、設備、開口皆可）。支援數字（1,2,3）與字母（a,b,c）兩種序列，搭配 prefix 可組出 A1、A2；可選擇跳過含 4 的號碼。順序取自 elementIds 的給定次序，或依 Y 上到下、X 左到右自動排序。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "目標視圖 ElementId。省略時使用作用中的視圖。"
+          },
+          "elementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "要編號的元件 ElementId。order='given' 時，此陣列的順序就是編號順序。"
+          },
+          "category": {
+            "type": "string",
+            "description": "省略 elementIds 時，改以此 BuiltInCategory 名稱收集該視圖內的元件，例如 OST_Parking。"
+          },
+          "order": {
+            "type": "string",
+            "enum": [
+              "given",
+              "yx"
+            ],
+            "description": "given＝照 elementIds 的順序；yx＝依 Y 由上到下分排、同排 X 由左到右。給了 elementIds 預設 given，否則預設 yx。"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "letter"
+            ],
+            "description": "number＝1,2,3…；letter＝a,b,c…,z,aa,ab…。",
+            "default": "number"
+          },
+          "start": {
+            "type": "number",
+            "description": "起始序數（format=number 時即起始數字；format=letter 時 1 代表 a）。",
+            "default": 1
+          },
+          "prefix": {
+            "type": "string",
+            "description": "編號前綴。prefix='A' 搭配 format='number' 會產生 A1、A2。",
+            "default": ""
+          },
+          "upperCase": {
+            "type": "boolean",
+            "description": "format='letter' 時是否輸出大寫。",
+            "default": false
+          },
+          "skipFour": {
+            "type": "boolean",
+            "description": "true = 跳過所有含數字 4 的編號（僅對 format='number' 有意義）。",
+            "default": false
+          },
+          "offsetXMm": {
+            "type": "number",
+            "description": "編號文字相對元件中心的 X 偏移（mm）。",
+            "default": 0
+          },
+          "offsetYMm": {
+            "type": "number",
+            "description": "編號文字相對元件中心的 Y 偏移（mm）。",
+            "default": 0
+          },
+          "yToleranceMm": {
+            "type": "number",
+            "description": "order='yx' 時的分排容差（mm）。",
+            "default": 1500
+          },
+          "textTypeName": {
+            "type": "string",
+            "description": "指定 TextNoteType 名稱。省略時使用專案中第一個文字類型。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只回傳每個元件將取得的編號與放置點，不建立 TextNote。確認順序後再以 false 執行。",
+            "default": true
+          }
+        },
+        "required": []
+      },
+      "title": "在視圖上依順序放置編號 TextNote，對象可以是任意元件（車位、設備、開口皆可）",
+      "annotations": {
+        "title": "在視圖上依順序放置編號 TextNote，對象可以是任意元件（車位、設備、開口皆可）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_sequence_numbers",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_sheet_with_views",
+      "description": "新建一張圖紙，並把指定的視圖放上去（Revit 原生視埠）。呼叫前先問使用者：有沒有範本圖紙可以參考（例如同一系列的上一層圖紙）？有範本 → 給 templateSheetId：沿用範本的圖框類型與位置、可寫的圖紙參數（parameterOverrides 可覆寫，例如分組參數），每個視圖依名稱自動對應範本上的視埠（去掉結尾數字與括號內容後相同、且視圖類型相同，例如「樓梯_A-A'剖面1」對「樓梯_A-A'剖面」、「樓梯_3D模擬(2F)」對「樓梯_3D模擬」），放在同一個中心位置並套同一個視埠類型與標題位置；也可用 likeViewId 指定對應哪個範本視圖、用 centerMm 直接給圖紙座標。沒有範本 → 用 titleBlockTypeId（不填＝專案裡最常用的圖框，可用 get_titleblocks 查），視圖在圖框內（右側 20% 留給標題欄）自動排成格狀，之後可用 position_viewports_on_sheet 微調。建議先 dryRun:true 看對應與位置給使用者確認。一個視圖只能放在一張圖紙上（圖例可放多張；明細表不能用視埠放）。dryRun 會預測真實執行會不會略過：已在別張圖紙、樣板、明細表、清單內重複的視圖，problem 會寫原因（含所在圖紙編號），並回 wouldSkip／wouldPlace 數量；真實執行略過時也會說明是在哪張圖紙。圖紙座標單位 mm。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "string",
+            "description": "圖紙編號，例如 A-501（不能跟既有的重複）"
+          },
+          "name": {
+            "type": "string",
+            "description": "圖紙名稱，例如 樓梯詳圖 2F"
+          },
+          "templateSheetId": {
+            "type": "number",
+            "description": "範本圖紙 Element ID（選填；使用者說沒有範本就不填）"
+          },
+          "titleBlockTypeId": {
+            "type": "number",
+            "description": "圖框類型 ID（選填；有範本時預設用範本的圖框，沒範本時預設用專案最常用的）"
+          },
+          "views": {
+            "type": "array",
+            "description": "要放的視圖。可直接給視圖 ID，或物件 {viewId, likeViewId?, centerMm?}",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "viewId": {
+                      "type": "number"
+                    },
+                    "likeViewId": {
+                      "type": "number",
+                      "description": "對應範本圖紙上的哪個視圖（視圖 ID）"
+                    },
+                    "centerMm": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y"
+                      ],
+                      "description": "視埠中心的圖紙座標（mm），優先於範本位置"
+                    }
+                  },
+                  "required": [
+                    "viewId"
+                  ]
+                }
+              ]
+            }
+          },
+          "copySheetParameters": {
+            "type": "boolean",
+            "description": "有範本時是否沿用範本的圖紙參數（預設 true）"
+          },
+          "parameterOverrides": {
+            "type": "object",
+            "description": "圖紙參數名稱 → 值，例如 {\"圖紙分組\": \"02\"}"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true＝只回報打算怎麼建、視圖對應哪個範本視埠、放哪裡，不修改模型"
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "views"
+        ]
+      },
+      "title": "新建一張圖紙，並把指定的視圖放上去（Revit 原生視埠）",
+      "annotations": {
+        "title": "新建一張圖紙，並把指定的視圖放上去（Revit 原生視埠）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_sheet_with_views",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "create_sheets",
       "description": "依據指定的清單批次建立空的圖紙。",
       "inputSchema": {
@@ -3984,6 +5601,71 @@
       }
     },
     "command": "create_stair_text_note_with_leader",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_stair_tread_numbers",
+      "description": "在視圖裡替梯跑（可在連結模型）建 Revit 原生的踏板／豎板編號，可一次建多個。referenceOption 決定編號沿梯跑哪條線（Center/Left/Right/LeftQuarter/RightQuarter）；copyFromNumberSystemId 照某個既有編號的類型、顯示規則、對齊、方向、偏移與參數；parameterOverrides 覆寫個別參數（例如起始編號），參數名稱用 get_view_dimension_references 列出的名稱。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "視圖 Element ID"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "runId": {
+                  "type": "number",
+                  "description": "梯跑 ID（連結模型時填連結模型裡的 ID）"
+                },
+                "linkInstanceId": {
+                  "type": "number",
+                  "description": "梯跑在連結模型時，連結實體 ID"
+                },
+                "referenceOption": {
+                  "type": "string",
+                  "enum": [
+                    "Center",
+                    "Left",
+                    "Right",
+                    "LeftQuarter",
+                    "RightQuarter"
+                  ]
+                },
+                "copyFromNumberSystemId": {
+                  "type": "number",
+                  "description": "照這個既有踏板編號的設定（選填）"
+                },
+                "parameterOverrides": {
+                  "type": "object",
+                  "description": "參數名稱 → 值（選填）"
+                }
+              },
+              "required": [
+                "runId"
+              ]
+            }
+          }
+        },
+        "required": [
+          "viewId",
+          "items"
+        ]
+      },
+      "title": "在視圖裡替梯跑（可在連結模型）建 Revit 原生的踏板／豎板編號，可一次建多個",
+      "annotations": {
+        "title": "在視圖裡替梯跑（可在連結模型）建 Revit 原生的踏板／豎板編號，可一次建多個",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_stair_tread_numbers",
     "implemented": true,
     "externalEffects": false
   },
@@ -4247,7 +5929,7 @@
   {
     "tool": {
       "name": "create_wall",
-      "description": "在 Revit 中建立一面牆。需要指定起點、終點座標和高度。",
+      "description": "建立非結構直線牆，座標與高度為公釐。可明確指定樓層與基本牆類型；未指定樓層時使用目前平面視圖的樓層，無樓層則報錯。定位線為牆中心線、基準偏移為零。回傳值會揭露實際採用的樓層與牆類型（LevelSource / WallTypeSource）。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4269,12 +5951,29 @@
           },
           "height": {
             "type": "number",
-            "description": "牆高度（公釐）",
+            "exclusiveMinimum": 0,
+            "description": "牆不連續高度（公釐）",
             "default": 3000
+          },
+          "levelId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "基準樓層 ID（選填；與 levelName 同時提供時必須一致）"
+          },
+          "levelName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "基準樓層完整名稱（選填；需唯一且完全相符，找不到就報錯）"
+          },
+          "wallTypeId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "基本牆類型 ID（選填；與 wallType 同時提供時必須一致）"
           },
           "wallType": {
             "type": "string",
-            "description": "牆類型名稱（選填）"
+            "minLength": 1,
+            "description": "基本牆類型完整名稱（選填；找不到或重名時報錯）"
           }
         },
         "required": [
@@ -4284,14 +5983,174 @@
           "endY"
         ]
       },
-      "title": "在 Revit 中建立一面牆",
+      "title": "建立非結構直線牆，座標與高度為公釐",
       "annotations": {
-        "title": "在 Revit 中建立一面牆",
+        "title": "建立非結構直線牆，座標與高度為公釐",
         "readOnlyHint": false,
         "destructiveHint": false
       }
     },
     "command": "create_wall",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_wall_outline_area",
+      "description": "繞牆面積：沿整層外牆畫出區域邊界線外框，並可放置 Area 與面積標籤，是 create_floor_area_formula 的前置步驟。只能在建地平面圖（Area Plan）作業；在樓板平面圖呼叫會直接報錯，請先切到同樓層的建地平面圖。需要一個建物室內的種子點 x/y（mm），通常先用 pick_points 請使用者在 Revit 點一下。內外牆由 Revit 的房間封閉判定決定（在一定回滾的交易裡放暫時 Room 探測），探測期間暫時忽略房間分隔線與柱，模型不會被改動。dryRun=true（預設）只回傳外框面積、頂點與外牆清單；確認後以 dryRun=false 寫入。拿到外框後，使用者自行用區域邊界線切成矩形與三角形，再跑 create_floor_area_formula。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "種子點 X（mm，專案座標）：建物室內任一點。可用 pick_points 取得。"
+          },
+          "y": {
+            "type": "number",
+            "description": "種子點 Y（mm，專案座標）。"
+          },
+          "viewId": {
+            "type": "number",
+            "description": "建地平面圖 ElementId。省略時使用目前作用中的視圖（必須是建地平面圖）。"
+          },
+          "boundaryLocation": {
+            "type": "string",
+            "enum": [
+              "center",
+              "core",
+              "exterior"
+            ],
+            "description": "外框取線位置。center（預設）＝牆心，與送照樓地板面積慣例一致；core＝結構層中心；exterior＝外牆面（逐道牆依厚度外推，只支援直線牆）。",
+            "default": "center"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只回傳外框面積、頂點、外牆 ID，不寫入。確認後以 false 執行。",
+            "default": true
+          },
+          "placeArea": {
+            "type": "boolean",
+            "description": "dryRun=false 時是否在種子點放置 Area。",
+            "default": true
+          },
+          "tagArea": {
+            "type": "boolean",
+            "description": "放置 Area 時是否一併放面積標籤。",
+            "default": true
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      },
+      "title": "繞牆面積：沿整層外牆畫出區域邊界線外框，並可放置 Area 與面積標籤，是 create_floor_area_form",
+      "annotations": {
+        "title": "繞牆面積：沿整層外牆畫出區域邊界線外框，並可放置 Area 與面積標籤，是 create_floor_area_form",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_wall_outline_area",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "create_wall_sweeps",
+      "description": "在指定牆上用牆飾條（Wall Sweep）或分隔縫（Reveal）把牆等分：垂直方向沿牆長、水平方向沿牆高，divisions 等分會建立 divisions-1 條。可指定既有輪廓，或給 profileWidth/profileDepth 自動新建矩形輪廓族群。先用 listOnly 查專案有哪些飾條類型與輪廓，或用 dryRun 預覽等分位置。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "wallId": {
+            "type": "number",
+            "description": "要加飾條的牆 Element ID"
+          },
+          "divisions": {
+            "type": "number",
+            "description": "等分數（5 等分會建立 4 條）",
+            "default": 5
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "vertical",
+              "horizontal"
+            ],
+            "description": "vertical=垂直飾條沿牆長等分；horizontal=水平飾條沿牆高等分",
+            "default": "vertical"
+          },
+          "sweepKind": {
+            "type": "string",
+            "enum": [
+              "sweep",
+              "reveal"
+            ],
+            "description": "sweep=凸出的牆飾條；reveal=內凹的分隔縫",
+            "default": "sweep"
+          },
+          "wallSide": {
+            "type": "string",
+            "enum": [
+              "exterior",
+              "interior"
+            ],
+            "description": "附著在牆的哪一側",
+            "default": "exterior"
+          },
+          "distanceMeasuredFrom": {
+            "type": "string",
+            "enum": [
+              "base",
+              "top"
+            ],
+            "description": "水平飾條的距離基準（垂直飾條不適用）",
+            "default": "base"
+          },
+          "profileTypeId": {
+            "type": "number",
+            "description": "指定既有輪廓類型的 Element ID（選填，優先於自動建輪廓）"
+          },
+          "profileWidth": {
+            "type": "number",
+            "description": "自動建矩形輪廓的寬度 mm（沿牆面方向）；與 profileDepth 都給才會建立"
+          },
+          "profileDepth": {
+            "type": "number",
+            "description": "自動建矩形輪廓的凸出深度 mm（垂直牆面方向）"
+          },
+          "profileFamilyName": {
+            "type": "string",
+            "description": "自動建立的輪廓族群名稱（選填，預設 MCP-矩形輪廓-寬x深）"
+          },
+          "baseTypeId": {
+            "type": "number",
+            "description": "要複製的來源飾條類型 Element ID（選填，預設取第一個）"
+          },
+          "typeName": {
+            "type": "string",
+            "description": "新建飾條類型的名稱（選填）"
+          },
+          "listOnly": {
+            "type": "boolean",
+            "description": "只回報專案現有的飾條類型與輪廓清單，不動模型",
+            "default": false
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "只預演等分位置，不建立元素",
+            "default": false
+          }
+        }
+      },
+      "title": "在指定牆上用牆飾條（Wall Sweep）或分隔縫（Reveal）把牆等分：垂直方向沿牆長、水平方向沿牆高，divisi",
+      "annotations": {
+        "title": "在指定牆上用牆飾條（Wall Sweep）或分隔縫（Reveal）把牆等分：垂直方向沿牆長、水平方向沿牆高，divisi",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "create_wall_sweeps",
     "implemented": true,
     "externalEffects": false
   },
@@ -4316,7 +6175,8 @@
           },
           "windowType": {
             "type": "string",
-            "description": "窗類型名稱（選填）"
+            "minLength": 1,
+            "description": "窗類型名稱（選填；可用「族群名: 類型名」。指定了卻找不到或重名會報錯，不會自動換成別的類型）"
           },
           "sourceElementId": {
             "type": "number",
@@ -4821,7 +6681,7 @@
   {
     "tool": {
       "name": "door-window-legend-tools",
-      "description": "門窗圖例工具。mode=list 列出專案中已使用的門/窗型；mode=create 以 seed Legend 複製生成 A+ managed 圖例；mode=update 更新既有門窗圖例；mode=migrate 預覽或套用 legacy item 的 A+ ownership migration。",
+      "description": "門窗圖例工具。mode=list 列出專案中已使用的門/窗型；mode=create 以 seed Legend 複製生成 A+ managed 圖例；mode=update 更新既有門窗圖例；mode=migrate 預覽或套用 legacy item 的 A+ ownership migration；mode=scaffold_template 一鍵自動搭建空白門窗圖例樣板視圖（自動畫格線、放佔位文字與圖例）。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4839,9 +6699,10 @@
               "list",
               "create",
               "update",
-              "migrate"
+              "migrate",
+              "scaffold_template"
             ],
-            "description": "list 列出型別；create 建立新 Legend；update 更新既有 Legend；migrate 預覽或套用 legacy migration。"
+            "description": "list 列出型別；create 建立新 Legend；update 更新既有 Legend；migrate 預覽或套用 legacy migration；scaffold_template 自動搭建空白圖例樣板視圖。"
           },
           "layoutDirection": {
             "type": "string",
@@ -4858,7 +6719,7 @@
           },
           "seedLegendViewId": {
             "type": "number",
-            "description": "create 使用的 seed Legend 視圖 ID。若缺少，工具會要求先呼叫 list_seeds 讓使用者選擇。"
+            "description": "create/scaffold_template 使用的 seed Legend 視圖 ID。若缺少，工具會要求先呼叫 list_seeds 讓使用者選擇。"
           },
           "legendViewId": {
             "type": "number",
@@ -4879,6 +6740,28 @@
               "type": "string"
             },
             "description": "migrate apply=true 時可選，限定本次套用的 item key；ambiguous、overlap、unresolved 仍一律跳過。"
+          },
+          "columns": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 7,
+            "description": "scaffold_template 專用。每列格位數（欄數），範圍 1..20，預設 7。"
+          },
+          "rows": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 3,
+            "description": "scaffold_template 專用。列數，範圍 1..20，預設 3。"
+          },
+          "templateName": {
+            "type": "string",
+            "description": "scaffold_template 專用。產生的空白樣板視圖名稱，預設 '01_門窗圖例表樣板'。"
+          },
+          "flLineStyleName": {
+            "type": "string",
+            "description": "scaffold_template 專用。FFL 基準線使用的細部線型名稱，預設 '中級線0.3'。"
           }
         },
         "required": [
@@ -5080,6 +6963,45 @@
   },
   {
     "tool": {
+      "name": "export_dwg_size_table",
+      "description": "把連結 CAD 上的結構尺寸表轉成 CSV，供人審核後給翻模用。讀目前平面視圖中連結 CAD 的尺寸表圖層（「編號／尺寸」表頭，柱／大梁／小梁三區；認得逗號清單、a1~a4 範圍、「其餘 X開頭」、逗號結尾接下一列、「單位：cm」），輸出一編號一列的 CSV（類別,編號,寬mm,深mm,來源；範圍展開、「其餘」保留一列）。不修改模型。回傳 rows、unit、skipped（略過的基礎／板厚等區段）與 unparsed（讀不懂的列，要人看）。\n流程：匯出 → 人打開 CSV 核對、補上表上漏列的編號（例：大梁,WG3,600,900,人工補）→ 把 CSV 路徑交給 create_columns_from_dwg / create_beams_from_dwg 的 sizeTableCsv。\n已存在的 CSV 預設不覆寫（可能已被人補過），確定要重匯出才給 overwrite=true。DWG 需要 ODA File Converter，DXF 不需要。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tableLayer": {
+            "type": "string",
+            "description": "尺寸表所在的 CAD 圖層，例如 K-尺寸表"
+          },
+          "cadId": {
+            "type": "number",
+            "description": "（選填）CAD 連結的 ElementId；視圖內只有一支連結時可省略"
+          },
+          "outputPath": {
+            "type": "string",
+            "description": "（選填）CSV 輸出完整路徑；預設 文件\\RevitMCP\\size-tables\\<CAD 檔名>.csv"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "description": "（選填）CSV 已存在時是否覆寫，預設 false（避免蓋掉人工修改）"
+          }
+        },
+        "required": [
+          "tableLayer"
+        ]
+      },
+      "title": "把連結 CAD 上的結構尺寸表轉成 CSV，供人審核後給翻模用",
+      "annotations": {
+        "title": "把連結 CAD 上的結構尺寸表轉成 CSV，供人審核後給翻模用",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "export_dwg_size_table",
+    "implemented": true,
+    "externalEffects": true
+  },
+  {
+    "tool": {
       "name": "export_families",
       "description": "把專案中已載入的可編輯族群另存為 .rfa 檔到指定資料夾,建立可重用元件庫。預設匯出管配件(OST_PipeFitting)與管附件(OST_PipeAccessory)。自動依類別建立子資料夾;subFolderBySeries=true 時再依族群名稱系列(CIP/DWV/碳鋼.../)細分。略過系統族群、現地(in-place)與不可編輯族群。",
       "inputSchema": {
@@ -5193,6 +7115,49 @@
   },
   {
     "tool": {
+      "name": "export_view_image",
+      "title": "視圖輸出影像",
+      "description": "把 Revit 視圖輸出成 PNG 影像回傳給 AI 檢視（不需要使用者截圖）。可指定視圖名稱/ID，或用 focusElementIds 在「AI檢討_結果3D」視圖以剖面框框住指定元素後輸出，適合修改後目視確認或查看檢討結果。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewName": {
+            "type": "string",
+            "description": "視圖名稱（省略 = 作用視圖）"
+          },
+          "viewId": {
+            "type": "number",
+            "description": "視圖 Element ID"
+          },
+          "focusElementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "聚焦這些主模型元素（自動建立剖面框）"
+          },
+          "marginMm": {
+            "type": "number",
+            "description": "聚焦時剖面框外擴距離 mm（預設 1500）"
+          },
+          "pixelSize": {
+            "type": "number",
+            "description": "影像寬度像素（預設 1600，400-4000）"
+          }
+        }
+      },
+      "annotations": {
+        "title": "視圖輸出影像",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "export_view_image",
+    "implemented": true,
+    "externalEffects": true
+  },
+  {
+    "tool": {
       "name": "flip_element",
       "description": "翻轉指定的 Revit 建築元素（例如門或窗）。可以選擇翻轉面向(facing)或開向(hand)。",
       "inputSchema": {
@@ -5220,6 +7185,42 @@
       }
     },
     "command": "flip_element",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "generate_egress_sheet_note",
+      "title": "避難檢討圖紙說明與明細表產生（法規正確性未驗證）",
+      "description": "【狀態】路徑計算已於 Revit 2025 以單一範例模型實機驗證；法規條文正確性未驗證。建立或更新 Revit 專案中的「避難步行距離檢討表」明細表（預設僅存於 Revit 明細表清單、不直接排版到檢討樓層的圖紙上），並於指定圖紙放置法規檢討綜整說明文字（TextNote）。此工具會修改模型（Transaction）且具破壞性，會刪除：目標圖紙上所有內文含「避難步行距離」或「建築技術規則第93條」的既有 TextNote（包含使用者自己寫的備註），以及同名明細表（一律刪除並重建，其在所有圖紙上的既有放置一併消失，無論 placeScheduleOnSheet 為何；placeScheduleOnSheet 為 true 時僅在目標圖紙重新放置一份）。重建的明細表只列出有檢核結果的房間（篩選器回傳於 ScheduleFilter）。回應會回報刪除了什麼：DeletedTextNoteCount 與 DeletedTextNoteIds（被刪的 TextNote 數量與 ID）、RemovedSchedulePlacementCount 與 RemovedSchedulePlacements（隨舊明細表消失的圖紙放置，含圖號）、ScheduleDeletedAndRecreated 與 OldScheduleId → NewScheduleId。沒有 dryRun，建議在檔案副本上執行。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheetNumber": {
+            "type": "string",
+            "description": "要放置法規檢討說明備註的目標圖號，例如 \"A-101\""
+          },
+          "regulationNoteText": {
+            "type": "string",
+            "description": "AI 根據建築技術規則自動彙整的法規說明與結論文字，支援換行符號"
+          },
+          "placeScheduleOnSheet": {
+            "type": "boolean",
+            "description": "是否將「避難步行距離檢討表」直接排版放置到圖紙上（預設 false，不放置於圖紙上，僅建立為 Revit 明細表視圖）"
+          }
+        },
+        "required": [
+          "sheetNumber",
+          "regulationNoteText"
+        ]
+      },
+      "annotations": {
+        "title": "避難檢討圖紙說明與明細表產生（法規正確性未驗證）",
+        "readOnlyHint": false,
+        "destructiveHint": true
+      }
+    },
+    "command": "generate_egress_sheet_note",
     "implemented": true,
     "externalEffects": false
   },
@@ -5344,6 +7345,42 @@
       }
     },
     "command": "get_all_sheets",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "get_all_tags",
+      "description": "一次讀取全專案所有標籤（Tag）資料。涵蓋 IndependentTag（門/窗/梁/柱/牆/材料/多類別標籤）與空間標籤（房間 RoomTag、面積 AreaTag、空間 SpaceTag）。每筆重點回傳：標籤頭座標 TagHeadPosition{x,y,z}（mm）、標註對象 TaggedElements（哪根梁/柱/房間，含 ElementId、類別、族群、類型、Mark；被標註者若在連結模型會標示來源與引線末端座標）、TagText 顯示文字、HasLeader、Orientation、所在視圖 ViewId/ViewName。可用 viewName 只掃單一視圖、category 篩選標籤類別（子字串比對，如「門」「柱」「房間」）、includeSpatialTags 關閉空間標籤、maxCount 限制數量。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewName": {
+            "type": "string",
+            "description": "只回傳指定視圖名稱內的標籤（選填；預設掃全專案所有視圖）"
+          },
+          "category": {
+            "type": "string",
+            "description": "依標籤所屬類別名稱做子字串篩選（選填，如「門標籤」「結構柱標籤」「房間標籤」）"
+          },
+          "includeSpatialTags": {
+            "type": "boolean",
+            "description": "是否包含房間/面積/空間標籤（預設 true）"
+          },
+          "maxCount": {
+            "type": "number",
+            "description": "最大回傳標籤數量（預設 5000）"
+          }
+        }
+      },
+      "title": "一次讀取全專案所有標籤（Tag）資料",
+      "annotations": {
+        "title": "一次讀取全專案所有標籤（Tag）資料",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_all_tags",
     "implemented": true,
     "externalEffects": false
   },
@@ -5547,15 +7584,51 @@
   },
   {
     "tool": {
+      "name": "get_door_window_coordinates",
+      "description": "一次撈全部門窗的座標清單：插入點 (LocationPoint) 與 boundingbox（含中心點），座標為 mm。可依門/窗/全部與樓層篩選，並可選擇一併掃描連結模型（自動套用 Transform 轉專案座標）。回傳每筆含 ElementId、族群、類型、標記、樓層、宿主牆ID、朝向。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "門 / 窗 / 全部（預設全部）。也接受 Doors / Windows。"
+          },
+          "level": {
+            "type": "string",
+            "description": "只回傳指定樓層名稱的門窗（選填）"
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "description": "是否一併掃描連結模型的門窗（預設 false）"
+          },
+          "maxCount": {
+            "type": "number",
+            "description": "最大回傳數量（預設 1000）"
+          }
+        }
+      },
+      "title": "一次撈全部門窗的座標清單：插入點 (LocationPoint) 與 boundingbox（含中心點），座標為 mm",
+      "annotations": {
+        "title": "一次撈全部門窗的座標清單：插入點 (LocationPoint) 與 boundingbox（含中心點），座標為 mm",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_door_window_coordinates",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "get_dwg_beam_layers",
-      "description": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層。使用前請確認 Revit 已開啟平面視圖且已匯入 CAD 檔案。",
+      "description": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層；layerDetails 為每個圖層的 lineCount（線段數，與 preview_dwg_beams 的 rawLineCount 同一收集規則：Line 算 1 段、PolyLine 每個非零長相鄰頂點算 1 段），可用來判斷哪一層才是要處理的線。使用前請確認 Revit 已開啟平面視圖且已匯入 CAD 檔案。",
       "inputSchema": {
         "type": "object",
         "properties": {}
       },
-      "title": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層",
+      "title": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層；l",
       "annotations": {
-        "title": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層",
+        "title": "掃描目前 Revit 平面視圖中所有 CAD 匯入/連結的圖層名稱，回傳圖層清單並自動推薦可能包含樑、標註文字的圖層；l",
         "readOnlyHint": true,
         "destructiveHint": false
       }
@@ -5604,6 +7677,73 @@
       }
     },
     "command": "get_dwg_column_layers",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "get_element_faces_in_view",
+      "title": "列出元件在視圖中的面",
+      "description": "列出一個元件（主模型或連結模型，例如梯跑、平台、樓板、牆、柱）在某張剖面／立面裡看起來是一條線的平面：axis（U＝法向沿視圖左右、在圖上是直立線；V＝法向沿上下、在圖上是水平線）、位置 pos（mm）、範圍 extent、參考字串 stable（可直接給 create_dimensions_from_references）。回應含 diagnostics（找到幾個實體、檢查幾個面、各因什麼被略過：非平面／方向不對／不在裁剪範圍／沒有參考），0 個面時可據此判斷原因；梯跑／平台 0 個面時另有 hint 指向所屬樓梯元件（梯跑單獨取不到面，請改查所屬樓梯 stairsId）。回應大小控制（行為變更：舊版一次回全部面，單座樓梯可達 55–84 KB，現預設只回前 50 個面）：limit（預設 50，0＝不限，負數報錯）、offset（預設 0）、summaryOnly（true＝只回各 axis 的面數 countsByAxis 與 diagnostics，不含逐面內容）；一律回 faceCount（真實總數）、returnedCount、truncated，被截斷時有 nextOffset。元件是 Level／Grid 時回傳 datum：stable ＝元件本身的參考（new Reference(元件)，**給 create_dimensions_from_references 用這個**），另附 curveStable（Grid 曲線的參考）／planeStable（Level 平面的參考）供備援——但實測參考 Level 的尺寸標註在剖面上不會顯示，剖面要量樓層高度時改用該高程上看得見的實體面（梁頂、牆頂、樓板面）。只讀。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "視圖 Element ID"
+          },
+          "elementId": {
+            "type": "number",
+            "description": "元件 ID（連結模型時填連結模型裡的 ID）"
+          },
+          "linkInstanceId": {
+            "type": "number",
+            "description": "元件在連結模型時，連結實體 ID（選填）"
+          },
+          "axis": {
+            "type": "string",
+            "enum": [
+              "U",
+              "V",
+              "other"
+            ],
+            "description": "只列這個方向的面（選填）"
+          },
+          "withinCrop": {
+            "type": "boolean",
+            "description": "只列在視圖裁剪範圍內的面（預設 true）"
+          },
+          "includeEdges": {
+            "type": "boolean",
+            "description": "也列出沿視線方向、在剖面上看成一點的邊（預設 false）"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "最多回傳幾個面（預設 50，0＝不限，負數報錯）"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "略過前幾個面（預設 0；用上一頁回傳的 nextOffset 翻頁）"
+          },
+          "summaryOnly": {
+            "type": "boolean",
+            "description": "true＝只回各 axis 的面數（countsByAxis）與 diagnostics，不含逐面內容（預設 false）"
+          }
+        },
+        "required": [
+          "viewId",
+          "elementId"
+        ]
+      },
+      "annotations": {
+        "title": "列出元件在視圖中的面",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_element_faces_in_view",
     "implemented": true,
     "externalEffects": false
   },
@@ -5835,6 +7975,53 @@
   },
   {
     "tool": {
+      "name": "get_linked_stairs",
+      "description": "列出主模型與連結模型裡的樓梯（Revit 原生樓梯），每座附底／頂樓層、級數、級高、級深、範圍，以及梯跑（id、級數、起訖高程、寬度、路徑起訖點）與平台（id、高程、厚度）。給 viewId 時只列在該視圖裁剪範圍內的，位置用視圖座標（u/v/w mm）；不給 viewId 時沒有視圖座標，只回傳世界座標的 worldBox。linkInstanceId 找不到時回報錯誤。只讀。回應預設分頁：limit 預設 20（0＝不限）、offset 預設 0；一律回真正總數 count、returnedCount、truncated，被截斷時回 nextOffset。梯跑路徑起訖點預設不回，要的話 includePaths:true。stairIds 可只取指定樓梯。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "只列這張視圖裁剪範圍內的樓梯（選填）"
+          },
+          "linkInstanceId": {
+            "type": "number",
+            "description": "只看這個連結實體（選填；不填＝主模型＋所有已載入連結）"
+          },
+          "includePaths": {
+            "type": "boolean",
+            "description": "是否回梯跑路徑起訖點（預設 false）"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "一次最多回幾座樓梯（預設 20；0＝不限；負數會報錯）"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "從第幾座開始（預設 0）"
+          },
+          "stairIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只取這些樓梯 ID（選填）"
+          }
+        }
+      },
+      "title": "列出主模型與連結模型裡的樓梯（Revit 原生樓梯），每座附底／頂樓層、級數、級高、級深、範圍，以及梯跑（id、級數、起",
+      "annotations": {
+        "title": "列出主模型與連結模型裡的樓梯（Revit 原生樓梯），每座附底／頂樓層、級數、級高、級深、範圍，以及梯跑（id、級數、起",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_linked_stairs",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "get_material_graphics",
       "description": "讀取材質「圖形」頁籤的設定：是否使用彩現外觀著色、著色顏色、透明度，以及表面／切割的前景與背景填充樣式與顏色。唯讀。作用在目前作用中的文件（要讀連結檔的材質，須先把該連結檔開成作用文件）。觸發條件：使用者問材質顏色、著色顏色、材質填充圖案、材質 hatch、為什麼這個材質在平面圖是這個顏色。",
       "inputSchema": {
@@ -5972,6 +8159,60 @@
   },
   {
     "tool": {
+      "name": "get_model_snapshot",
+      "title": "模型狀態快照",
+      "description": "一次取得 Revit 目前狀態，不需要截圖：文件、作用視圖（含平面視圖範圍）、目前選取、樓層與標高、軸網、連結模型、主要類別數量、警告總數、變更序號 changeSeq。開始任何建模或檢討前先呼叫，用來確認 AI 對模型的認知是最新的。長度值單位 mm。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "模型狀態快照",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_model_snapshot",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "get_model_warnings",
+      "title": "模型警告清單",
+      "description": "讀取 Revit 警告（依訊息分組，含數量與範例元素 ID）。修改模型後用 elementIds 只看受影響元素的警告，可提早發現重疊牆、重複實例、房間未封閉等建置錯誤。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "elementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只回傳涉及這些元素的警告"
+          },
+          "contains": {
+            "type": "string",
+            "description": "訊息文字篩選（部分比對）"
+          },
+          "maxGroups": {
+            "type": "number",
+            "description": "最多回傳幾組訊息（預設 50）"
+          }
+        }
+      },
+      "annotations": {
+        "title": "模型警告清單",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_model_warnings",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "get_project_info",
       "description": "取得目前開啟的 Revit 專案基本資訊，包括專案名稱、建築物名稱、業主等。",
       "inputSchema": {
@@ -5986,6 +8227,38 @@
       }
     },
     "command": "get_project_info",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "get_recent_changes",
+      "title": "模型變更紀錄",
+      "description": "取得模型變更紀錄（使用者手動或 AI 的每筆交易：新增/修改/刪除數量、類別、範例 ID）。把 get_model_snapshot 回傳的 changeSeq 當 sinceSeq 傳入，就能知道之後使用者在 Revit 改了什麼，避免拿過期狀態做決策。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sinceSeq": {
+            "type": "number",
+            "description": "只回傳序號大於此值的紀錄（預設 0 = 全部）"
+          },
+          "limit": {
+            "type": "number",
+            "description": "最多筆數（預設 50，上限 200）"
+          },
+          "currentDocumentOnly": {
+            "type": "boolean",
+            "description": "只看目前文件（預設 true）"
+          }
+        }
+      },
+      "annotations": {
+        "title": "模型變更紀錄",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_recent_changes",
     "implemented": true,
     "externalEffects": false
   },
@@ -6149,7 +8422,7 @@
       "title": "計算房間內部表面積（牆面、地板、天花板），支援門窗開口扣除",
       "annotations": {
         "title": "計算房間內部表面積（牆面、地板、天花板），支援門窗開口扣除",
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "destructiveHint": false
       }
     },
@@ -6347,6 +8620,40 @@
   },
   {
     "tool": {
+      "name": "get_template_filter_overrides",
+      "description": "讀取指定視圖樣板中篩選器的圖形覆寫細節（投影/表面線與填實圖案、切割線與填實圖案、透明度、半色調、可見性）。唯讀，可用於複製前的來源預覽與核對。省略 filterNames 時回傳該樣板所有篩選器。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "templateId": {
+            "type": "number",
+            "description": "視圖樣板的 Element ID（須為 IsTemplate 的視圖，可用 get_view_templates 取得）"
+          },
+          "filterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "要讀取的篩選器名稱清單（選填，省略則回傳全部）"
+          }
+        },
+        "required": [
+          "templateId"
+        ]
+      },
+      "title": "讀取指定視圖樣板中篩選器的圖形覆寫細節（投影/表面線與填實圖案、切割線與填實圖案、透明度、半色調、可見性）",
+      "annotations": {
+        "title": "讀取指定視圖樣板中篩選器的圖形覆寫細節（投影/表面線與填實圖案、切割線與填實圖案、透明度、半色調、可見性）",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_template_filter_overrides",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "get_titleblocks",
       "description": "取得專案中所有可用的圖框（Title Blocks）類型。",
       "inputSchema": {
@@ -6393,6 +8700,52 @@
       }
     },
     "command": "get_types_by_category",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "get_view_dimension_references",
+      "title": "讀取視圖尺寸標註參考",
+      "description": "讀出一張視圖裡每個尺寸標註量的是哪些參考：連結模型或主模型的哪個元件（類別、名稱、所屬樓梯、樓層）、哪個面或邊、在視圖座標的位置（u/v mm），以及參考字串 stable、標註類型、標註線位置、各段數值與文字位置。也列出視圖裡的踏板／豎板編號（掛在哪個梯跑、參考位置 Left/Center/Right…、顯示規則、參數如起始編號）。只讀。用途：要把一張圖的標註照樣做到另一張圖之前，先看原本標了什麼。回應可能很大（每個標註帶完整參考幾何，93 個標註約 28 萬字元），所以預設分頁：limit 預設 20（0＝不限、負數報錯）、offset 預設 0；一律回 dimensionCount（視圖內標註總數）、returnedCount、offset、truncated，被截斷時回 nextOffset，照著繼續翻頁。建議先用 summaryOnly:true 看全貌（每個標註只回 id、類型、段數、總值、參考到的元件 id／類別，不含幾何），再用 dimensionIds 取需要的完整內容。每個線性標註（完整與 summaryOnly 模式）都回 line：{origin:{u,v}, direction:{u,v,w,du,dv}（du/dv＝視圖平面單位向量）, orientation:\"alongU\"|\"alongV\"|\"oblique\", positionAxis:\"v\"|\"u\"|null, positionMm}。沿 U 的線 positionAxis 為 v、positionMm 即線的 v（唯一有意義的座標），沿 V 的線反之；斜向線兩者為 null，請用 origin＋direction。要移動標註線只改 positionMm，沿線方向的座標沒有意義（origin 在線上的位置是任意的）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "視圖 Element ID"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "一次最多回幾個標註（預設 20；0＝不限；負數會報錯）"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "從第幾個標註開始（依標註 id 排序，預設 0）"
+          },
+          "dimensionIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只取這些標註 ID（選填）；分頁套用在篩選後的結果"
+          },
+          "summaryOnly": {
+            "type": "boolean",
+            "description": "true＝每個標註只回 id、類型名、段數、總值、參考到的元件 id／類別（不含幾何與 stable），編號系統也省略參數清單（預設 false）"
+          }
+        },
+        "required": [
+          "viewId"
+        ]
+      },
+      "annotations": {
+        "title": "讀取視圖尺寸標註參考",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "get_view_dimension_references",
     "implemented": true,
     "externalEffects": false
   },
@@ -6705,7 +9058,7 @@
       "annotations": {
         "title": "原子化命令：讀 Excel → 對每張有列印範圍的 worksheet 建立 Drafting View → 畫框線（m",
         "readOnlyHint": false,
-        "destructiveHint": false
+        "destructiveHint": true
       }
     },
     "command": "import_excel_to_drafting_views",
@@ -6838,6 +9191,63 @@
     "command": "inject_green_material_into_family",
     "implemented": true,
     "externalEffects": true
+  },
+  {
+    "tool": {
+      "name": "join_element_geometry",
+      "description": "接合實體重疊的元素（柱切牆、牆與樓板等）。以指定來源類別為中心，與「實體真的相交」的 target 類別元素做幾何接合（JoinGeometry）。只接合實體重疊者（ElementIntersectsElementFilter），不會把只是靠近的元素硬接起來；已接合的配對略過。sourceCuts=true（預設）時確保來源元素切割目標元素（例如柱切牆）。預設 target 為 Walls、Floors、StructuralFraming。常見用法：柱切牆 ＝ sourceCategories: [StructuralColumns, Columns]、targetCategories: [Walls]。dryRun=true（預設）只列出會接合的配對，不改模型。反向操作為 unjoin_element_joins。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceCategory": {
+            "type": "string",
+            "description": "來源類別名稱（不含 OST_ 前綴，例如 StructuralColumns、Walls）。與 sourceCategories 擇一"
+          },
+          "sourceCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "多個來源類別（例如 [\"StructuralColumns\", \"Columns\"]）。與 sourceCategory 擇一"
+          },
+          "targetCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "目標類別名稱陣列（選填，預設 Walls、Floors、StructuralFraming）"
+          },
+          "elementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "要處理的來源 Element ID 列表（選填，預設為來源類別全部）"
+          },
+          "viewId": {
+            "type": "number",
+            "description": "視圖 ID（選填，未給 elementIds 時用來限縮範圍）"
+          },
+          "sourceCuts": {
+            "type": "boolean",
+            "description": "接合後確保來源元素切割目標元素（預設 true）"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）只列出會接合的配對；false 才寫入模型"
+          }
+        }
+      },
+      "title": "接合實體重疊的元素（柱切牆、牆與樓板等）",
+      "annotations": {
+        "title": "接合實體重疊的元素（柱切牆、牆與樓板等）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "join_element_geometry",
+    "implemented": true,
+    "externalEffects": false
   },
   {
     "tool": {
@@ -7083,13 +9493,27 @@
     "tool": {
       "name": "list_cameras",
       "title": "列出透視相機（相機管理）",
-      "description": "列出專案中所有透視相機，逐台回報相機管理面板看到的同一份資料：所在樓層（室內＝眼睛所在房間的樓層、室外＝眼睛正下方的建築樓層，附判定來源）、離樓板高度（cm 與 mm）、水平角（0°=+Y 順時針）、俯仰角、視野角（左／右／下／上邊界與水平／垂直總角）、遠裁剪、室內／室外與眼睛所在房間、相機放置時記錄的平面、③ 位置圖底圖挑選器會選哪張平面與步驟、已連結的 Key Plan 平面／剖面／等角視圖 id（KeyPlan.PlanLevelMismatch＝平面的樓層與相機目前樓層不符，重跑一鍵 4 視圖會重建）、剖面方向與剖面位置設定、這台相機是否啟用「剖面轉 90°」（SectionOrientation.Rotate90）、剖面是否被手動移過。唯讀。觸發條件：相機清單、相機管理、Key Plan、人視高檢查、camera list。",
+      "description": "列出專案中所有透視相機，逐台回報相機管理面板看到的同一份資料：所在樓層（室內＝眼睛所在房間的樓層、室外＝眼睛正下方的建築樓層，附判定來源）、離樓板高度（cm 與 mm）、水平角（0°=+Y 順時針）、俯仰角、視野角（左／右／下／上邊界與水平／垂直總角）、遠裁剪、室內／室外與眼睛所在房間、相機放置時記錄的平面、③ 位置圖底圖挑選器會選哪張平面與步驟、已連結的 Key Plan 平面／剖面／等角視圖 id（KeyPlan.PlanLevelMismatch＝平面的樓層與相機目前樓層不符，重跑一鍵 4 視圖會重建）、剖面方向與剖面位置設定、這台相機是否啟用「剖面轉 90°」（SectionOrientation.Rotate90）、剖面是否被手動移過。唯讀。回應很大（約 2 KB／台）：可用 summaryOnly:true 只回每台的 Id、Name、Level、HeightAboveLevelCm、YawDeg、PitchDeg，或用 limit／offset 分頁（回 TotalCount、ReturnedCount、Truncated、NextOffset）；三者全省略時輸出與舊版完全相同。觸發條件：相機清單、相機管理、Key Plan、人視高檢查、camera list。",
       "inputSchema": {
         "type": "object",
         "properties": {
           "nameContains": {
             "type": "string",
             "description": "只列名稱包含此字串的相機（不分大小寫；省略＝全部）"
+          },
+          "summaryOnly": {
+            "type": "boolean",
+            "description": "true＝每台只回 Id、Name、Level、HeightAboveLevelCm、YawDeg、PitchDeg（預設 false）"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "最多回傳幾台（省略或 0＝不限；負數報錯）"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "略過前幾台（預設 0；用 NextOffset 翻頁）"
           }
         },
         "required": []
@@ -7726,6 +10150,83 @@
   },
   {
     "tool": {
+      "name": "pick_elements",
+      "description": "讓使用者在 Revit 點選元件，回傳 Id、名稱、品類、族群／類型、樓層與點選位置（mm）。single 點一個就結束；multiple 可連續點或框選，按選項列的「完成」結束。可用 categories 限制只能點某些品類。不會改變 Revit 目前的選取集；只想讀使用者「已經選好」的東西請用 get_selected_elements。呼叫後會停在 Revit 等使用者點選，最多等 300 秒；呼叫前先告訴使用者要切到 Revit 視窗點什麼。等待期間其他 Revit 命令會排隊。使用者按 ESC 取消。逾時後 Revit 仍在點選狀態，之後點的結果不會回傳，請使用者按 ESC 離開。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "default": "single",
+            "description": "single = 點一個元件；multiple = 點多個，按「完成」結束。"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "只允許點選這些品類。可用內建名稱（OST_Walls 或 Walls）或專案內顯示名稱（牆）。省略 = 不限品類。名稱查不到會直接報錯，可先用 list_categories 查。"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "顯示在 Revit 狀態列的提示。"
+          }
+        },
+        "required": []
+      },
+      "title": "讓使用者在 Revit 點選元件，回傳 Id、名稱、品類、族群／類型、樓層與點選位置（mm）",
+      "annotations": {
+        "title": "讓使用者在 Revit 點選元件，回傳 Id、名稱、品類、族群／類型、樓層與點選位置（mm）",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "pick_elements",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "pick_points",
+      "description": "讓使用者在 Revit 作用視圖點選一或多個位置，回傳點的座標（mm，Revit 內部座標，可直接餵給其他吃 mm 座標的工具）。用於「在這個封閉區域裡點一下」「從這裡量到那裡」這類需要使用者指定位置的流程。需要平面、剖面、立面或製圖視圖（3D 視圖要先設工作平面）。呼叫後會停在 Revit 等使用者點選，最多等 300 秒；呼叫前先告訴使用者要切到 Revit 視窗點什麼。等待期間其他 Revit 命令會排隊。使用者按 ESC 取消。逾時後 Revit 仍在點選狀態，之後點的結果不會回傳，請使用者按 ESC 離開。回傳 Status：complete（點完）／partial（指定點數前按 ESC，只回傳已點的）／cancelled（一點都沒點）。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "要點幾個點。省略 = 一直點到使用者按 ESC（最多 100 點）。"
+          },
+          "snap": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否啟用物件鎖點（端點、中點、交點、中心、垂直、最近點等）。"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "顯示在 Revit 狀態列的提示，例如「請點選要計算面積的房間內部」。程式會自動附上第幾點。"
+          }
+        },
+        "required": []
+      },
+      "title": "讓使用者在 Revit 作用視圖點選一或多個位置，回傳點的座標（mm，Revit 內部座標，可直接餵給其他吃 mm 座標",
+      "annotations": {
+        "title": "讓使用者在 Revit 作用視圖點選一或多個位置，回傳點的座標（mm，Revit 內部座標，可直接餵給其他吃 mm 座標",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "pick_points",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "place_family_instances",
       "description": "批次把族群實例放置到指定世界座標點，可放置後設定實例參數。這是本專案第一個不綁死品類的泛用放置工具——place_furniture 寫死 OST_Furniture、create_door/create_window 需要 hosting 牆，都無法放風口（Air Terminal）等 MEP 族群。placements 每筆優先用 typeId（FamilySymbol 的 ElementId）直接取用，不做名稱比對；未給 typeId 才走 familyName/typeName 名稱比對（支援「FamilyName: TypeName」複合寫法）。名稱比對採兩段式：給了 familyName 就只在該族群底下比對 typeName，命中多個會直接報錯要求改用 typeId，不會悶聲選第一個；familyName 為空才允許 typeName 全域比對，同樣命中多個會報錯。x/y/z 皆為世界座標，單位 mm，get_space_centroid 回傳的座標可直接餵入（歷史註記：2026-08-14 曾實測 z 是「相對所在樓層標高的偏移」而非世界座標，直接餵 get_space_centroid 的 Z 會整批高出一個樓層標高且無錯誤訊息；2026-08-15 已將 C# 端 z 語意改為世界座標，換算改在工具內部用 Level.ProjectElevation 完成，見下方 z 欄位的部署時滯警告；此偏移語意僅在單一模型的特定設備族群上實測過，可能為族群／放置型式相依，Revit API 文件並未記載此語意）。levelName 省略時的自動選層邏輯是取「ProjectElevation 最接近 z 且不高於 z」的樓層，z 改為世界座標後這段邏輯才自洽（此分支同樣未經 Revit 實測，見下方 levelName 欄位說明）。回傳結果的 LevelName 是實際採用的樓層，請與你給的 levelName 核對是否一致；並務必用回傳的 PlacedPoint（與 PlacedBBoxCenter，見下方）核對實際落點。rotation 為繞放置點鉛直軸旋轉的角度（度），預設 0。tag 是呼叫端自訂識別字串，原樣回傳供比對。整批只開一個 Transaction，單筆失敗不影響其他筆；若實例已建立但後續步驟（旋轉/設參數）才失敗，該筆結果仍會附上 ElementId 並在 Error 註明「實例已建立但後續步驟失敗」，避免孤兒元件追蹤不到。放置後、讀取旋轉軸與最終落點之前，工具會補一次 Regenerate（2026-08-14 實測某些族群如 Exhauster with Cabinet，放置後未 Regenerate 直接讀 LocationPoint 會拿到 (0,0,0)，即使 BoundingBox 證實位置正確；同批 AHU 沒有這個問題，屬族群相依）；加上參數設定完後的既有一次性 Regenerate，每筆 placement 在這兩個時點各至多一次、上限共兩次；另外每個尚未啟用的族群類型（FamilySymbol）在批次中第一次用到時會多觸發一次 Activate 後的 Regenerate，但只發生在該 symbol 第一次出現時，不隨 placement 筆數累加。批次規模較大時請沿用 domain/space-centroid-placement.md 的分批估算，避免撞破 MCP-Server 的 30 秒 timeout。回傳結果每筆附 PlacedPointSource：'LocationPoint' 代表 PlacedPoint 是讀到的實際落點（可用來偵測 Revit 放置時是否對點做了吸附/調整）；'RequestedFallback' 代表讀不到 LocationPoint、PlacedPoint 只是回聲你給的 x/y/z，此時不可用它判斷是否發生吸附。另附 PlacedBBoxCenter：取元件 BoundingBox 中心（mm），與 PlacedPoint 是兩個獨立訊號、互不補值——LocationPoint 因族群相依而失真時（如上述 Exhauster 案例），可用 PlacedBBoxCenter 交叉核對；BoundingBox 讀不到時為 null，不會用 PlacedPoint 頂替。PlacedBBoxCenter 是元件整體外接盒的中心，對非對稱族群本來就不等於插入點，且依 Revit API 文件該盒會納入 flip controls 等不明顯的幾何；交叉核對的用途是判斷量級是否合理（例如 PlacedPoint 回 (0,0,0) 而 BBox 中心落在預期位置附近），不是逐位比對相等。回傳逐筆 Success/Error 與整體成功/失敗計數。parameters 是放置後要設定的實例參數 {參數名: 值}；每個參數設定後會讀回兩個獨立欄位：WrittenBackDisplay（Parameter.AsValueString()，Revit 依專案顯示單位格式化的值）與 WrittenBackRaw（依 StorageType 取的內部單位原始值，ElementId 類參數若讀到有效 ID 就回該 ID、讀到「已設定但無效」則回 -1、真正讀不出來才回 null），兩者互不補值、各自可能為 null，務必併看才能判斷是數字寫錯還是單位換算錯——modify_element_parameter 走 Revit 內部單位，Set() 成功不代表寫進去的是你要的量（domain/tool-capability-boundary.md 的 lesson L16，實測表在該檔「寫入值／讀回值／比值」表格，記錄過「寫入 89.2 讀回 9093」的落差），這裡不做任何單位換算或猜測，只誠實回報寫進去之後實際是什麼，請自行比對 Requested 與這兩個 WrittenBack 欄位判斷是否正確。⚠️ 部署時滯警告（2026-08-15）：z 的世界座標語意是 C# 端的改動，需重新編譯部署 DLL 並重啟 Revit 才會生效；若你連到的 add-in 尚未更新，行為仍是舊版的「相對樓層偏移」語意，且不會有任何錯誤提示你版本不符。PlacedBBoxCenter 亦為本次新增欄位；若回傳結果中沒有這個欄位，即代表你連到的 add-in 尚未更新，z 仍為舊版的相對樓層偏移語意——這是唯一可用的版本判別訊號。首次使用本工具時請先只放 1 件，用回傳的 PlacedPoint 與 PlacedBBoxCenter 核對落點是否符合世界座標預期，確認無誤後再批次放置。",
       "inputSchema": {
@@ -7965,6 +10466,15 @@
           "layerName": {
             "type": "string",
             "description": "CAD 圖層名稱，請從 get_dwg_beam_layers 回傳的清單中選擇樑輪廓圖層"
+          },
+          "includeGeometry": {
+            "type": "boolean",
+            "description": "（選填，預設 false）true 時額外回傳全部中心線座標（centerlines: sx/sy/ex/ey/width_mm）與該圖層原始線段（rawLineCount、rawLines: [x1,y1,x2,y2]，公釐），可用於牆等其他雙線構件的分析。"
+          },
+          "maxRawLines": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "（選填，預設 5000，0 = 不限制，不可為負）僅在 includeGeometry 為 true 時有效：rawLines 最多回傳幾段，超過時 rawLinesTruncated 為 true（rawLineCount 仍為實際總數）。"
           }
         },
         "required": [
@@ -8006,6 +10516,54 @@
       }
     },
     "command": "preview_dwg_columns",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "preview_dwg_grids",
+      "description": "讀取目前平面視圖中連結或匯入的 CAD（DWG/DXF）。不給 layerName：列出含直線的圖層與各層直線數，並推薦可能的軸線圖層（grid/axis/軸/柱心…）。給 layerName：把該圖層的直線（含 PolyLine、圖塊內一層）合併共線段後，預覽將建立的網格線與自動命名，不修改模型。建議流程：preview_dwg_grids（無參數）→ preview_dwg_grids（layerName）→ 使用者確認 → create_grids_from_dwg。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "layerName": {
+            "type": "string",
+            "description": "（選填）CAD 軸線圖層名稱。省略則只列出圖層清單"
+          },
+          "minLengthMm": {
+            "type": "number",
+            "default": 3000,
+            "description": "合併後短於此長度（mm）的線不視為軸線，預設 3000"
+          },
+          "extendMm": {
+            "type": "number",
+            "default": 0,
+            "description": "兩端各延伸長度（mm），預設 0"
+          },
+          "verticalLabels": {
+            "type": "string",
+            "enum": [
+              "numbers",
+              "letters"
+            ],
+            "default": "numbers",
+            "description": "垂直向軸線（由左到右）用數字 1,2,3 或字母 A,B,C；水平向（由下到上）自動用另一種。字母跳過 I、O"
+          },
+          "autoName": {
+            "type": "boolean",
+            "default": true,
+            "description": "是否自動命名；false 則用 Revit 預設編號"
+          }
+        }
+      },
+      "title": "讀取目前平面視圖中連結或匯入的 CAD（DWG/DXF）",
+      "annotations": {
+        "title": "讀取目前平面視圖中連結或匯入的 CAD（DWG/DXF）",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "preview_dwg_grids",
     "implemented": true,
     "externalEffects": false
   },
@@ -8409,19 +10967,51 @@
   {
     "tool": {
       "name": "rejoin_wall_joins",
-      "description": "恢復先前由 unjoin_wall_joins / unjoin_column_joins / unjoin_element_joins 取消的接合關係（共用 pair 儲存，限同一 Revit session）。",
+      "description": "恢復先前由 unjoin_element_joins 取消的接合關係（共用 pair 儲存，限同一 Revit session）。",
       "inputSchema": {
         "type": "object",
         "properties": {}
       },
-      "title": "恢復先前由 unjoin_wall_joins / unjoin_column_joins / unjoin_eleme",
+      "title": "恢復先前由 unjoin_element_joins 取消的接合關係（共用 pair 儲存，限同一 Revit sess",
       "annotations": {
-        "title": "恢復先前由 unjoin_wall_joins / unjoin_column_joins / unjoin_eleme",
+        "title": "恢復先前由 unjoin_element_joins 取消的接合關係（共用 pair 儲存，限同一 Revit sess",
         "readOnlyHint": false,
         "destructiveHint": false
       }
     },
     "command": "rejoin_wall_joins",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "relink_material_images",
+      "description": "遞迴搜尋新的材料影像資料夾，依完整檔名（含副檔名、不分大小寫）重新連結目前作用中 Revit 文件內遺失的 Appearance Asset 貼圖。呼叫前必須取得使用者提供的資料夾路徑；若使用者尚未提供，請先要求使用者貼上新的材料影像根資料夾路徑，不要猜測或自行挑選。有效連結保持不變；辨識 *_Bitmap 字串欄位。先比對材料資料夾，再回退至全域同檔名候選；多候選的 SHA-256 全部一致時選排序首筆，內容不同或讀取失敗則回報衝突。dryRun=true 只預覽，不修改模型。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "folderPath": {
+            "type": "string",
+            "description": "執行 Revit Add-in 的 Windows 電腦可存取之材料影像根資料夾絕對路徑；會遞迴搜尋所有子資料夾。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true = 完整掃描並回報預計重連結果，但不修改模型。",
+            "default": false
+          }
+        },
+        "required": [
+          "folderPath"
+        ]
+      },
+      "title": "遞迴搜尋新的材料影像資料夾，依完整檔名（含副檔名、不分大小寫）重新連結目前作用中 Revit 文件內遺失的 Appear",
+      "annotations": {
+        "title": "遞迴搜尋新的材料影像資料夾，依完整檔名（含副檔名、不分大小寫）重新連結目前作用中 Revit 文件內遺失的 Appear",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "relink_material_images",
     "implemented": true,
     "externalEffects": false
   },
@@ -8606,6 +11196,204 @@
   },
   {
     "tool": {
+      "name": "renumber_opening_type_marks",
+      "description": "門窗類型標記依尺寸重編：只改『類型標記』（Type Mark），類型名稱不動。門類別編 D、窗類別編 W；族群名或類型名含 dwKeywords（預設「門連窗」與「DW」；DW 這類純英數關鍵字前後不可緊接英文字母，DW2 算、Sandwich 不算）的編 DW。各前綴各自從 startNumber 起算，寬度由小到大，同寬再比高度，同尺寸依類型名。只編主模型中有實體的類型；沒有實體的類型只列出、不編號。寬高讀不到的類型列為 noSize 不編。會回報與未重編類型既有標記撞號的 Collisions。預設 dryRun 只列出新舊標記對照。可接在 create_opening_types 之後。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "door",
+                "window"
+              ]
+            },
+            "description": "要重編的類別，預設門與窗都編。"
+          },
+          "dwKeywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "門連窗",
+              "DW"
+            ],
+            "description": "族群名或類型名含任一關鍵字（不分大小寫）即編為門連窗前綴。純英數關鍵字（如 DW）命中處前後不可緊接英文字母：DW2、dw-6 算，Sandwich、Shadow 不算。給了就整組取代預設值。"
+          },
+          "doorPrefix": {
+            "type": "string",
+            "default": "D",
+            "description": "門的前綴。"
+          },
+          "windowPrefix": {
+            "type": "string",
+            "default": "W",
+            "description": "窗的前綴。"
+          },
+          "doorWindowPrefix": {
+            "type": "string",
+            "default": "DW",
+            "description": "門連窗的前綴。"
+          },
+          "startNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1,
+            "description": "每個前綴的起始號。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "default": true,
+            "description": "true 只預覽；false 才寫入類型標記。"
+          }
+        }
+      },
+      "title": "門窗類型標記依尺寸重編：只改『類型標記』（Type Mark），類型名稱不動",
+      "annotations": {
+        "title": "門窗類型標記依尺寸重編：只改『類型標記』（Type Mark），類型名稱不動",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "renumber_opening_type_marks",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "renumber_parking_spaces",
+      "description": "依幾何位置批次重編停車格編號並寫入參數（預設「備註」）。汽車／機車／大客車各自獨立起號，先依 Y 由上到下分排、同排依 X 由左到右排序。可指定起點元件把某一格釘為該類別的第一號。預設 dryRun=true，必須先看過排序結果再正式寫入。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "levelName": {
+            "type": "string",
+            "description": "目標樓層名稱。省略時使用作用中視圖所屬樓層。"
+          },
+          "only": {
+            "type": "string",
+            "enum": [
+              "all",
+              "car",
+              "motorcycle",
+              "bus"
+            ],
+            "description": "只處理某一類別。預設 all。",
+            "default": "all"
+          },
+          "parameterName": {
+            "type": "string",
+            "description": "要寫入的例證參數名稱。",
+            "default": "備註"
+          },
+          "carStart": {
+            "type": "number",
+            "description": "汽車位起始編號。",
+            "default": 1
+          },
+          "motorcycleStart": {
+            "type": "number",
+            "description": "機車位起始編號。",
+            "default": 1
+          },
+          "busStart": {
+            "type": "number",
+            "description": "大客車位起始編號。",
+            "default": 1
+          },
+          "prefix": {
+            "type": "string",
+            "description": "編號前綴，例如 A 會產生 A1、A2。留空則只有數字。",
+            "default": ""
+          },
+          "startElementId": {
+            "type": "number",
+            "description": "指定某個停車格為其所屬類別的第一號。排序後的序列會旋轉到該元件開頭（不是截斷），其餘車位順序不變。"
+          },
+          "yToleranceMm": {
+            "type": "number",
+            "description": "Y 方向分排容差（mm）。標準車位寬度下 1500 可把同一排正確分到同組。",
+            "default": 1500
+          },
+          "skipFour": {
+            "type": "boolean",
+            "description": "true = 跳過所有含數字 4 的編號。",
+            "default": false
+          },
+          "motorcycleKeywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "族群／類型名稱含這些字串即歸類為機車位（不分大小寫）。",
+            "default": [
+              "機車",
+              "motor",
+              "scooter"
+            ]
+          },
+          "busKeywords": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "族群／類型名稱含這些字串即歸類為大客車位（不分大小寫）。",
+            "default": [
+              "大客車",
+              "巴士",
+              "bus",
+              "coach"
+            ]
+          },
+          "excludeValues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "目標參數的現值命中清單中任一項就排除該車位，例如 [\"變更\"] 可保住既有的設計變更註記不被編號覆蓋。依「值」排除，下次再跑一樣有效，不必維護會過期的 ElementId 清單。",
+            "default": []
+          },
+          "excludeElementIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "一次性手動排除的停車格 ElementId。",
+            "default": []
+          },
+          "excludeMode": {
+            "type": "string",
+            "enum": [
+              "skip",
+              "reserve"
+            ],
+            "description": "被排除的車位怎麼處理。skip（預設）＝完全不參與排序，後面的號碼補上來、總數變少；reserve＝仍佔一個號碼但不寫入，圖面上那個位置留空號、其餘車位號碼不位移。",
+            "default": "skip"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只回傳排序與提案編號，不寫入 Revit。",
+            "default": true
+          }
+        },
+        "required": []
+      },
+      "title": "依幾何位置批次重編停車格編號並寫入參數（預設「備註」）",
+      "annotations": {
+        "title": "依幾何位置批次重編停車格編號並寫入參數（預設「備註」）",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "renumber_parking_spaces",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "renumber_rooms_by_level",
       "description": "Batch-renumber placed rooms on one level in a single Revit transaction. Sorts by room center from top to bottom, then left to right, using a configurable Y-row tolerance. Supports dry-run preview and starts from a seed such as B134.",
       "inputSchema": {
@@ -8657,6 +11445,903 @@
       }
     },
     "command": "renumber_rooms_by_level",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_add_parameter",
+      "description": "Add family parameters to the active family document. Each may carry a formula or an initial value for the current type. Existing names are skipped. Values use mm / degrees / m² / m³ / true-false / material name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "length",
+                    "number",
+                    "integer",
+                    "yes_no",
+                    "text",
+                    "angle",
+                    "area",
+                    "volume",
+                    "material"
+                  ],
+                  "description": "Parameter data type. Default length."
+                },
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "dimensions",
+                    "constraints",
+                    "materials",
+                    "identity_data",
+                    "data",
+                    "text",
+                    "graphics",
+                    "construction",
+                    "visibility",
+                    "other"
+                  ],
+                  "description": "Properties-palette group. Default: dimensions (materials for material, identity_data for text)."
+                },
+                "isInstance": {
+                  "type": "boolean",
+                  "description": "Instance parameter (true) or type parameter (false, default)."
+                },
+                "formula": {
+                  "type": "string",
+                  "description": "Optional Revit formula, e.g. \"Width / 2\"."
+                },
+                "value": {
+                  "description": "Optional initial value for the current type (ignored when formula is set)."
+                }
+              },
+              "required": [
+                "name",
+                "type"
+              ]
+            }
+          }
+        },
+        "required": [
+          "parameters"
+        ]
+      },
+      "title": "Add family parameters to the active family document",
+      "annotations": {
+        "title": "Add family parameters to the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_add_parameter",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_align_to_reference_plane",
+      "description": "Lock form faces to reference planes. Works in the active family document. For each plane, finds the form's planar face lying on it and creates a locked alignment, so the form moves with the plane (e.g. when a labelled dimension changes). The face must already be coplanar with the plane.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "elementId": {
+            "type": "number",
+            "description": "ElementId of the extrusion / blend / sweep."
+          },
+          "referencePlanes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Reference plane names to align to."
+          },
+          "lock": {
+            "type": "boolean",
+            "description": "Lock the alignments. Default true.",
+            "default": true
+          },
+          "viewName": {
+            "type": "string",
+            "description": "Optional host view; auto-picked when omitted."
+          }
+        },
+        "required": [
+          "elementId",
+          "referencePlanes"
+        ]
+      },
+      "title": "Lock form faces to reference planes",
+      "annotations": {
+        "title": "Lock form faces to reference planes",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_align_to_reference_plane",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_blend",
+      "description": "Create a blend in the active family document. Lofts from a base loop to a top loop (one closed loop each, any shapes) over heightMm along the sketch plane normal. Sketch on plane XY/XZ/YZ (+ planeOffsetMm) or a named reference plane; both loops use the same [u, v] mm coordinates.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "baseProfile": {
+            "type": "object",
+            "description": "One closed loop. Give exactly one of: points (polyline, auto-closed), rectangle, or circle. Coordinates are 2D [u, v] in mm on the sketch plane (XY: u=X, v=Y; XZ: u=X, v=Z; YZ: u=Y, v=Z; referencePlane: u/v along the plane's own X/Y vectors from its origin). Curved Rhino edges must be discretised into points, except full circles.",
+            "properties": {
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "description": "Polyline vertices [[u, v], ...] in mm, at least 3. The loop closes automatically."
+              },
+              "rectangle": {
+                "type": "object",
+                "properties": {
+                  "center": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "[u, v] in mm. Default [0, 0]."
+                  },
+                  "width": {
+                    "type": "number",
+                    "description": "Size along u, mm."
+                  },
+                  "height": {
+                    "type": "number",
+                    "description": "Size along v, mm."
+                  }
+                }
+              },
+              "circle": {
+                "type": "object",
+                "properties": {
+                  "center": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "[u, v] in mm."
+                  },
+                  "radius": {
+                    "type": "number",
+                    "description": "Radius in mm."
+                  }
+                }
+              }
+            }
+          },
+          "topProfile": {
+            "type": "object",
+            "description": "One closed loop. Give exactly one of: points (polyline, auto-closed), rectangle, or circle. Coordinates are 2D [u, v] in mm on the sketch plane (XY: u=X, v=Y; XZ: u=X, v=Z; YZ: u=Y, v=Z; referencePlane: u/v along the plane's own X/Y vectors from its origin). Curved Rhino edges must be discretised into points, except full circles.",
+            "properties": {
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "description": "Polyline vertices [[u, v], ...] in mm, at least 3. The loop closes automatically."
+              },
+              "rectangle": {
+                "type": "object",
+                "properties": {
+                  "center": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "[u, v] in mm. Default [0, 0]."
+                  },
+                  "width": {
+                    "type": "number",
+                    "description": "Size along u, mm."
+                  },
+                  "height": {
+                    "type": "number",
+                    "description": "Size along v, mm."
+                  }
+                }
+              },
+              "circle": {
+                "type": "object",
+                "properties": {
+                  "center": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "description": "[u, v] in mm."
+                  },
+                  "radius": {
+                    "type": "number",
+                    "description": "Radius in mm."
+                  }
+                }
+              }
+            }
+          },
+          "heightMm": {
+            "type": "number",
+            "description": "Distance from base to top along the sketch plane normal, mm."
+          },
+          "plane": {
+            "type": "string",
+            "enum": [
+              "XY",
+              "XZ",
+              "YZ"
+            ],
+            "description": "Sketch plane when referencePlane is not given. Default XY."
+          },
+          "planeOffsetMm": {
+            "type": "number",
+            "description": "Offset of the sketch plane along its normal axis, mm. Default 0."
+          },
+          "referencePlane": {
+            "type": "string",
+            "description": "Sketch the base on this named reference plane instead."
+          },
+          "isSolid": {
+            "type": "boolean",
+            "description": "true = solid (default), false = void.",
+            "default": true
+          },
+          "material": {
+            "type": "string",
+            "description": "Material name that already exists in the family document (solid only)."
+          },
+          "associate": {
+            "type": "object",
+            "description": "Bind properties to family parameters. Keys: blendTop, blendBase (length params), material, visible.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "baseProfile",
+          "topProfile",
+          "heightMm"
+        ]
+      },
+      "title": "Create a blend in the active family document",
+      "annotations": {
+        "title": "Create a blend in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_blend",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_dimension",
+      "description": "Create a dimension in the active family document. Measures between parallel reference planes. Two planes + label binds the dimension to a length parameter (the planes then follow the parameter); three or more planes + equalize sets EQ. Combine with rfa_align_to_reference_plane so forms follow the planes.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "referencePlanes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of parallel reference planes (order does not matter; they are sorted along the normal)."
+          },
+          "label": {
+            "type": "string",
+            "description": "Length family parameter to label the dimension with (exactly two planes)."
+          },
+          "equalize": {
+            "type": "boolean",
+            "description": "Set EQ on a multi-segment dimension (three or more planes)."
+          },
+          "throughPointMm": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "[x, y, z] mm point the dimension line passes through. Default: end of the first plane, usually outside the geometry."
+          },
+          "viewName": {
+            "type": "string",
+            "description": "Host view. Auto-picked (plan for vertical planes, elevation for horizontal) when omitted."
+          }
+        },
+        "required": [
+          "referencePlanes"
+        ]
+      },
+      "title": "Create a dimension in the active family document",
+      "annotations": {
+        "title": "Create a dimension in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_dimension",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_extrusion",
+      "description": "Create an extrusion in the active family document. Builds a solid or void from one or more closed 2D profiles (extra loops inside the first become holes). Sketch on plane XY/XZ/YZ (+ planeOffsetMm) or on a named reference plane; the extrusion runs along the sketch plane normal (XY → +Z, XZ → -Y, YZ → +X). Optionally assign a material and bind extrusionEnd/extrusionStart/material/visible to existing family parameters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "One closed loop. Give exactly one of: points (polyline, auto-closed), rectangle, or circle. Coordinates are 2D [u, v] in mm on the sketch plane (XY: u=X, v=Y; XZ: u=X, v=Z; YZ: u=Y, v=Z; referencePlane: u/v along the plane's own X/Y vectors from its origin). Curved Rhino edges must be discretised into points, except full circles.",
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "description": "Polyline vertices [[u, v], ...] in mm, at least 3. The loop closes automatically."
+                },
+                "rectangle": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[u, v] in mm. Default [0, 0]."
+                    },
+                    "width": {
+                      "type": "number",
+                      "description": "Size along u, mm."
+                    },
+                    "height": {
+                      "type": "number",
+                      "description": "Size along v, mm."
+                    }
+                  }
+                },
+                "circle": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[u, v] in mm."
+                    },
+                    "radius": {
+                      "type": "number",
+                      "description": "Radius in mm."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Closed loops; the first is the outer boundary."
+          },
+          "plane": {
+            "type": "string",
+            "enum": [
+              "XY",
+              "XZ",
+              "YZ"
+            ],
+            "description": "Sketch plane when referencePlane is not given. Default XY."
+          },
+          "planeOffsetMm": {
+            "type": "number",
+            "description": "Offset of the sketch plane along its normal axis, mm. Default 0."
+          },
+          "referencePlane": {
+            "type": "string",
+            "description": "Sketch on this named reference plane instead of plane/planeOffsetMm (keeps the form hosted on it)."
+          },
+          "startOffsetMm": {
+            "type": "number",
+            "description": "Extrusion start along the normal, mm. Default 0."
+          },
+          "endOffsetMm": {
+            "type": "number",
+            "description": "Extrusion end along the normal, mm. Negative values extrude the other way."
+          },
+          "isSolid": {
+            "type": "boolean",
+            "description": "true = solid (default), false = void.",
+            "default": true
+          },
+          "material": {
+            "type": "string",
+            "description": "Material name that already exists in the family document (solid only)."
+          },
+          "associate": {
+            "type": "object",
+            "description": "Bind extrusion properties to family parameters, e.g. {\"extrusionEnd\": \"Height\", \"material\": \"Body Material\"}. Keys: extrusionEnd, extrusionStart (length params), material (material param), visible (yes/no param).",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "profiles",
+          "endOffsetMm"
+        ]
+      },
+      "title": "Create an extrusion in the active family document",
+      "annotations": {
+        "title": "Create an extrusion in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_extrusion",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_reference_line",
+      "description": "Create a reference line (straight line or 3-point arc) hosted on a reference plane in the active family document, and constrain it to other reference planes. Reference lines are the rig for parametric pipes and bars: constrain the line here (align, or dimension with a length parameter), then sweep a profile along it with rfa_create_sweep pathReferenceLineIds. This works where constraining sketch curves does not (family documents have no sketch-edit API). The line moves with hostPlane along its normal; use constraints for the in-plane directions. Targets: curve (straight line parallel to the plane), start, end, center (arc). Arcs can also carry radiusParameter. Every point must already sit where the constraint says (on the plane, or at the parameter's current distance).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hostPlane": {
+            "type": "string",
+            "description": "Reference plane the line lies in (its work plane)."
+          },
+          "line": {
+            "type": "object",
+            "properties": {
+              "startMm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "[x, y, z] mm"
+              },
+              "endMm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "[x, y, z] mm"
+              }
+            }
+          },
+          "arc": {
+            "type": "object",
+            "properties": {
+              "startMm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "midMm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "endMm": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "description": "3-point arc, [x, y, z] mm."
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string",
+                  "enum": [
+                    "curve",
+                    "start",
+                    "end",
+                    "center"
+                  ],
+                  "description": "Which part to constrain. Default curve."
+                },
+                "referencePlane": {
+                  "type": "string"
+                },
+                "distanceParameter": {
+                  "type": "string",
+                  "description": "Length parameter for the distance. Omit to align and lock (the part must lie on the plane)."
+                },
+                "viewName": {
+                  "type": "string",
+                  "description": "View for the alignment/dimension. Auto-picked (elevations first) when omitted."
+                }
+              },
+              "required": [
+                "referencePlane"
+              ]
+            }
+          },
+          "radiusParameter": {
+            "type": "string",
+            "description": "Arc only: length parameter labelling the radius."
+          },
+          "viewName": {
+            "type": "string",
+            "description": "View for the radius dimension. Auto-picked when omitted."
+          }
+        },
+        "required": [
+          "hostPlane"
+        ]
+      },
+      "title": "Create a reference line (straight line or 3-point arc) hoste",
+      "annotations": {
+        "title": "Create a reference line (straight line or 3-point arc) hoste",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_reference_line",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_reference_plane",
+      "description": "Create reference planes in the active family document. Creates one or more named planes. Shortcut form: normal X/Y/Z + offsetMm (X/Y planes are vertical and drawn in a plan view; Z planes are horizontal and drawn in a front/back elevation). Advanced form: bubbleEndMm + freeEndMm + cutVector. Planes whose name already exists are skipped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "planes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Reference plane name, e.g. \"Left\", \"Top\"."
+                },
+                "normal": {
+                  "type": "string",
+                  "enum": [
+                    "X",
+                    "Y",
+                    "Z"
+                  ],
+                  "description": "Plane normal axis (shortcut form)."
+                },
+                "offsetMm": {
+                  "type": "number",
+                  "description": "Plane position along the normal axis, mm. Default 0."
+                },
+                "extentMm": {
+                  "type": "number",
+                  "description": "Half-length of the drawn plane line, mm. Default 1000."
+                },
+                "bubbleEndMm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x, y, z] mm (advanced form)."
+                },
+                "freeEndMm": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x, y, z] mm (advanced form)."
+                },
+                "cutVector": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "[x, y, z] direction lying in the plane, perpendicular to the line; must be parallel to the host view's direction (advanced form)."
+                },
+                "viewName": {
+                  "type": "string",
+                  "description": "Optional host view name. Auto-picked when omitted."
+                }
+              },
+              "required": [
+                "name"
+              ]
+            },
+            "description": "Reference planes to create."
+          }
+        },
+        "required": [
+          "planes"
+        ]
+      },
+      "title": "Create reference planes in the active family document",
+      "annotations": {
+        "title": "Create reference planes in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_reference_plane",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_create_sweep",
+      "description": "Create a sweep in the active family document. Sweeps closed profile loops along a planar path (handrails, mouldings, frames). Profiles are drawn in 2D [u, v] mm and Revit places them perpendicular to the path at its start. Path: pathPoints polyline or pathSegments of lines and 3-point arcs, all in one plane; or pathReferenceLineIds (reference lines from rfa_create_reference_line) so the sweep follows the lines when parameters move them. With diameterParameter and no profiles, a circular profile is generated and its diameter is labelled with the parameter (parametric round pipe); the result includes a flex check.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pathReferenceLineIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Reference line element ids forming a connected planar path (closed loops allowed). The sweep follows these lines."
+          },
+          "diameterParameter": {
+            "type": "string",
+            "description": "Length parameter for a circular profile's diameter (pathReferenceLineIds mode). Profiles may then be omitted."
+          },
+          "profileCurveIndex": {
+            "type": "number",
+            "description": "Index of the path curve where the profile is placed (pathReferenceLineIds mode). Default 0."
+          },
+          "viewName": {
+            "type": "string",
+            "description": "View looking along the path at the profile, for the diameter label. Auto-picked when omitted."
+          },
+          "pathPoints": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "description": "Polyline path [[x, y, z], ...] in mm (family coordinates)."
+          },
+          "closed": {
+            "type": "boolean",
+            "description": "Close the pathPoints polyline back to its first point."
+          },
+          "pathSegments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "end": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "arc": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "mid": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "end": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Alternative to pathPoints: connected line / arc segments, [x, y, z] mm."
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "description": "One closed loop. Give exactly one of: points (polyline, auto-closed), rectangle, or circle. Coordinates are 2D [u, v] in mm on the sketch plane (XY: u=X, v=Y; XZ: u=X, v=Z; YZ: u=Y, v=Z; referencePlane: u/v along the plane's own X/Y vectors from its origin). Curved Rhino edges must be discretised into points, except full circles.",
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "description": "Polyline vertices [[u, v], ...] in mm, at least 3. The loop closes automatically."
+                },
+                "rectangle": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[u, v] in mm. Default [0, 0]."
+                    },
+                    "width": {
+                      "type": "number",
+                      "description": "Size along u, mm."
+                    },
+                    "height": {
+                      "type": "number",
+                      "description": "Size along v, mm."
+                    }
+                  }
+                },
+                "circle": {
+                  "type": "object",
+                  "properties": {
+                    "center": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "[u, v] in mm."
+                    },
+                    "radius": {
+                      "type": "number",
+                      "description": "Radius in mm."
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Cross-section loops in [u, v] mm; extra loops inside the first become holes."
+          },
+          "isSolid": {
+            "type": "boolean",
+            "description": "true = solid (default), false = void.",
+            "default": true
+          },
+          "material": {
+            "type": "string",
+            "description": "Material name that already exists in the family document (solid only)."
+          },
+          "associate": {
+            "type": "object",
+            "description": "Bind properties to family parameters. Keys: material (material param), visible (yes/no param).",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "title": "Create a sweep in the active family document",
+      "annotations": {
+        "title": "Create a sweep in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_create_sweep",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_get_document_info",
+      "description": "Read the active family (.rfa) document. Returns category, placement type, types, family parameters with current values, reference planes, levels, views and existing solid/void forms. Call this first before any other rfa_* tool; it fails if the active document is a project instead of a family.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "title": "Read the active family (.rfa) document",
+      "annotations": {
+        "title": "Read the active family (.rfa) document",
+        "readOnlyHint": true,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_get_document_info",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "rfa_set_family_type",
+      "description": "Create or update a family type in the active family document. The type becomes current; sets parameter values and formulas, optionally rename. A new type copies values from baseType (or the current type).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "typeName": {
+            "type": "string",
+            "description": "Type to create or update."
+          },
+          "baseType": {
+            "type": "string",
+            "description": "When creating, copy values from this existing type."
+          },
+          "renameTo": {
+            "type": "string",
+            "description": "Optional new name for the type."
+          },
+          "values": {
+            "type": "object",
+            "description": "Parameter name → value. Length mm, angle degrees, area m², volume m³, yes/no true-false, material by name.",
+            "additionalProperties": true
+          },
+          "formulas": {
+            "type": "object",
+            "description": "Parameter name → formula string (empty string or null clears the formula).",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "typeName"
+        ]
+      },
+      "title": "Create or update a family type in the active family document",
+      "annotations": {
+        "title": "Create or update a family type in the active family document",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "rfa_set_family_type",
     "implemented": true,
     "externalEffects": false
   },
@@ -9524,6 +13209,26 @@
   },
   {
     "tool": {
+      "name": "set_layout_boundary",
+      "description": "設定自動排版的可用範圍：讀取『目前圖紙 (Sheet) 視圖上被選取的細部線 (Detail Lines)』所圍出的矩形範圍並快取，作為後續 auto_layout_sheets 的裝箱邊界。使用前提：使用者需先切換到圖紙視圖、用細部線畫出範圍並選取。圖框 (Titleblock) 會自動沿用此圖紙。回傳邊界在圖紙座標的 MinXMm/MinYMm/MaxXMm/MaxYMm、寬高，以及所屬圖紙的 SheetId/SheetNumber/SheetName。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "title": "設定自動排版的可用範圍：讀取『目前圖紙 (Sheet) 視圖上被選取的細部線 (Detail Lines)』所圍出的矩形",
+      "annotations": {
+        "title": "設定自動排版的可用範圍：讀取『目前圖紙 (Sheet) 視圖上被選取的細部線 (Detail Lines)』所圍出的矩形",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "set_layout_boundary",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "set_link_display_settings",
       "description": "設定指定視圖中連結模型的 Display Settings。設成 byHostView 後，主檔的視圖篩選器與類別覆寫才會套用到連結元素——這通常是讓主檔覆寫對連結生效的前置步驟。可用 linkInstanceIds 或 linkNames 指定目標，兩者都省略 = 該視圖的所有連結。逐個連結獨立處理，一個失敗不影響其他。觸發條件：使用者提到把連結設成 By Host View、改連結顯示方式、讓篩選器對連結生效、連結改用主檔設定。",
       "inputSchema": {
@@ -9767,7 +13472,7 @@
   {
     "tool": {
       "name": "set_project_units",
-      "description": "一次把整個專案的顯示單位切換到指定系統/模式（全案性動作，單一 Transaction 可 Ctrl+Z 還原）。mode='taiwan' = 公制底 + Air Flow m³/h（建築技術規則 §102 通風量單位）+ Length 補單位符號；mode='taiwan-plumbing' = taiwan 再加給排水管路側六格（管徑 mm、流量 L/min、流速 m/s、壓力 mH2O、摩擦 mmH2O/m、坡度 1:ratio），對齊建築設備編 §43/§46 與給水排水設備設計技術規範；'metric' / 'imperial' 為純公制/英制預設。每個 spec 都會連同「精度」與「單位符號」一起設定——只設單位會讓 Length 顯示成裸數字（673 而非 673 mm），且流速精度 0.1 位會讓 2.98 與 3.05 看起來相同而產生假綠燈。可再用 length/area/volume/airFlow/pipeSize/flow/velocity/pressure/friction/slope 個別覆寫。⚠️ 台灣法規的壓力單位 kgf/cm² 在 Revit 2026 不存在（305 個 UnitTypeId 逐一反射確認），故以 mH2O 代用：1 kgf/cm² = 10.0 mH2O。回傳的 Result 是套用後從 Document 回讀的實際單位/符號/精度，不是參數回聲。",
+      "description": "一次把整個專案的顯示單位切換到指定系統/模式（全案性動作，單一 Transaction 可 Ctrl+Z 還原）。mode='taiwan' = 公制底 + Air Flow m³/h（建築設備編 §102 通風量單位）+ Length 補單位符號；mode='taiwan-plumbing' = taiwan 再加給排水管路側六格（管徑 mm、流量 L/min、流速 m/s、壓力 mH2O、摩擦 mmH2O/m、坡度 1:ratio），對齊給水排水設備設計技術規範（單位慣例參考建築設備編 §43/§46——該兩條為消防栓立管，非給排水條文）；'metric' / 'imperial' 為純公制/英制預設。每個 spec 都會連同「精度」與「單位符號」一起設定——只設單位會讓 Length 顯示成裸數字（673 而非 673 mm），且流速精度 0.1 位會讓 2.98 與 3.05 看起來相同而產生假綠燈。可再用 length/area/volume/airFlow/pipeSize/flow/velocity/pressure/friction/slope 個別覆寫。⚠️ 台灣法規的壓力單位 kgf/cm² 在 Revit 2026 不存在（305 個 UnitTypeId 逐一反射確認），故以 mH2O 代用：1 kgf/cm² = 10.0 mH2O。回傳的 Result 是套用後從 Document 回讀的實際單位/符號/精度，不是參數回聲。",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -10107,6 +13812,49 @@
   },
   {
     "tool": {
+      "name": "set_viewport_title_position",
+      "description": "讀或設定圖紙上某個視埠標題（視圖標題，含編號圈與名稱）的位置。不給 titleMm：只回報視埠框（box）與標題（title）在圖紙上的範圍（mm），不修改模型；回 hasTitle，視埠類型不顯示標題時 hasTitle=false、title=null 並附 note（沒有標題可回報）。給 titleMm 但視埠沒有標題時會回錯誤（沒有標題可移動）。給 titleMm：把標題範圍的左下角移到這個圖紙座標（mm）。視埠本身不動。用途：標題疊到別的視圖、跑到圖紙外，或要對齊其他圖紙的標題位置。移完用 export_view_image 看圖紙確認。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewportId": {
+            "type": "number",
+            "description": "視埠 Element ID（get_sheet_viewport_details 的 ViewportId）"
+          },
+          "titleMm": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "description": "標題範圍左下角要放的圖紙座標（mm）；省略＝只讀"
+          }
+        },
+        "required": [
+          "viewportId"
+        ]
+      },
+      "title": "讀或設定圖紙上某個視埠標題（視圖標題，含編號圈與名稱）的位置",
+      "annotations": {
+        "title": "讀或設定圖紙上某個視埠標題（視圖標題，含編號圈與名稱）的位置",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "set_viewport_title_position",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
       "name": "shift_view_cropbox",
       "description": "在 CropBox 自身座標系中平移視圖的 CropBox。dx 正值往右、dy 正值往上（單位公釐）。viewId 不指定時使用 active view。",
       "inputSchema": {
@@ -10433,45 +14181,21 @@
   },
   {
     "tool": {
-      "name": "unjoin_column_joins",
-      "description": "以柱子為中心解除其與鄰近元素的幾何接合，涵蓋牆、樓板、結構樑。未指定 columnIds 時預設整個專案所有柱（或 viewId 內的柱）。可用 rejoin_wall_joins 還原（限同一 Revit session）。",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "columnIds": {
-            "type": "array",
-            "items": {
-              "type": "number"
-            },
-            "description": "要處理的柱子 Element ID 列表（選填，預設為全部柱）"
-          },
-          "viewId": {
-            "type": "number",
-            "description": "視圖 ID（選填，未給 columnIds 時用來限縮範圍）"
-          }
-        }
-      },
-      "title": "以柱子為中心解除其與鄰近元素的幾何接合，涵蓋牆、樓板、結構樑",
-      "annotations": {
-        "title": "以柱子為中心解除其與鄰近元素的幾何接合，涵蓋牆、樓板、結構樑",
-        "readOnlyHint": false,
-        "destructiveHint": false
-      }
-    },
-    "command": "unjoin_column_joins",
-    "implemented": true,
-    "externalEffects": false
-  },
-  {
-    "tool": {
       "name": "unjoin_element_joins",
-      "description": "通用版：以任一類別為中心解除其與指定 target 類別的幾何接合。預設 target 為 8 類（Walls、Floors、Columns、StructuralColumns、StructuralFraming、StructuralFoundation、Roofs、Ceilings）。共用 _unjoinedPairs，可用 rejoin_wall_joins 還原（限同一 Revit session）。",
+      "description": "以指定來源類別為中心，解除其與鄰近 target 類別元素的幾何接合（BoundingBox 外擴 1 ft 搜尋）。預設 target 為 8 類（Walls、Floors、Columns、StructuralColumns、StructuralFraming、StructuralFoundation、Roofs、Ceilings）。常見用法：牆-柱（上色前置）＝ sourceCategory: Walls、targetCategories: [Columns, StructuralColumns]；柱本位 ＝ sourceCategories: [Columns, StructuralColumns]、targetCategories: [Walls, Floors, StructuralFraming]。解除的配對存在同一份 session 儲存，可用 rejoin_wall_joins 還原（限同一 Revit session）。",
       "inputSchema": {
         "type": "object",
         "properties": {
           "sourceCategory": {
             "type": "string",
-            "description": "來源類別名稱（不含 OST_ 前綴，例如 StructuralFraming、Walls、Floors）"
+            "description": "來源類別名稱（不含 OST_ 前綴，例如 StructuralFraming、Walls、Floors）。與 sourceCategories 擇一"
+          },
+          "sourceCategories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "多個來源類別（例如 [\"Columns\", \"StructuralColumns\"] 一次涵蓋建築柱與結構柱）。與 sourceCategory 擇一"
           },
           "targetCategories": {
             "type": "array",
@@ -10485,20 +14209,17 @@
             "items": {
               "type": "number"
             },
-            "description": "要處理的來源 Element ID 列表（選填，預設為該類別全部）"
+            "description": "要處理的來源 Element ID 列表（選填，預設為來源類別全部）"
           },
           "viewId": {
             "type": "number",
             "description": "視圖 ID（選填，未給 elementIds 時用來限縮範圍）"
           }
-        },
-        "required": [
-          "sourceCategory"
-        ]
+        }
       },
-      "title": "通用版：以任一類別為中心解除其與指定 target 類別的幾何接合",
+      "title": "以指定來源類別為中心，解除其與鄰近 target 類別元素的幾何接合（BoundingBox 外擴 1 ft 搜尋）",
       "annotations": {
-        "title": "通用版：以任一類別為中心解除其與指定 target 類別的幾何接合",
+        "title": "以指定來源類別為中心，解除其與鄰近 target 類別元素的幾何接合（BoundingBox 外擴 1 ft 搜尋）",
         "readOnlyHint": false,
         "destructiveHint": false
       }
@@ -10509,32 +14230,267 @@
   },
   {
     "tool": {
-      "name": "unjoin_wall_joins",
-      "description": "取消牆體與柱子等元素的幾何接合關係。常用於元素上色前的前置作業。",
+      "name": "update_area_cut_lines",
+      "description": "把面積計算式的切塊畫到面積平面上：在 Area 內部畫切線（詳圖線），每一塊標上編號 (1)、(2)…；編號就是計算式的第幾項，每一條計算式各自從 1 開始。弓形例外：用全樓層順編的字母 (A)、(B)…，相鄰 Area 一加一減的同一塊弓形共用一個字母、只標一次，所以有圓弧時請整張視圖一起執行。給 numberParameter 時一併寫入編號算式，例如 (1)+(2)=12.34。改圖後的例行更新請給 updateFormulas=true：計算式、數值合計、切線、編號在同一個交易內一起更新並對帳，結果看 Passed。未給時只讀計算式，與切塊不一致的範圍列為 blocked。只更換本工具先前畫的元素，不碰手畫的詳圖或其他外掛的元件；沒有變動的 Area 不重畫，手動移動過的編號會保留（redrawAll=true 除外）。重畫時，標註在舊切線上的尺寸會一起消失並列在 Warnings。dryRun=true（預設）只預覽並回傳 PlanId；使用者確認後以相同參數加 dryRun=false 與 planId 寫入。單一交易，可一次復原。",
       "inputSchema": {
         "type": "object",
         "properties": {
-          "wallIds": {
+          "viewId": {
+            "type": "number",
+            "description": "面積平面（Area Plan）的 ElementId。省略時使用目前作用中的視圖。"
+          },
+          "formulaParameter": {
+            "type": "string",
+            "description": "存放尺寸計算式的 Area 文字參數名稱。updateFormulas=true 時會更新，否則只讀取。"
+          },
+          "updateFormulas": {
+            "type": "boolean",
+            "description": "true＝一併依目前邊界更新 formulaParameter（規則同 update_area_formulas 加 matchPieces=true）。同一範圍的計算式、切線、編號全部能處理才會動，不會只更新一半。",
+            "default": false
+          },
+          "totalParameter": {
+            "type": "string",
+            "description": "存放單一 Area 列式合計的數值參數（面積或數字型）。只能與 updateFormulas=true 一起用。省略＝不寫。"
+          },
+          "redrawAll": {
+            "type": "boolean",
+            "description": "true＝切塊沒變的 Area 也重畫，重新安排所有編號的位置。手動移動過的編號會被重排，請先告知使用者。",
+            "default": false
+          },
+          "dimensions": {
+            "type": "boolean",
+            "description": "true＝一併在每一塊旁建立尺寸，讓計算式的每個數字（邊長、底、高、半徑）在圖上找得到。尺寸帶本工具的標記，重畫時跟著切線一起刪除重建；手標的尺寸不動。預設 false（不建尺寸，維持原行為）。某個尺寸找不到可參照的端點、或建立後量到的值與算式不符時，只略過那一個並列在 Warnings，切線與編號照畫。弓形的半徑與矢高依賴實機行為，建不出來時請手動標註。第一次建立時會試著建立「面積尺寸」類型（公尺、三位小數）；失敗則用預設尺寸類型。",
+            "default": false
+          },
+          "dimensionStyle": {
+            "type": "string",
+            "enum": [
+              "text",
+              "dimension",
+              "component"
+            ],
+            "description": "dimensions=true 時數字怎麼標。component＝放置沿線詳圖元件（預設族群 ANN_步行距離 的「建照面積」與「建照面積_下」類型，可用 componentFamily／componentType／componentTypeBelow 改）：一個元件同時是線與數字，數字取自元件自己的長度，邊長的線放在邊旁、像尺寸線；半徑沒有線，仍用文字。族群必須已載入專案。text（預設）＝純數字文字貼在邊旁、沿邊旋轉，沒有尺寸線與記號，畫面最乾淨，但數字不會跟著模型更新、也無法讀回稽核（改圖後重跑本工具即同步）；dimension＝Revit 線性／徑向尺寸（公尺三位、淺灰細線、不帶單位符號），值跟著模型。高沒有現成的邊可標時，兩種都會先畫一條虛線輔助線。",
+            "default": "text"
+          },
+          "componentFamily": {
+            "type": "string",
+            "description": "dimensionStyle=component 用的沿線詳圖元件族群名，預設 ANN_步行距離。"
+          },
+          "componentType": {
+            "type": "string",
+            "description": "數字在線的上側（線方向由左往右時的左側）用的類型，預設「建照面積」。"
+          },
+          "componentTypeBelow": {
+            "type": "string",
+            "description": "數字在線的下側用的類型，預設「建照面積_下」。"
+          },
+          "formulaScopeParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "省略（預設）＝一個 Area 一條計算式，編號各自從 1 開始。只有使用者明確要求合寫時才給，例如 [\"Name\"]；合寫的 Area 連續編號。"
+          },
+          "numberParameter": {
+            "type": "string",
+            "description": "寫入編號算式的 Area 文字參數名稱。省略＝不寫。"
+          },
+          "areaIds": {
             "type": "array",
             "items": {
               "type": "number"
             },
-            "description": "要取消接合的牆體 Element ID 列表"
+            "description": "只處理這些 Area 所屬的計算式；同範圍的其他 Area 會一起處理。省略＝視圖中全部。"
           },
-          "viewId": {
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只預覽，不寫入。",
+            "default": true
+          },
+          "planId": {
+            "type": "string",
+            "description": "dryRun=false 時必填：使用者確認過的那次預覽所回傳的 PlanId。"
+          },
+          "overwriteUnrecognized": {
+            "type": "boolean",
+            "description": "是否也覆蓋 needs-confirmation 的內容（numberParameter 不是編號算式，或 updateFormulas 時計算式不是認得的格式）。可能是人寫的，請先給使用者看過。",
+            "default": false
+          },
+          "lineStyleName": {
+            "type": "string",
+            "description": "切線的線型名稱，必須已存在。省略＝使用「面積切塊線」，沒有就自動建立，外觀可在 Revit 的線型設定中修改。"
+          },
+          "textTypeName": {
+            "type": "string",
+            "description": "編號的文字類型名稱，必須已存在。省略＝使用「面積切塊編號」，沒有就以 2 mm 自動建立。"
+          },
+          "includeGeometry": {
+            "type": "boolean",
+            "description": "是否回傳每條切線與每個編號的座標（mm）。資料量大。",
+            "default": false
+          },
+          "cutStyle": {
+            "type": "string",
+            "enum": [
+              "horizontal",
+              "vertical",
+              "fewest",
+              "trapezoid"
+            ],
+            "description": "切法，必須與 update_area_formulas 相同。",
+            "default": "horizontal"
+          },
+          "lengthDecimals": {
             "type": "number",
-            "description": "視圖 ID"
+            "description": "邊長小數位數（公尺）。",
+            "default": 3
+          },
+          "areaDecimals": {
+            "type": "number",
+            "description": "每塊面積與合計的小數位數（m²）。",
+            "default": 2
+          },
+          "boundaryLocation": {
+            "type": "string",
+            "enum": [
+              "center",
+              "finish",
+              "coreCenter",
+              "coreBoundary"
+            ],
+            "description": "邊界取線位置。邊界是區域邊界線時不影響結果。",
+            "default": "center"
+          },
+          "snapToleranceMm": {
+            "type": "number",
+            "description": "相距在此值內的座標視為對齊（mm，0～5）。",
+            "default": 1
           }
-        }
+        },
+        "required": [
+          "formulaParameter"
+        ]
       },
-      "title": "取消牆體與柱子等元素的幾何接合關係",
+      "title": "把面積計算式的切塊畫到面積平面上：在 Area 內部畫切線（詳圖線），每一塊標上編號 (1)、(2)…；編號就是計算式的",
       "annotations": {
-        "title": "取消牆體與柱子等元素的幾何接合關係",
+        "title": "把面積計算式的切塊畫到面積平面上：在 Area 內部畫切線（詳圖線），每一塊標上編號 (1)、(2)…；編號就是計算式的",
         "readOnlyHint": false,
         "destructiveHint": false
       }
     },
-    "command": "unjoin_wall_joins",
+    "command": "update_area_cut_lines",
+    "implemented": true,
+    "externalEffects": false
+  },
+  {
+    "tool": {
+      "name": "update_area_formulas",
+      "description": "更新面積計算式：依目前邊界重新列式，寫回 Area 的文字參數。計算與核對方式同 check_area_calculation。dryRun=true（預設）只列出每一條的新舊內容並回傳 PlanId；使用者確認後，以相同參數加上 dryRun=false 與該 planId 寫入。預覽之後模型或設定有變就拒絕寫入。全部在同一個交易中，任何一個失敗就全部還原。Items 的 Action：write＝會寫入、keep＝已相符不動、blocked＝對帳未過或參數不能寫、needs-confirmation＝既有內容不是認得的算式或同範圍寫法不同，未經確認不覆蓋。給 totalParameter 時，同一交易一併寫入每個 Area 自己的列式合計，供面積表加總。不改邊界、不畫切線；同時要更新切線與編號時，直接用 update_area_cut_lines 的 updateFormulas=true 一次完成。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "viewId": {
+            "type": "number",
+            "description": "面積平面（Area Plan）的 ElementId。省略時使用目前作用中的視圖。"
+          },
+          "formulaParameter": {
+            "type": "string",
+            "description": "要寫入的 Area 文字參數名稱。既有內容會被覆蓋。"
+          },
+          "formulaScopeParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "省略（預設）＝一個 Area 一條計算式。只有使用者明確要求合寫時才給，例如 [\"Name\"] 表示同名的 Area 合寫一條，同一條會寫進每個 Area。"
+          },
+          "totalParameter": {
+            "type": "string",
+            "description": "存放單一 Area 列式合計的數值參數（面積或數字型）。寫入的是該 Area 自己的合計，不是合寫的總和。省略＝不寫。"
+          },
+          "referenceParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "只核對、不寫入的文字參數，例如用切塊編號寫的計算式。結尾「=合計」與新合計不同時列在 OutdatedReferences；合計相同不代表編號正確。"
+          },
+          "areaIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "只處理這些 Area 所屬的計算式；同範圍的其他 Area 會一起更新。省略＝視圖中全部。"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true（預設）＝只預覽，不寫入。",
+            "default": true
+          },
+          "planId": {
+            "type": "string",
+            "description": "dryRun=false 時必填：使用者確認過的那次預覽所回傳的 PlanId。"
+          },
+          "overwriteUnrecognized": {
+            "type": "boolean",
+            "description": "是否也覆蓋 needs-confirmation 的內容。可能是人寫的備註，請先給使用者看過。預覽與寫入要用相同的值。",
+            "default": false
+          },
+          "matchPieces": {
+            "type": "boolean",
+            "description": "true＝計算式仍正確、但各項的切法或順序與目前切塊不同時也改寫。接著要用 update_area_cut_lines 畫編號時請給 true。",
+            "default": false
+          },
+          "cutStyle": {
+            "type": "string",
+            "enum": [
+              "horizontal",
+              "vertical",
+              "fewest",
+              "trapezoid"
+            ],
+            "description": "切法，同 check_area_calculation。",
+            "default": "horizontal"
+          },
+          "lengthDecimals": {
+            "type": "number",
+            "description": "邊長小數位數（公尺）。",
+            "default": 3
+          },
+          "areaDecimals": {
+            "type": "number",
+            "description": "每塊面積與合計的小數位數（m²）。",
+            "default": 2
+          },
+          "boundaryLocation": {
+            "type": "string",
+            "enum": [
+              "center",
+              "finish",
+              "coreCenter",
+              "coreBoundary"
+            ],
+            "description": "邊界取線位置。邊界是區域邊界線時不影響結果。",
+            "default": "center"
+          },
+          "snapToleranceMm": {
+            "type": "number",
+            "description": "相距在此值內的座標視為對齊（mm，0～5）。",
+            "default": 1
+          }
+        },
+        "required": [
+          "formulaParameter"
+        ]
+      },
+      "title": "更新面積計算式：依目前邊界重新列式，寫回 Area 的文字參數",
+      "annotations": {
+        "title": "更新面積計算式：依目前邊界重新列式，寫回 Area 的文字參數",
+        "readOnlyHint": false,
+        "destructiveHint": false
+      }
+    },
+    "command": "update_area_formulas",
     "implemented": true,
     "externalEffects": false
   },

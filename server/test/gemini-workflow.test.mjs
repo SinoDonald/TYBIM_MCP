@@ -49,7 +49,7 @@ test('full catalog stays discoverable while level request omits most unrelated s
   const { tools } = await setup(t);
   const toolbox = new ApiTools(tools);
   toolbox.load('幫我建立樓層 FL6-FL10，每層間距350cm');
-  assert.equal(tools.length, 258);
+  assert.equal(tools.length, 314);
   assert.ok(toolbox.definitions().length <= 16);
   const originalBytes = Buffer.byteLength(JSON.stringify(tools.map(tool => tool.inputSchema)));
   const selectedBytes = Buffer.byteLength(JSON.stringify(toolbox.definitions().map(tool => tool.inputSchema)));

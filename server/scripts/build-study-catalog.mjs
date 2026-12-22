@@ -28,7 +28,7 @@ const dispatch = nativeSource.slice(dispatchStart, nativeSource.indexOf('default
 const commands = new Set([...dispatch.matchAll(/case\s+"([^"]+)"\s*:/g)].map(m => m[1]));
 const externalEffects = new Set(['open_document', 'save_document', 'close_document', 'reload_links', 'read_source_file_sheets',
   'copy_sheets_from_file', 'sync_sheet_parameters_from_source', 'inject_green_material_into_family', 'capture_view_image',
-  'export_clash_report', 'export_families', 'export_smoke_review_excel', 'grade_toposolid']);
+  'export_clash_report', 'export_families', 'export_smoke_review_excel', 'grade_toposolid', 'export_dwg_size_table', 'export_view_image', 'audit_dwg_import']);
 const entries = tools.map(tool => {
   const command = tool.name === 'query_elements_with_filter' ? 'query_elements' : tool.name;
   // File exports must be confirmed even when upstream calls them model-read-only.

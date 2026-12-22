@@ -1,7 +1,7 @@
 {
   "name": "revit-mcp-study",
   "repository": "https://github.com/shuotao/REVIT_MCP_study",
-  "commit": "9a6ebf52958f2c5c69bcf570ca1d5ff5e2a88f68",
+  "commit": "690c4c7e84ef3db6d1894d873f7a2d8270bb1150",
   "scopes": [
     {
       "directory": "MCP",
@@ -19,7 +19,7 @@
       ]
     }
   ],
-  "importedOn": "2026-10-21",
+  "importedOn": "2026-12-22",
   "snapshotRoot": "original",
   "adaptedRoot": "integrations/revit-mcp-study",
   "license": "MIT declared in upstream README and package.json; see NOTICE.md",
@@ -28,17 +28,22 @@
     {
       "sourcePath": "MCP-Server/package.json",
       "snapshotPath": "original/MCP-Server/package.json",
-      "originalSha256": "4320F57D6C140092B69B5F6EE18C2DF3C8A489233A18659DDFAAB9B5A83FDCAB"
+      "originalSha256": "C9C12B463F64A55734EDF26747AB7CA498E2D0E0B94525F2B82350C3462FF91B"
     },
     {
       "sourcePath": "MCP-Server/src/tools/annotations.ts",
       "snapshotPath": "original/MCP-Server/src/tools/annotations.ts",
-      "originalSha256": "B61CEF444C9D2E9A2CE00C43E1BBFF7F1AF0EE1955F6388E2569B89862B317C3"
+      "originalSha256": "53E31ABC34F1A4594BC4AE11DCEDD29EE28ADF07647CBAC0B10F70BB1EC4DB3A"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/area-formula-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/area-formula-tools.ts",
+      "originalSha256": "AB3C0B7993BE509F4680208F37995E8FF444EB1CC857C52B9CA5B174D8FFB537"
     },
     {
       "sourcePath": "MCP-Server/src/tools/base-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/base-tools.ts",
-      "originalSha256": "D5F7B5AB02D6C6EFE5CD70883743A31E31B23945CD982A2C7210290C9681B485"
+      "originalSha256": "16A14E2329FFDEE82D4D320BA301979F1FF28FE05E124E5385F55CF66D9B98D9"
     },
     {
       "sourcePath": "MCP-Server/src/tools/cad-block-placement-tools.ts",
@@ -53,7 +58,7 @@
     {
       "sourcePath": "MCP-Server/src/tools/camera-manager-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/camera-manager-tools.ts",
-      "originalSha256": "2E3FB28BDBD525045779D514F41AF658CDA55B56F271436DA5FE114BFC152B23"
+      "originalSha256": "7DC16AC682CDEB4685A7A6B1F5476EA9DCE6368B853BC88DE203ED102430C27E"
     },
     {
       "sourcePath": "MCP-Server/src/tools/camera-tools.ts",
@@ -113,17 +118,27 @@
     {
       "sourcePath": "MCP-Server/src/tools/door-window-legend-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/door-window-legend-tools.ts",
-      "originalSha256": "4D0D3D4B7924800296AC85727ABF6D8460620CEBF399B57F9796E9D7BDB604DE"
+      "originalSha256": "8A440C85A4D49C5CBB2AE8D1224570F241980BE09D27F41F0F4D75C65BE5839C"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/dwg-audit-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/dwg-audit-tools.ts",
+      "originalSha256": "AD5BDAECACEC2B84489318637F6FFE5CA7C52498015487F4A8F7C12EB3403622"
     },
     {
       "sourcePath": "MCP-Server/src/tools/dwg-beam-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/dwg-beam-tools.ts",
-      "originalSha256": "837E7E636DF53D8802F3A346C73E1A2C86A5E8E7CB45505D9FA54E4FF509D45B"
+      "originalSha256": "6E4779A3AC2E8B1FE52355D903DA7081086AF8EB914D1EDE49CD29FB67188B41"
     },
     {
       "sourcePath": "MCP-Server/src/tools/dwg-column-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/dwg-column-tools.ts",
-      "originalSha256": "0AF727CCAB2AA58F5B85DB2F2643E517B3F040EE100C5BD695C0864B2AA6E6AE"
+      "originalSha256": "21CF22319BD81925819270AD78BACB27BFA227D58FDFEC6ED4F1D3CED16C4D67"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/egress-audit-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/egress-audit-tools.ts",
+      "originalSha256": "427DE239B63FA1847691DC14E20ECD69E3AC2AB1256BAB334700FE8F6429A355"
     },
     {
       "sourcePath": "MCP-Server/src/tools/fill-pattern-tools.ts",
@@ -141,6 +156,11 @@
       "originalSha256": "8FBA028A4CE546BBF876F5DF9274CCFAF337DEBE4265AEDD0541E517DA9828CA"
     },
     {
+      "sourcePath": "MCP-Server/src/tools/grid-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/grid-tools.ts",
+      "originalSha256": "30D4A443EA2A8657B155CD3EA695BC0CDC0CF730920A788FDC3D1EBB0723195C"
+    },
+    {
       "sourcePath": "MCP-Server/src/tools/ifc-structural-sync-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/ifc-structural-sync-tools.ts",
       "originalSha256": "2CD795BB98D725D339CDEA4CD6B3CFE1F0B08529FA590026B4EBF6C8B869D847"
@@ -148,7 +168,7 @@
     {
       "sourcePath": "MCP-Server/src/tools/index.ts",
       "snapshotPath": "original/MCP-Server/src/tools/index.ts",
-      "originalSha256": "EC71A23CEC32E3BBF785234ADCDCE3E3D2BBDB79704CA674EF1DE6ACB72D81CC"
+      "originalSha256": "C199B217746660B39C12865FBEDDDBBFF0639B0F3C75B00E37DB409FFDC585CA"
     },
     {
       "sourcePath": "MCP-Server/src/tools/legend-tools.ts",
@@ -161,9 +181,14 @@
       "originalSha256": "80E7029FD91B13DF9322F969747342E6F6241862E83608B28B844670464C5C7F"
     },
     {
+      "sourcePath": "MCP-Server/src/tools/link-display-copy.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/link-display-copy.ts",
+      "originalSha256": "7A2B72DD164552FF043E40D45D4740FD210E44656BDB6D57CA131B8438AE4D8E"
+    },
+    {
       "sourcePath": "MCP-Server/src/tools/link-display-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/link-display-tools.ts",
-      "originalSha256": "20DC87C62A4604BA62255B22CC677C6B49A08409F9A0A1D1EAB3DCDBD1AFCF8B"
+      "originalSha256": "05DA35E5E01A17B609FCF7A31189B3D1AB383E7AFF81921819507110F2727D3C"
     },
     {
       "sourcePath": "MCP-Server/src/tools/list-seeds-tools.ts",
@@ -173,7 +198,7 @@
     {
       "sourcePath": "MCP-Server/src/tools/material-graphics-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/material-graphics-tools.ts",
-      "originalSha256": "47AC32FF011B6BD8AFBC33EA80E3086C4B96C738C173B4F6FADBB43339DA896E"
+      "originalSha256": "40EE398EE0042634904B4A559A43698D3E8976D937235BE919AFBDEF0DD93D7F"
     },
     {
       "sourcePath": "MCP-Server/src/tools/mep-tools.ts",
@@ -181,14 +206,39 @@
       "originalSha256": "40A0B48542FAE335C0A957B269558619196B4E64DEC7993954DF26FC40070635"
     },
     {
+      "sourcePath": "MCP-Server/src/tools/model-review-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/model-review-tools.ts",
+      "originalSha256": "A4542FA03D2B3889D95FC66ED348CD85A8A469AA405A31396AE36D48A44EB139"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/numbering-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/numbering-tools.ts",
+      "originalSha256": "40B1305886E7CE9774167E447BC9D80897ECC0F44873A2285DF266900D806675"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/opening-type-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/opening-type-tools.ts",
+      "originalSha256": "422D69265F1F638A46CF24884EAEE59115DE584A27DA7CB7877DBEDAB69DBBC9"
+    },
+    {
       "sourcePath": "MCP-Server/src/tools/parallel-section-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/parallel-section-tools.ts",
       "originalSha256": "1A939510DF17965ED6C55471CD1F6F25329F47DF7FEC76DB0EC3359F02B1CC16"
     },
     {
+      "sourcePath": "MCP-Server/src/tools/pick-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/pick-tools.ts",
+      "originalSha256": "4999887D3784F3224D666F27F81785B528B16D1A66C900E265153A8ED7B66599"
+    },
+    {
       "sourcePath": "MCP-Server/src/tools/revit-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/revit-tools.ts",
-      "originalSha256": "5E1E84AFB01D175CD1262263246D01363CD41944C515B2937D90BA3590FD2117"
+      "originalSha256": "13176AE6F6C78DEAE98EDF49164BF43278D5C4C4962072345994789288C8A98C"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/rfa-family-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/rfa-family-tools.ts",
+      "originalSha256": "2F10F8D9EE9061D8BB6E9D275B84440A404E752466DAD122D5CB53AB4F4A090E"
     },
     {
       "sourcePath": "MCP-Server/src/tools/room-tools.ts",
@@ -211,6 +261,11 @@
       "originalSha256": "8D3054E51267AEE204D1468C9862022DD58CEAA332711A0C6559522A3A01970E"
     },
     {
+      "sourcePath": "MCP-Server/src/tools/sheet-create-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/sheet-create-tools.ts",
+      "originalSha256": "6F5223B33F0C6ABC7301A0080FB51017C38C075B0B2793039E328F5E4BA12972"
+    },
+    {
       "sourcePath": "MCP-Server/src/tools/sheet-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/sheet-tools.ts",
       "originalSha256": "E9FB8A5D1B7502FDF2C14751031FD983E8F959FFC41D2CCD8096279C5D76CE42"
@@ -223,7 +278,12 @@
     {
       "sourcePath": "MCP-Server/src/tools/smoke-exhaust-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/smoke-exhaust-tools.ts",
-      "originalSha256": "499E639E6FCF4C95646085E619F17198F1597B32450FA089EB20FA7AD3DAE90A"
+      "originalSha256": "E80A2FB38733C269971B3CECAF6D3306E231C16AFEC4F574EEE8CDDB0C5DB30D"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/stair-annotation-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/stair-annotation-tools.ts",
+      "originalSha256": "BC99889BE8AF8FAFB309CFBEE6A9F70F47F3C45D0FDECBCFA8D672D25CA1B88C"
     },
     {
       "sourcePath": "MCP-Server/src/tools/stair-compliance-tools.ts",
@@ -233,12 +293,22 @@
     {
       "sourcePath": "MCP-Server/src/tools/structure-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/structure-tools.ts",
-      "originalSha256": "5290877EEA86022F1064CC7B9D54CF83D6376658C30233786A93B5276004C82C"
+      "originalSha256": "B70C46EE312E94D1694A5CADCADF7C786BB839798A3D467AEEE2075DE2AA9997"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/tags-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/tags-tools.ts",
+      "originalSha256": "1EAB7E8E9DF93960AA6A1140AF28CB8E96BAAD84B25A78339A2616B3B21EF21F"
+    },
+    {
+      "sourcePath": "MCP-Server/src/tools/template-filter-tools.ts",
+      "snapshotPath": "original/MCP-Server/src/tools/template-filter-tools.ts",
+      "originalSha256": "22B244AC9E0433EE7A67A22EFF9B87AA535EDA6AB46AAF60340CA2CB18CBCDEB"
     },
     {
       "sourcePath": "MCP-Server/src/tools/text-note-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/text-note-tools.ts",
-      "originalSha256": "34BF50E24144B586D24C42F59F0412E051D4351F376CF78CBE64CEF5D380CF50"
+      "originalSha256": "4151C68782269E9D304470F21609FF9BDF5E35F7B2FC2EA4BCE9ECB5AFA3D92F"
     },
     {
       "sourcePath": "MCP-Server/src/tools/titleblock-align-tools.ts",
@@ -283,12 +353,52 @@
     {
       "sourcePath": "MCP-Server/src/tools/wall-tools.ts",
       "snapshotPath": "original/MCP-Server/src/tools/wall-tools.ts",
-      "originalSha256": "3CA3CBAB71C6D1BC55AAEA90294483E8F30DBA01456EC676D973B8E649F89D3E"
+      "originalSha256": "C7BF85D4C4ACC2086F00F2B573FB4C322640D2B518615E80A3FC76227F836A78"
+    },
+    {
+      "sourcePath": "MCP/Agent/AgentSession.cs",
+      "snapshotPath": "original/MCP/Agent/AgentSession.cs",
+      "originalSha256": "A1CE3D4DA6C70214FD4A4C26CC9EA28675A90339BCBC6EFBD5F5268948768AF9"
+    },
+    {
+      "sourcePath": "MCP/Agent/AgentSettings.cs",
+      "snapshotPath": "original/MCP/Agent/AgentSettings.cs",
+      "originalSha256": "69A7C20B2E53D7CB53A172318BD21990F6E369D64BBCB4DC2A831598A3FD2F66"
+    },
+    {
+      "sourcePath": "MCP/Agent/ConversationStore.cs",
+      "snapshotPath": "original/MCP/Agent/ConversationStore.cs",
+      "originalSha256": "6CA9EDE5E0E7271FE5CFB403D6C413D21FC9411ECB63AF25AA4C07E4831098D3"
+    },
+    {
+      "sourcePath": "MCP/Agent/KnowledgeIndexManager.cs",
+      "snapshotPath": "original/MCP/Agent/KnowledgeIndexManager.cs",
+      "originalSha256": "EFCF9E9373FE49B39B97E495938606E7DB903A7B75BD3C76785063C486B4573D"
+    },
+    {
+      "sourcePath": "MCP/Agent/McpStdioClient.cs",
+      "snapshotPath": "original/MCP/Agent/McpStdioClient.cs",
+      "originalSha256": "B9A5FB7CECD767235BCB60CEC8E034C3906F8194A69360A1C1D64ECCD88B878F"
+    },
+    {
+      "sourcePath": "MCP/Agent/OnDemandToolManager.cs",
+      "snapshotPath": "original/MCP/Agent/OnDemandToolManager.cs",
+      "originalSha256": "5FCC38ED74151770BCCFBA92734B83C29C2FEBF5EC97A9EEDD79EFC1B4D51A8C"
+    },
+    {
+      "sourcePath": "MCP/Agent/OpenAiCompatClient.cs",
+      "snapshotPath": "original/MCP/Agent/OpenAiCompatClient.cs",
+      "originalSha256": "001A439FE50037BD81B0770A861467EC2FB577BBF83D7193C3783E31B59964BA"
     },
     {
       "sourcePath": "MCP/Application.cs",
       "snapshotPath": "original/MCP/Application.cs",
-      "originalSha256": "7F9E15FCD3D959C6B318320149E2C152C527EF85464AA88E2EF206A5A76DE053"
+      "originalSha256": "22C3043AB06F3DAB008813A7226031F6D5644EC614E00D8FB92EFD5BBEAE067B"
+    },
+    {
+      "sourcePath": "MCP/Commands/AgentCommand.cs",
+      "snapshotPath": "original/MCP/Commands/AgentCommand.cs",
+      "originalSha256": "8072828D4559AA06F874B305E0C7FB4F86853C55C802C06BB8502C5A6CADB399"
     },
     {
       "sourcePath": "MCP/Commands/CameraManagerCommand.cs",
@@ -338,11 +448,53 @@
       "originalSha256": "169AEBD6205E1870A7CD7BE60DD9787FC8EFA7F794919F3CAE2BB899E46F0793"
     },
     {
+      "sourcePath": "MCP/Core/AreaDecomposer.cs",
+      "snapshotPath": "original/MCP/Core/AreaDecomposer.cs",
+      "originalSha256": "BC50A7E029DC7507F2B434EE4BAB517B3045A38AA580376915D435352E705058",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaDecomposer.cs",
+      "adaptedSha256": "BC50A7E029DC7507F2B434EE4BAB517B3045A38AA580376915D435352E705058"
+    },
+    {
+      "sourcePath": "MCP/Core/AreaDimensionPlan.cs",
+      "snapshotPath": "original/MCP/Core/AreaDimensionPlan.cs",
+      "originalSha256": "60C46B6CFA23B32866EE6CF83F6B6486F5F8A6C2EC3317E1B5E4DD93572A7416",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaDimensionPlan.cs",
+      "adaptedSha256": "60C46B6CFA23B32866EE6CF83F6B6486F5F8A6C2EC3317E1B5E4DD93572A7416"
+    },
+    {
+      "sourcePath": "MCP/Core/AreaFormulaPlan.cs",
+      "snapshotPath": "original/MCP/Core/AreaFormulaPlan.cs",
+      "originalSha256": "C573BFBC9BDCF056B3995F2934469D2CA527EC587EDF293BA6B7B8B571E3CD4D",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaFormulaPlan.cs",
+      "adaptedSha256": "C573BFBC9BDCF056B3995F2934469D2CA527EC587EDF293BA6B7B8B571E3CD4D"
+    },
+    {
+      "sourcePath": "MCP/Core/AreaLineCheck.cs",
+      "snapshotPath": "original/MCP/Core/AreaLineCheck.cs",
+      "originalSha256": "063BA346C0163B1B76E532B23B691EB60C96E4A78535951479A932723B049E1D",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaLineCheck.cs",
+      "adaptedSha256": "063BA346C0163B1B76E532B23B691EB60C96E4A78535951479A932723B049E1D"
+    },
+    {
+      "sourcePath": "MCP/Core/AreaLineFix.cs",
+      "snapshotPath": "original/MCP/Core/AreaLineFix.cs",
+      "originalSha256": "0197EC9036B9CD4D36D384E9EEED37D24931856E187407DBCA7142FB3CB7834B",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaLineFix.cs",
+      "adaptedSha256": "0197EC9036B9CD4D36D384E9EEED37D24931856E187407DBCA7142FB3CB7834B"
+    },
+    {
+      "sourcePath": "MCP/Core/AreaPieceLayout.cs",
+      "snapshotPath": "original/MCP/Core/AreaPieceLayout.cs",
+      "originalSha256": "772565492EC978855509EF12BCD92C43E2E262061B5F98732153B5CCE1058F45",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/AreaPieceLayout.cs",
+      "adaptedSha256": "772565492EC978855509EF12BCD92C43E2E262061B5F98732153B5CCE1058F45"
+    },
+    {
       "sourcePath": "MCP/Core/CadBlockPlacementExecutor.cs",
       "snapshotPath": "original/MCP/Core/CadBlockPlacementExecutor.cs",
-      "originalSha256": "41B3A76F708A783BC5356E28D6E19300B50967DA7415E6FE8ABF728BC7FD6408",
+      "originalSha256": "044B7AB1AF1ECACD5DEDEE81C7F8AF8D91467D31947B3DB22A4FFCE4203023F7",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/CadBlockPlacementExecutor.cs",
-      "adaptedSha256": "41B3A76F708A783BC5356E28D6E19300B50967DA7415E6FE8ABF728BC7FD6408"
+      "adaptedSha256": "044B7AB1AF1ECACD5DEDEE81C7F8AF8D91467D31947B3DB22A4FFCE4203023F7"
     },
     {
       "sourcePath": "MCP/Core/CadLinkExecutor.cs",
@@ -403,9 +555,9 @@
     {
       "sourcePath": "MCP/Core/CameraKeyPlanService.cs",
       "snapshotPath": "original/MCP/Core/CameraKeyPlanService.cs",
-      "originalSha256": "54D6A6FF8EE3F5101579B386F622C99661E736D14B90EA8AE8BB633396E9C6BA",
+      "originalSha256": "B17247E3FAA5E2EC834A7D5CB18520073503275F5FC08823EB3A9918FFD8E983",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/CameraKeyPlanService.cs",
-      "adaptedSha256": "54D6A6FF8EE3F5101579B386F622C99661E736D14B90EA8AE8BB633396E9C6BA"
+      "adaptedSha256": "B17247E3FAA5E2EC834A7D5CB18520073503275F5FC08823EB3A9918FFD8E983"
     },
     {
       "sourcePath": "MCP/Core/CameraManagerDiagnostics.cs",
@@ -473,9 +625,51 @@
     {
       "sourcePath": "MCP/Core/CommandExecutor.cs",
       "snapshotPath": "original/MCP/Core/CommandExecutor.cs",
-      "originalSha256": "50F0FC185C19348302806912A22790C90DE7DA8D32D8BB0A94B316578DB01B8E",
+      "originalSha256": "A3491D15688E9BB46FDCAF7ED61E531D19AE4D09EAF53A2943F7DAE9A03DF14F",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/CommandExecutor.cs",
-      "adaptedSha256": "50F0FC185C19348302806912A22790C90DE7DA8D32D8BB0A94B316578DB01B8E"
+      "adaptedSha256": "A3E9873E597C7BE79480AC4E59675A1915D77D35FF78CFDB09CA772D9F539B91"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.AreaCalculationCheck.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.AreaCalculationCheck.cs",
+      "originalSha256": "A912D2A62928D69D83B6B79AA5C900319DB6979DF589AD29D05F60BC1295894F",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.AreaCalculationCheck.cs",
+      "adaptedSha256": "A912D2A62928D69D83B6B79AA5C900319DB6979DF589AD29D05F60BC1295894F"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.AreaDimensioning.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.AreaDimensioning.cs",
+      "originalSha256": "503B6B0EE5F530A26D2EB7A2FC6486E6D0E32564E4BB3399F0748F7236C518FD",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.AreaDimensioning.cs",
+      "adaptedSha256": "503B6B0EE5F530A26D2EB7A2FC6486E6D0E32564E4BB3399F0748F7236C518FD"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.AreaFormula.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.AreaFormula.cs",
+      "originalSha256": "67AFCCD272535213F2F29EA94BDF33819B94200A5D8F483B1C0D3E49066C3476",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.AreaFormula.cs",
+      "adaptedSha256": "67AFCCD272535213F2F29EA94BDF33819B94200A5D8F483B1C0D3E49066C3476"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.AreaFormulaUpdate.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.AreaFormulaUpdate.cs",
+      "originalSha256": "F3952EEEC437378EA316BA5AEB604FEBB7783DB69A2D248973DA0D04F934947B",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.AreaFormulaUpdate.cs",
+      "adaptedSha256": "F3952EEEC437378EA316BA5AEB604FEBB7783DB69A2D248973DA0D04F934947B"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.AreaPieceDrawing.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.AreaPieceDrawing.cs",
+      "originalSha256": "83ECCFB164925E554A54ECF60D90610BC48C7A5A458872EA7B3AB2C9ABAAA59A",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.AreaPieceDrawing.cs",
+      "adaptedSha256": "83ECCFB164925E554A54ECF60D90610BC48C7A5A458872EA7B3AB2C9ABAAA59A"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.BeamClearance.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.BeamClearance.cs",
+      "originalSha256": "F6F1A60A3F6662AC3115D4E7496578FC38AE2336359FB0D36B9BE347B77F17BC",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.BeamClearance.cs",
+      "adaptedSha256": "F6F1A60A3F6662AC3115D4E7496578FC38AE2336359FB0D36B9BE347B77F17BC"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.BeamPenetration.cs",
@@ -494,9 +688,9 @@
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.CameraManager.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.CameraManager.cs",
-      "originalSha256": "06B7DA0ABCC240ED68DD5CBDA74BEF83F34F85D972F77623806F019D3192054F",
+      "originalSha256": "1F3924B632E0A1969022819517855AADAE9DB92EA4AA1DDE0DA7124002DDC9BA",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.CameraManager.cs",
-      "adaptedSha256": "06B7DA0ABCC240ED68DD5CBDA74BEF83F34F85D972F77623806F019D3192054F"
+      "adaptedSha256": "1F3924B632E0A1969022819517855AADAE9DB92EA4AA1DDE0DA7124002DDC9BA"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.Categories.cs",
@@ -508,9 +702,9 @@
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ColumnJoins.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.ColumnJoins.cs",
-      "originalSha256": "7684CE015025EAC645EE1CBC15FB77C611A97B58C82FE089C4FD03FB720FAB17",
+      "originalSha256": "3D5F6C190228BBDB3A6F4373E901AE2910F9F23C2129C10FFBD0719AA96D9428",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.ColumnJoins.cs",
-      "adaptedSha256": "7684CE015025EAC645EE1CBC15FB77C611A97B58C82FE089C4FD03FB720FAB17"
+      "adaptedSha256": "3D5F6C190228BBDB3A6F4373E901AE2910F9F23C2129C10FFBD0719AA96D9428"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.CrossDocument.cs",
@@ -576,11 +770,18 @@
       "adaptedSha256": "1DC201D8BB810F34B0368EF0E54821EE3ECBB34271EA4057CCC9C04D73EB97D9"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.DoorWindowCoords.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.DoorWindowCoords.cs",
+      "originalSha256": "49C8687B07AB293EB1FFB4AD9C6332D351328F8B27CA2FF740A0C448037945F2",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.DoorWindowCoords.cs",
+      "adaptedSha256": "49C8687B07AB293EB1FFB4AD9C6332D351328F8B27CA2FF740A0C448037945F2"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.DoorWindowLegend.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.DoorWindowLegend.cs",
-      "originalSha256": "C97981BBEED394CD4C3D15EEDCA12C7B0658A2BDDE56892F2A54C07D96A5BA99",
+      "originalSha256": "54DF579C2F2D3EDD2778C75773A4E38AE567A7B504A9E1F6F2124777A7C2A451",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.DoorWindowLegend.cs",
-      "adaptedSha256": "C97981BBEED394CD4C3D15EEDCA12C7B0658A2BDDE56892F2A54C07D96A5BA99"
+      "adaptedSha256": "54DF579C2F2D3EDD2778C75773A4E38AE567A7B504A9E1F6F2124777A7C2A451"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.DuctSystem.cs",
@@ -588,6 +789,13 @@
       "originalSha256": "7DEB119CD832236058DF1F135508EA4C96A8F963384C5E5AE78D0F53A6F4CE5D",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.DuctSystem.cs",
       "adaptedSha256": "7DEB119CD832236058DF1F135508EA4C96A8F963384C5E5AE78D0F53A6F4CE5D"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.ElementJoin.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.ElementJoin.cs",
+      "originalSha256": "4F0C2CE7E21BA2656F84F608C53F554A8BEBC7B35C064C839876E39DE20020D0",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.ElementJoin.cs",
+      "adaptedSha256": "4F0C2CE7E21BA2656F84F608C53F554A8BEBC7B35C064C839876E39DE20020D0"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ElementOps.cs",
@@ -632,6 +840,13 @@
       "adaptedSha256": "7AAFBF9F8C29C8FEBCF3DEEC09142E4C81B2924A9304650020574314AB8110E4"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.FramingAlign.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.FramingAlign.cs",
+      "originalSha256": "118EEAAAB975DD097046267A89D373CF4FEC8382BFA93099D9863597B21EE521",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.FramingAlign.cs",
+      "adaptedSha256": "118EEAAAB975DD097046267A89D373CF4FEC8382BFA93099D9863597B21EE521"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.GM_GreenMaterial.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.GM_GreenMaterial.cs",
       "originalSha256": "6B7502B845623703E63715E886C7027DA16FC40905D1E9BCE5C64D831475E61D",
@@ -646,11 +861,32 @@
       "adaptedSha256": "6393A42E341CF571A1742FAE1EEFF852C3C9B876F6D463FB45FFBF558D05B0C6"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.GridCreate.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.GridCreate.cs",
+      "originalSha256": "E889A09F7A6BE3849534793E5EA3B7C38DA2E3373E6BE1AA97F0C891C69408D0",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.GridCreate.cs",
+      "adaptedSha256": "E889A09F7A6BE3849534793E5EA3B7C38DA2E3373E6BE1AA97F0C891C69408D0"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.GridFromDwg.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.GridFromDwg.cs",
+      "originalSha256": "FCB84CD8945F5409804C13938092AB93FA0CDE83202376249B22C295FC1E7CCD",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.GridFromDwg.cs",
+      "adaptedSha256": "FCB84CD8945F5409804C13938092AB93FA0CDE83202376249B22C295FC1E7CCD"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.IfcStructuralSync.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.IfcStructuralSync.cs",
       "originalSha256": "BB52EF861EE7CB05062A0416BEF548CE7313F47DB933872B236427D30232A5D5",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.IfcStructuralSync.cs",
       "adaptedSha256": "BB52EF861EE7CB05062A0416BEF548CE7313F47DB933872B236427D30232A5D5"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.Layout.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.Layout.cs",
+      "originalSha256": "4E7A4CF56E0B6FE16BAF6175AFCC684672C0A2B193CCEACFAE8E386965681F4C",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.Layout.cs",
+      "adaptedSha256": "4E7A4CF56E0B6FE16BAF6175AFCC684672C0A2B193CCEACFAE8E386965681F4C"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.Legend.cs",
@@ -688,6 +924,13 @@
       "adaptedSha256": "D2E667689F48FAD6C475F450E666B277A67CD59A6A6FA011FF8B82D9DD898684"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.MaterialImages.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.MaterialImages.cs",
+      "originalSha256": "75A0E17A5BA8D231D9D0CCF137EC19D2A578D64D604A465578C4F09A4DC6BB72",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.MaterialImages.cs",
+      "adaptedSha256": "75A0E17A5BA8D231D9D0CCF137EC19D2A578D64D604A465578C4F09A4DC6BB72"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.MepSettings.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.MepSettings.cs",
       "originalSha256": "ED84123B3D8C8D5443EB588DE08EEF647C1E4A9427E0232796FF565E1B0128DF",
@@ -700,6 +943,41 @@
       "originalSha256": "4A8AB615D6B45C5FB7EF88781DA992E2760CD7E280D514AF25AF3FE8F4B594FD",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.MepSizeCuration.cs",
       "adaptedSha256": "4A8AB615D6B45C5FB7EF88781DA992E2760CD7E280D514AF25AF3FE8F4B594FD"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.MepSpacing.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.MepSpacing.cs",
+      "originalSha256": "F129EF91CC93BE8AA22E56DDA5906653E72DCC1D2C2BB054DCEE9BFF9EE7AD19",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.MepSpacing.cs",
+      "adaptedSha256": "F129EF91CC93BE8AA22E56DDA5906653E72DCC1D2C2BB054DCEE9BFF9EE7AD19"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.ModelAwareness.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.ModelAwareness.cs",
+      "originalSha256": "54F2D50F91711593F52233E479ACD39906499CCB1F5086FE147DCC4FEFD3C959",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.ModelAwareness.cs",
+      "adaptedSha256": "54F2D50F91711593F52233E479ACD39906499CCB1F5086FE147DCC4FEFD3C959"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.Numbering.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.Numbering.cs",
+      "originalSha256": "5DC788E4E0ACA5DFA99EFA360DDA6581B869F7789C1AB075BDA551C36331C8A1",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.Numbering.cs",
+      "adaptedSha256": "5DC788E4E0ACA5DFA99EFA360DDA6581B869F7789C1AB075BDA551C36331C8A1"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.OpeningMarks.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.OpeningMarks.cs",
+      "originalSha256": "D58D2C40B1C0DA9F422D51F7E4D8744D4F6EE889F3286471C170EDFBB9F04EC0",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.OpeningMarks.cs",
+      "adaptedSha256": "D58D2C40B1C0DA9F422D51F7E4D8744D4F6EE889F3286471C170EDFBB9F04EC0"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.OpeningType.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.OpeningType.cs",
+      "originalSha256": "BF4AC5975F3580E14411DCC4F82F740DEECD0A50E51C3F03E590A023B729FF67",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.OpeningType.cs",
+      "adaptedSha256": "BF4AC5975F3580E14411DCC4F82F740DEECD0A50E51C3F03E590A023B729FF67"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ParallelSection.cs",
@@ -716,11 +994,18 @@
       "adaptedSha256": "6A332672FED57F96A5D1ACCF5D9A69DF481BC485994AB22D247DFE4C58086949"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.Pick.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.Pick.cs",
+      "originalSha256": "6893BB92FC338239259D2298CCAB14B65D87BA552869F66E30D6B507571FFEE5",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.Pick.cs",
+      "adaptedSha256": "6893BB92FC338239259D2298CCAB14B65D87BA552869F66E30D6B507571FFEE5"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ProjectUnits.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.ProjectUnits.cs",
-      "originalSha256": "FF3A3C705FAFD86460C0EA391D5EB79AA622B1CEF2E96A21CF3D2B6AF23AA331",
+      "originalSha256": "E9F0D759A2F678CA475C4C0AFB4521F4B09647B681AFEDECF419321EBADB3633",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.ProjectUnits.cs",
-      "adaptedSha256": "FF3A3C705FAFD86460C0EA391D5EB79AA622B1CEF2E96A21CF3D2B6AF23AA331"
+      "adaptedSha256": "E9F0D759A2F678CA475C4C0AFB4521F4B09647B681AFEDECF419321EBADB3633"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ReclaimedHelpers.cs",
@@ -728,6 +1013,27 @@
       "originalSha256": "EDFCFE0AC4901F006A78E69CD723847DEEFEEBD0457DE6C0590260A249F740DB",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.ReclaimedHelpers.cs",
       "adaptedSha256": "EDFCFE0AC4901F006A78E69CD723847DEEFEEBD0457DE6C0590260A249F740DB"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.RfaFamily.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.RfaFamily.cs",
+      "originalSha256": "6EE1F4A27085ED923B8AF1FC1DB252F5F3165F18B976B311DE489F9F4600FBDD",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.RfaFamily.cs",
+      "adaptedSha256": "6EE1F4A27085ED923B8AF1FC1DB252F5F3165F18B976B311DE489F9F4600FBDD"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.RfaFamily2.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.RfaFamily2.cs",
+      "originalSha256": "30FA7A5DA9CD427B3F389C5599A0100CDA9E6757AEB93D6DD14CA8E18B8865E9",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.RfaFamily2.cs",
+      "adaptedSha256": "30FA7A5DA9CD427B3F389C5599A0100CDA9E6757AEB93D6DD14CA8E18B8865E9"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.RfaFamily3.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.RfaFamily3.cs",
+      "originalSha256": "8E4EFC6EDB232D5A78CC1675DA6A238D786DA890AABE32D1C5048BEB4A057872",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.RfaFamily3.cs",
+      "adaptedSha256": "8E4EFC6EDB232D5A78CC1675DA6A238D786DA890AABE32D1C5048BEB4A057872"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.RoomDoorCounts.cs",
@@ -774,9 +1080,16 @@
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.RoomWindowCounts.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.RoomWindowCounts.cs",
-      "originalSha256": "C3F79E310EB6192ABEA8BBC2EAE951CDCFDC05FBCDE5E333DB1006A174F66981",
+      "originalSha256": "F4305752CA91DB2398B44DCE305EB9E10824B2411C0457F60E249F678D234055",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.RoomWindowCounts.cs",
-      "adaptedSha256": "C3F79E310EB6192ABEA8BBC2EAE951CDCFDC05FBCDE5E333DB1006A174F66981"
+      "adaptedSha256": "F4305752CA91DB2398B44DCE305EB9E10824B2411C0457F60E249F678D234055"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.SafeBatchEdit.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.SafeBatchEdit.cs",
+      "originalSha256": "7B6C27C65CEA4DA0662012FB053B06B616775B921596317249DAB76878C71C6B",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.SafeBatchEdit.cs",
+      "adaptedSha256": "7B6C27C65CEA4DA0662012FB053B06B616775B921596317249DAB76878C71C6B"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.ScaffoldTakeoff.cs",
@@ -814,6 +1127,13 @@
       "adaptedSha256": "16D8D4EC79F664340C34CEBD24C42240F135602F92060CF352E27FDDFA8ECC5F"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.SheetCreate.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.SheetCreate.cs",
+      "originalSha256": "79C9FF173F18BA38D639A28E290A9E65D90F61F3A12E49F69834AA516529D8F3",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.SheetCreate.cs",
+      "adaptedSha256": "79C9FF173F18BA38D639A28E290A9E65D90F61F3A12E49F69834AA516529D8F3"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.SmokeDetector.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.SmokeDetector.cs",
       "originalSha256": "C81A07EC75B21E5AECA7EA9415ECD88B224881999A89DBE5948BC67D1F5EBB34",
@@ -823,9 +1143,9 @@
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.SmokeExhaust.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.SmokeExhaust.cs",
-      "originalSha256": "A84B2AF712B060C5747704DE6B3BE711C09D10B9457171B5DE95DB48B3A0F4B6",
+      "originalSha256": "7A9CA377DA511D1C92A284F35F3F400FA1CACD8FEE8EF47CA882C69C59B23B29",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.SmokeExhaust.cs",
-      "adaptedSha256": "A84B2AF712B060C5747704DE6B3BE711C09D10B9457171B5DE95DB48B3A0F4B6"
+      "adaptedSha256": "7A9CA377DA511D1C92A284F35F3F400FA1CACD8FEE8EF47CA882C69C59B23B29"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.SpaceGeometry.cs",
@@ -835,11 +1155,39 @@
       "adaptedSha256": "D266F0F2E9F5CA5B15115A76F6F1B5A9F9675D418201663AF31AD607645AB6FB"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.StairAnnotations.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.StairAnnotations.cs",
+      "originalSha256": "B4BB99AEA7BD2129388DE492C493F536A5DFEC77B98640A67438DB07AAB1D8CD",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.StairAnnotations.cs",
+      "adaptedSha256": "B4BB99AEA7BD2129388DE492C493F536A5DFEC77B98640A67438DB07AAB1D8CD"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.StairCompliance.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.StairCompliance.cs",
-      "originalSha256": "4E772E428ED25103972187C0F606BCBE35BED1E946DFAE2AB2D96B8907D7C637",
+      "originalSha256": "F829072601190C6C7E860A3AB36376B715DF20CE6EE3BEE6F3F4385615E40D4A",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.StairCompliance.cs",
-      "adaptedSha256": "4E772E428ED25103972187C0F606BCBE35BED1E946DFAE2AB2D96B8907D7C637"
+      "adaptedSha256": "F829072601190C6C7E860A3AB36376B715DF20CE6EE3BEE6F3F4385615E40D4A"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.StructureChain.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.StructureChain.cs",
+      "originalSha256": "80C06E774339996A8DA7DC1D3BAE6873B690C817F139B62C13417E273BD1C3EF",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.StructureChain.cs",
+      "adaptedSha256": "80C06E774339996A8DA7DC1D3BAE6873B690C817F139B62C13417E273BD1C3EF"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.Tags.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.Tags.cs",
+      "originalSha256": "FF96475DBB07722C47A71FF4EDDBCA7D992B39DF0AB59D1F4A96A6CA0816DF56",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.Tags.cs",
+      "adaptedSha256": "FF96475DBB07722C47A71FF4EDDBCA7D992B39DF0AB59D1F4A96A6CA0816DF56"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.TemplateFilters.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.TemplateFilters.cs",
+      "originalSha256": "BE794A3BFB0943CA0929BDA1F460A866CE541CF446A97B80E83D3FA02B06AF45",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.TemplateFilters.cs",
+      "adaptedSha256": "BE794A3BFB0943CA0929BDA1F460A866CE541CF446A97B80E83D3FA02B06AF45"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.TextNote.cs",
@@ -847,6 +1195,13 @@
       "originalSha256": "135B6B628B7007F8AAE951EB20291F9EB5296E7C0D47749BB53CFBFF118A6E8D",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.TextNote.cs",
       "adaptedSha256": "135B6B628B7007F8AAE951EB20291F9EB5296E7C0D47749BB53CFBFF118A6E8D"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.TextReplace.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.TextReplace.cs",
+      "originalSha256": "AA5E4971E927DCE44D52E417EE4556C8F6A63461EBE968AA6FF0C3E62199013A",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.TextReplace.cs",
+      "adaptedSha256": "AA5E4971E927DCE44D52E417EE4556C8F6A63461EBE968AA6FF0C3E62199013A"
     },
     {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.TitleblockAlign.cs",
@@ -947,6 +1302,27 @@
       "adaptedSha256": "46075B41022AC795C5B0CCDBDF849C7BB189CFC61EF6B7E5EBC8AEE4BA089D8D"
     },
     {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.WallOutline.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.WallOutline.cs",
+      "originalSha256": "E6141F790B78DF32F35AC2376C9C6B8D2224478BB3728F48BAD787C49ED820ED",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.WallOutline.cs",
+      "adaptedSha256": "E6141F790B78DF32F35AC2376C9C6B8D2224478BB3728F48BAD787C49ED820ED"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.WallSweeps.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.WallSweeps.cs",
+      "originalSha256": "7A3A9072A022D159DA218F6806D2AE438D6360D61AD5D52AEA45EDF0C9E044A9",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.WallSweeps.cs",
+      "adaptedSha256": "7A3A9072A022D159DA218F6806D2AE438D6360D61AD5D52AEA45EDF0C9E044A9"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/CommandExecutor.WallTopFit.cs",
+      "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.WallTopFit.cs",
+      "originalSha256": "61C669F77184D5F7134DA477D02B64D18FE0576819DB0D013834139A5F3A93BB",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/CommandExecutor.WallTopFit.cs",
+      "adaptedSha256": "61C669F77184D5F7134DA477D02B64D18FE0576819DB0D013834139A5F3A93BB"
+    },
+    {
       "sourcePath": "MCP/Core/Commands/CommandExecutor.WallTopJoin.cs",
       "snapshotPath": "original/MCP/Core/Commands/CommandExecutor.WallTopJoin.cs",
       "originalSha256": "6449192C1712629036D6FEC30F26B45CDD6FBA9E31764F3DFA925B8B9B2AB2AC",
@@ -968,39 +1344,67 @@
       "adaptedSha256": "E6508D11EA12F8BFD367EDB43318E3F4CF924E1A8629E37D75E62F5D18E412AD"
     },
     {
+      "sourcePath": "MCP/Core/Commands/EgressAuditService.cs",
+      "snapshotPath": "original/MCP/Core/Commands/EgressAuditService.cs",
+      "originalSha256": "ACE377403BDF998D9993F4D29845EB271483A1834B695379C16B8C67D4250953",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/EgressAuditService.cs",
+      "adaptedSha256": "ACE377403BDF998D9993F4D29845EB271483A1834B695379C16B8C67D4250953"
+    },
+    {
+      "sourcePath": "MCP/Core/Commands/EgressSheetNoteService.cs",
+      "snapshotPath": "original/MCP/Core/Commands/EgressSheetNoteService.cs",
+      "originalSha256": "D3F1FD5BCC6F91BDF1C241F589EE5F2115F82DA1289EBB2ECD378738AA95E794",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Commands/EgressSheetNoteService.cs",
+      "adaptedSha256": "D3F1FD5BCC6F91BDF1C241F589EE5F2115F82DA1289EBB2ECD378738AA95E794"
+    },
+    {
+      "sourcePath": "MCP/Core/DwgAuditExecutor.cs",
+      "snapshotPath": "original/MCP/Core/DwgAuditExecutor.cs",
+      "originalSha256": "C4A8098A8BBA96CE8B5A1976CD7972404958E43979CC63940098B2EC646906E4",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/DwgAuditExecutor.cs",
+      "adaptedSha256": "C4A8098A8BBA96CE8B5A1976CD7972404958E43979CC63940098B2EC646906E4"
+    },
+    {
       "sourcePath": "MCP/Core/DwgBeamExecutor.cs",
       "snapshotPath": "original/MCP/Core/DwgBeamExecutor.cs",
-      "originalSha256": "932A58A99C09E8BAD15E57D9A689D4DAABB74CF39D9BC12FB73664AF1CE1A075",
+      "originalSha256": "622A2D0FC0B80115813D9A683D69C076396C4872B284125526DE3D0618741891",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/DwgBeamExecutor.cs",
-      "adaptedSha256": "932A58A99C09E8BAD15E57D9A689D4DAABB74CF39D9BC12FB73664AF1CE1A075"
+      "adaptedSha256": "622A2D0FC0B80115813D9A683D69C076396C4872B284125526DE3D0618741891"
     },
     {
       "sourcePath": "MCP/Core/DwgColumnExecutor.cs",
       "snapshotPath": "original/MCP/Core/DwgColumnExecutor.cs",
-      "originalSha256": "1A182A293C2151F7D33ADBBAC581277BC2BEFD56374152E4E514C13FF471ED16",
+      "originalSha256": "7F17C2D137E3BAF3F5454CF45E0F3094CC3DE2529F0B8DE8B015E133939F0E0E",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/DwgColumnExecutor.cs",
-      "adaptedSha256": "1A182A293C2151F7D33ADBBAC581277BC2BEFD56374152E4E514C13FF471ED16"
+      "adaptedSha256": "EF5D21DD04F5D76729600D998FA658CF795EABDC1B31A396E6BBDA9DED232DAB"
+    },
+    {
+      "sourcePath": "MCP/Core/DwgSizeTableExecutor.cs",
+      "snapshotPath": "original/MCP/Core/DwgSizeTableExecutor.cs",
+      "originalSha256": "5A89DCDEEE1F8D51F327A66CE9E5D773DE27FB91148C2C18266C3DC38E39BD2D",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/DwgSizeTableExecutor.cs",
+      "adaptedSha256": "5A89DCDEEE1F8D51F327A66CE9E5D773DE27FB91148C2C18266C3DC38E39BD2D"
     },
     {
       "sourcePath": "MCP/Core/ExteriorWallOpeningChecker.cs",
       "snapshotPath": "original/MCP/Core/ExteriorWallOpeningChecker.cs",
-      "originalSha256": "4A5535EE1219D41251F6F6ABB56A42F56B5CF1843ADB0FAEC09F2BBB7AD2C974",
+      "originalSha256": "7C0C89CDB4072795FCA1412D79A912D82AD73DAAFF52369AC3D4671CE05786E5",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/ExteriorWallOpeningChecker.cs",
-      "adaptedSha256": "4A5535EE1219D41251F6F6ABB56A42F56B5CF1843ADB0FAEC09F2BBB7AD2C974"
+      "adaptedSha256": "7C0C89CDB4072795FCA1412D79A912D82AD73DAAFF52369AC3D4671CE05786E5"
     },
     {
       "sourcePath": "MCP/Core/ExternalEventManager.cs",
       "snapshotPath": "original/MCP/Core/ExternalEventManager.cs",
-      "originalSha256": "1AD0325D3504630EC24D3ECF999A37332032D2BFB93F937C0D0B89E69E296BCB",
+      "originalSha256": "83F60974D2C5837F48B2C76A50B64D8D999CF14E3E3CF19AD30AFA7F18FDBA5A",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/ExternalEventManager.cs",
-      "adaptedSha256": "1AD0325D3504630EC24D3ECF999A37332032D2BFB93F937C0D0B89E69E296BCB"
+      "adaptedSha256": "83F60974D2C5837F48B2C76A50B64D8D999CF14E3E3CF19AD30AFA7F18FDBA5A"
     },
     {
       "sourcePath": "MCP/Core/FloorSlopeAnalyzer.cs",
       "snapshotPath": "original/MCP/Core/FloorSlopeAnalyzer.cs",
-      "originalSha256": "5A3EA962F675555B103CFB54DD48ABE047605E05FC49818891D4ADBDB7033BA2",
+      "originalSha256": "75A44EE165D45CC518768EF24B0C34AABDD77F532A91BE10E1B1DD7886886445",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/FloorSlopeAnalyzer.cs",
-      "adaptedSha256": "5A3EA962F675555B103CFB54DD48ABE047605E05FC49818891D4ADBDB7033BA2"
+      "adaptedSha256": "75A44EE165D45CC518768EF24B0C34AABDD77F532A91BE10E1B1DD7886886445"
     },
     {
       "sourcePath": "MCP/Core/Grading/GradingModels.cs",
@@ -1024,6 +1428,20 @@
       "adaptedSha256": "FA81547CB56C47BD6EE25C5B1F32398BB7BFBDDD017501B193AC6520C4AC4147"
     },
     {
+      "sourcePath": "MCP/Core/LinkDisplayCopyJobs.cs",
+      "snapshotPath": "original/MCP/Core/LinkDisplayCopyJobs.cs",
+      "originalSha256": "04E1F1E4FFB03BB838E4E1566F12E58528C7842774EB8003085C01950910A16D",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/LinkDisplayCopyJobs.cs",
+      "adaptedSha256": "9EC4158AE63938C680F35200C4E6C43CAF5C870E17136A579653BEE1667619BD"
+    },
+    {
+      "sourcePath": "MCP/Core/LinkDisplayCopyService.cs",
+      "snapshotPath": "original/MCP/Core/LinkDisplayCopyService.cs",
+      "originalSha256": "B5E06C7D269ABB7DC8476CB991F7BB22390831625D0DF0D29909CDF05854BE2B",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/LinkDisplayCopyService.cs",
+      "adaptedSha256": "B5E06C7D269ABB7DC8476CB991F7BB22390831625D0DF0D29909CDF05854BE2B"
+    },
+    {
       "sourcePath": "MCP/Core/LinkedModelHelper.cs",
       "snapshotPath": "original/MCP/Core/LinkedModelHelper.cs",
       "originalSha256": "3F625C40DEB7BCF15546C13A827007F08CE901E2EA1C11F57ECA6FCCF3058B61",
@@ -1035,7 +1453,7 @@
       "snapshotPath": "original/MCP/Core/LogViewerWindow.cs",
       "originalSha256": "4CF47B8292B3C7560212CB2A877D001A395E65FB185FD5DCFB025792508F28F3",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/LogViewerWindow.cs",
-      "adaptedSha256": "4CF47B8292B3C7560212CB2A877D001A395E65FB185FD5DCFB025792508F28F3"
+      "adaptedSha256": "434C8CDD9300FCD10B278B47CFBC5A5B622C45FA5418B50D1537B0D80BEA8E76"
     },
     {
       "sourcePath": "MCP/Core/Logger.cs",
@@ -1045,11 +1463,46 @@
       "adaptedSha256": "4D7346BCE448A5F03BDDD0001E0F90CB909B12242FFFAD9AF5842110DFBFAB43"
     },
     {
+      "sourcePath": "MCP/Core/MaterialImageMatcher.cs",
+      "snapshotPath": "original/MCP/Core/MaterialImageMatcher.cs",
+      "originalSha256": "AF5C15A87AB28D645DB70CDEA69A8EE1F0A5BB209885E14BACFA38E93F391EAC",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/MaterialImageMatcher.cs",
+      "adaptedSha256": "AF5C15A87AB28D645DB70CDEA69A8EE1F0A5BB209885E14BACFA38E93F391EAC"
+    },
+    {
       "sourcePath": "MCP/Core/OpeningCandidateScanner.cs",
       "snapshotPath": "original/MCP/Core/OpeningCandidateScanner.cs",
       "originalSha256": "DCE4C59942A4B8EFFC0D63D938528BA6F281BDCE7789DCBC1D0ED48880D04C2F",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/OpeningCandidateScanner.cs",
       "adaptedSha256": "DCE4C59942A4B8EFFC0D63D938528BA6F281BDCE7789DCBC1D0ED48880D04C2F"
+    },
+    {
+      "sourcePath": "MCP/Core/OpeningCheckThresholds.cs",
+      "snapshotPath": "original/MCP/Core/OpeningCheckThresholds.cs",
+      "originalSha256": "D601EE63F64F4205C094817CD50EAAEE8C436C230960759094A8332CA1821486",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/OpeningCheckThresholds.cs",
+      "adaptedSha256": "D601EE63F64F4205C094817CD50EAAEE8C436C230960759094A8332CA1821486"
+    },
+    {
+      "sourcePath": "MCP/Core/PythonWorker.cs",
+      "snapshotPath": "original/MCP/Core/PythonWorker.cs",
+      "originalSha256": "5F54ECA22185361EF386BDD5503913616845A1DE50E570A828FF9CD005C10580",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/PythonWorker.cs",
+      "adaptedSha256": "5F54ECA22185361EF386BDD5503913616845A1DE50E570A828FF9CD005C10580"
+    },
+    {
+      "sourcePath": "MCP/Core/Review/ChangeTracker.cs",
+      "snapshotPath": "original/MCP/Core/Review/ChangeTracker.cs",
+      "originalSha256": "58708A965396AB6C35D524FEEA290AD4F463884138B013BAACBBDE3A8B3217C6",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Review/ChangeTracker.cs",
+      "adaptedSha256": "58708A965396AB6C35D524FEEA290AD4F463884138B013BAACBBDE3A8B3217C6"
+    },
+    {
+      "sourcePath": "MCP/Core/Review/ReviewUtil.cs",
+      "snapshotPath": "original/MCP/Core/Review/ReviewUtil.cs",
+      "originalSha256": "2A84BD7CABFAA9C75D6817ED5CD96B6F6DA4A009D4185617CF6769F1BF0477DA",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/Review/ReviewUtil.cs",
+      "adaptedSha256": "2A84BD7CABFAA9C75D6817ED5CD96B6F6DA4A009D4185617CF6769F1BF0477DA"
     },
     {
       "sourcePath": "MCP/Core/RevitCompatibility.cs",
@@ -1066,6 +1519,13 @@
       "adaptedSha256": "AFCF651B19AE8E3CA53F54FCAD95B42279886A0CBF7A2C127BF81176A2CE4BF0"
     },
     {
+      "sourcePath": "MCP/Core/SharedParamHelper.cs",
+      "snapshotPath": "original/MCP/Core/SharedParamHelper.cs",
+      "originalSha256": "73FC0FE90278406BC95CD612362A0B0D9282517A8C17B5CF9A190DEA81F5F26E",
+      "adaptedPath": "integrations/revit-mcp-study/revit/Core/SharedParamHelper.cs",
+      "adaptedSha256": "73FC0FE90278406BC95CD612362A0B0D9282517A8C17B5CF9A190DEA81F5F26E"
+    },
+    {
       "sourcePath": "MCP/Core/SilentFailuresPreprocessor.cs",
       "snapshotPath": "original/MCP/Core/SilentFailuresPreprocessor.cs",
       "originalSha256": "C05DD90559C8A875C6D5B6E79E5CB3296955AD8D3B363DF0B9F79EA7CFAADD88",
@@ -1075,9 +1535,9 @@
     {
       "sourcePath": "MCP/Core/SocketService.cs",
       "snapshotPath": "original/MCP/Core/SocketService.cs",
-      "originalSha256": "FDB983B8A92B0BDB6E3C59A6CFBB62EE33BBF5831847AAEFB7551E806293681C",
+      "originalSha256": "399EDE13BE1BF022C80B448ADE7D67ACF4835ECADC5BC50B772E61E5F5E51400",
       "adaptedPath": "integrations/revit-mcp-study/revit/Core/SocketService.cs",
-      "adaptedSha256": "FDB983B8A92B0BDB6E3C59A6CFBB62EE33BBF5831847AAEFB7551E806293681C"
+      "adaptedSha256": "399EDE13BE1BF022C80B448ADE7D67ACF4835ECADC5BC50B772E61E5F5E51400"
     },
     {
       "sourcePath": "MCP/Core/TransactionHelper.cs",
@@ -1096,14 +1556,29 @@
     {
       "sourcePath": "MCP/Models/CommandModels.cs",
       "snapshotPath": "original/MCP/Models/CommandModels.cs",
-      "originalSha256": "27A6B1A7F10F0049B592BF177ED7E561B3EBBD7D0601456BB88641B1CA4564E9",
+      "originalSha256": "35021A23F4B3B2E41902B0A49E6D63F93C6A4E6A443D398E6FB7786EF47F0F17",
       "adaptedPath": "integrations/revit-mcp-study/revit/Models/CommandModels.cs",
-      "adaptedSha256": "27A6B1A7F10F0049B592BF177ED7E561B3EBBD7D0601456BB88641B1CA4564E9"
+      "adaptedSha256": "35021A23F4B3B2E41902B0A49E6D63F93C6A4E6A443D398E6FB7786EF47F0F17"
     },
     {
       "sourcePath": "MCP/Properties/AssemblyInfo.cs",
       "snapshotPath": "original/MCP/Properties/AssemblyInfo.cs",
       "originalSha256": "DE334FC476ABBA432B4F0709C5AC2D755DF111D896EC7A1A89F7A461F8D1FDFF"
+    },
+    {
+      "sourcePath": "MCP/Resources/icon-32-agent.png",
+      "snapshotPath": "original/MCP/Resources/icon-32-agent.png",
+      "originalSha256": "98FC42C726BF89F8BB20A1876D507BD670201C16C1DF154D84566DC7B73FBD3C"
+    },
+    {
+      "sourcePath": "MCP/Resources/icon-32-camera.png",
+      "snapshotPath": "original/MCP/Resources/icon-32-camera.png",
+      "originalSha256": "501E8C411B1751DA7BD446B9E62832CFEE476C57036E3B895D7E36A04BBAFA69"
+    },
+    {
+      "sourcePath": "MCP/Resources/icon-32-log.png",
+      "snapshotPath": "original/MCP/Resources/icon-32-log.png",
+      "originalSha256": "AF379FC24B9D3D15CEFD29DCFCAE6CAA981E94C24A61514D4828640C8874ED0F"
     },
     {
       "sourcePath": "MCP/Resources/icon-32-off.png",
@@ -1120,9 +1595,34 @@
       "adaptedSha256": "015C1B57687B2B8B54B76C27501B2C44DDF73C320C51C6F04D992B64159FBF07"
     },
     {
+      "sourcePath": "MCP/Resources/icon-32-settings.png",
+      "snapshotPath": "original/MCP/Resources/icon-32-settings.png",
+      "originalSha256": "C106450496B5E050D4C48B6CEE21D698D1567EB2512B87CEDB5340F36C383B84"
+    },
+    {
+      "sourcePath": "MCP/Resources/icon-32-switch.png",
+      "snapshotPath": "original/MCP/Resources/icon-32-switch.png",
+      "originalSha256": "1292B0CAB76F13107C3FCF30D837D6829DE0766F71476F3468DB644D740AECC2"
+    },
+    {
       "sourcePath": "MCP/RevitMCP.csproj",
       "snapshotPath": "original/MCP/RevitMCP.csproj",
-      "originalSha256": "DB79D409B4C5E91B3C7A0FB1954E53F7F0C9EA93017D6C25837B793933C2A95A"
+      "originalSha256": "581CA7AE80F4E35551FCB6B4FC6221714A194AB3B984A8A0A95133326227A2FC"
+    },
+    {
+      "sourcePath": "MCP/UI/AgentPaneProvider.cs",
+      "snapshotPath": "original/MCP/UI/AgentPaneProvider.cs",
+      "originalSha256": "056750069F1304D600D90E3A22F9A4D4A9F433FB3F84E1A359766EC39DAEDACA"
+    },
+    {
+      "sourcePath": "MCP/UI/AgentPanelControl.cs",
+      "snapshotPath": "original/MCP/UI/AgentPanelControl.cs",
+      "originalSha256": "B1364BB9BE0F98366598F3B6ADDDA8D0A8792E082D90057F78F1C80F02B8BE12"
+    },
+    {
+      "sourcePath": "MCP/UI/AgentSettingsWindow.cs",
+      "snapshotPath": "original/MCP/UI/AgentSettingsWindow.cs",
+      "originalSha256": "8655471F4FD9C8867CA344787D2A6BB4B2C9D75F4D0049E03E36F7D338926B7D"
     },
     {
       "sourcePath": "MCP/UI/CameraListSection.cs",
@@ -1157,7 +1657,12 @@
       "snapshotPath": "original/MCP/UI/CameraPreviewWindow.cs",
       "originalSha256": "6F95C4DE806381DF9D32BFAAA5992BCDE1C4B5D0847A5E649836DA5F0620B694",
       "adaptedPath": "integrations/revit-mcp-study/revit/UI/CameraPreviewWindow.cs",
-      "adaptedSha256": "6F95C4DE806381DF9D32BFAAA5992BCDE1C4B5D0847A5E649836DA5F0620B694"
+      "adaptedSha256": "94852759EA09AF8D6BA28D595356811268545B96442A1C0094F3D2237590EA11"
+    },
+    {
+      "sourcePath": "MCP/UI/ConversationHistoryWindow.cs",
+      "snapshotPath": "original/MCP/UI/ConversationHistoryWindow.cs",
+      "originalSha256": "94B5AE7A8E5415EA875D824D372E8395F335A6EDA161874E405C24BEC3647494"
     },
     {
       "sourcePath": "MCP/UI/KeyPlanSection.cs",
@@ -1165,6 +1670,23 @@
       "originalSha256": "8C4AE56886377AB534067D44BB3EBAAFDE5F7BE1FBDFAFB503BF45B49A2D3EE9",
       "adaptedPath": "integrations/revit-mcp-study/revit/UI/KeyPlanSection.cs",
       "adaptedSha256": "8C4AE56886377AB534067D44BB3EBAAFDE5F7BE1FBDFAFB503BF45B49A2D3EE9"
+    },
+    {
+      "sourcePath": "MCP/UI/LinkDisplayCopyWindow.cs",
+      "snapshotPath": "original/MCP/UI/LinkDisplayCopyWindow.cs",
+      "originalSha256": "8F9A0B7EF557ABAEB99C5F81FAF954A35A843A13FB4D70B224ABDC87B1B46390",
+      "adaptedPath": "integrations/revit-mcp-study/revit/UI/LinkDisplayCopyWindow.cs",
+      "adaptedSha256": "B21497730DE8E325D3A612472F3B37B9C2BB5098DAAC90B81F7084BEDC9880F2"
+    },
+    {
+      "sourcePath": "MCP/UI/MarkdownFlowRenderer.cs",
+      "snapshotPath": "original/MCP/UI/MarkdownFlowRenderer.cs",
+      "originalSha256": "78EE20E7FD8ACECCE1BDEE2D6FC301CB9CE2DCCE0E8138BE033CD02A35B35CE2"
+    },
+    {
+      "sourcePath": "MCP/UI/MarkdownInlineTokenizer.cs",
+      "snapshotPath": "original/MCP/UI/MarkdownInlineTokenizer.cs",
+      "originalSha256": "FCADC07C2223111169A8F1A51D565F343EF148B80F33D3FE25EC800C12BAF1FF"
     },
     {
       "sourcePath": "MCP/UI/MultiViewSection.cs",
@@ -1190,19 +1712,33 @@
     {
       "sourcePath": "README.md",
       "snapshotPath": "original/README.md",
-      "originalSha256": "A594078B58DA232E3F2D88E44F873A67AD72498DF54DA67A32C3288C15181560"
+      "originalSha256": "3B59A046E967BEE0D5BCD4ABCC1CFADC698580004925B8286EEE898E4BA940E5"
     },
     {
       "sourcePath": "README.zh-TW.md",
       "snapshotPath": "original/README.zh-TW.md",
-      "originalSha256": "B0716F5C475D4A29D9B22EEE99DC82CC6E4A4980076117406DA201F392CA1025"
+      "originalSha256": "D72E5EF317BAD777E71768BD2985B40D36F2F605C58EC138B25C13594371321E"
+    },
+    {
+      "sourcePath": "bridge/python/skills/dwg_audit_worker.py",
+      "snapshotPath": "original/bridge/python/skills/dwg_audit_worker.py",
+      "originalSha256": "DA59C59355AA099F19B4AAEA3069190B3102360B857E32FE8C2F4478F29B5806",
+      "adaptedPath": "integrations/revit-mcp-study/dwg_audit_worker.py",
+      "adaptedSha256": "DA59C59355AA099F19B4AAEA3069190B3102360B857E32FE8C2F4478F29B5806"
     },
     {
       "sourcePath": "bridge/python/skills/ezdxf_worker.py",
       "snapshotPath": "original/bridge/python/skills/ezdxf_worker.py",
-      "originalSha256": "D2C7637ECC05154B8B3E28EBD95C0CAA4B3CAB8F2BCC36B6F910AB24314D835E",
+      "originalSha256": "F8068E30F6FB8D804B8321C89ABF74E41412515A56CBC02B21EEB67A2F1006F8",
       "adaptedPath": "integrations/revit-mcp-study/ezdxf_worker.py",
-      "adaptedSha256": "D2C7637ECC05154B8B3E28EBD95C0CAA4B3CAB8F2BCC36B6F910AB24314D835E"
+      "adaptedSha256": "F8068E30F6FB8D804B8321C89ABF74E41412515A56CBC02B21EEB67A2F1006F8"
+    },
+    {
+      "sourcePath": "bridge/python/skills/size_table_worker.py",
+      "snapshotPath": "original/bridge/python/skills/size_table_worker.py",
+      "originalSha256": "CA04388D55123ADC50186FD03D85D327F67114E555471E5C3A104EA716BD01AC",
+      "adaptedPath": "integrations/revit-mcp-study/size_table_worker.py",
+      "adaptedSha256": "CA04388D55123ADC50186FD03D85D327F67114E555471E5C3A104EA716BD01AC"
     }
   ]
 }

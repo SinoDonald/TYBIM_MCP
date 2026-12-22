@@ -21,6 +21,9 @@ foreach($year in $RevitVersion){
  if($properties.ARPSYSTEMCOMPONENT -or $properties.ARPNOREMOVE){throw 'MSI hides registration or disables uninstall'}
  if($properties.ARPNOMODIFY -ne '1' -or $properties.MSIINSTALLPERUSER -ne '1'){throw 'MSI uninstall/per-user settings are missing'}
  $sequence=@(Rows 'SELECT `Action`,`Condition`,`Sequence` FROM `InstallExecuteSequence`' @('Action','Condition','Sequence'))
+ $order=@{}
+ foreach($row in $sequence){$order[$row.Action]=[int]$row.Sequence}
+ if(!$order.InstallInitialize -or $order.RemoveExistingProducts -ne ($order.InstallInitialize+1) -or $order.RemoveExistingProducts -ge $order.ProcessComponents){throw 'Expected transactional early removal of previous MSI'}
  foreach($requiredAction in @('RegisterProduct','PublishProduct','PublishFeatures')){
   if(!($sequence | Where-Object {$_.Action -eq $requiredAction -and [int]$_.Sequence -gt 0 -and !$_.Condition})){throw "MSI registration action missing or conditional: $requiredAction"}
  }

@@ -1,10 +1,14 @@
-# REVIT_MCP_study 整合 v0.4.0
+# REVIT_MCP_study 整合 v0.14.8
 
-來源：使用者本機 `C:\Prj\Revit\REVIT_MCP_study`，commit `9a6ebf52958f2c5c69bcf570ca1d5ff5e2a88f68`。沒有修改或上傳原參考專案。授權聲明與來源紀錄見 `third_party/revit-mcp-study/NOTICE.md`、`UPSTREAM.json`。
+來源：使用者本機 `C:\Prj\Revit\REVIT_MCP_study`，commit `690c4c7e84ef3db6d1894d873f7a2d8270bb1150`。沒有修改或上傳原參考專案。授權聲明與來源紀錄見 `third_party/revit-mcp-study/NOTICE.md`、`UPSTREAM.json`。
+
+## 2025 測試版本
+
+新增 58 個工具，含 RFA 族編輯、DWG 稽核與尺寸表、面積計算式、模型變更追蹤、視圖排版及連結顯示設定複製。依上游移除 unjoin_wall_joins、unjoin_column_joins 兩個別名，改用 unjoin_element_joins。連結複製在 Revit 表單確認後由 ExternalEvent 執行。沿用 TYBIM 對話與連線，不啟動上游 Agent、Socket 或獨立伺服器。DWG 工具依功能可能需要 Python、ezdxf 與 ODA File Converter。
 
 ## 實際範圍
 
-依原始碼完整工具註冊流程擷取 221 個宣告，接通其中有原生命令實作的 **220 個工具**，前綴為 `revit_study_`。`check_sanitary_fixture_requirements` 缺少實作，沒有註冊。原 TYBIM 與第一套上游共 38 個工具繼續保留，預設總數 **258**；將來私人工具另計。
+依原始碼完整工具註冊流程擷取 277 個宣告，接通其中有原生命令實作的 **276 個工具**，前綴為 `revit_study_`。`check_sanitary_fixture_requirements` 缺少實作，沒有註冊。原 TYBIM 與第一套上游共 38 個工具繼續保留，預設總數 **314**；將來私人工具另計。
 
 包含專案／元素查詢、視圖與圖紙、尺寸標註、房間、MEP、結構、碰撞檢查、相機、帷幕牆、地形整地、CAD 與材料等。完整清單在 `third_party/revit-mcp-study/catalog.json`。這是程式實作與入口的整合，不代表每一功能已在你的實際模型驗證成功；族型、模型狀態與 Revit 版本仍會影響結果。
 
@@ -32,7 +36,7 @@ Visual Studio 開啟 `TYBIM.MCP.sln`，展開 `Tybim.Revit.Study → integration
 
 ## 操作與交易
 
-1. 安裝完整 0.4.0 套件後重開 Revit。開啟 AI 助手，連線／取得模型並開始新對話；既有登入資料保留。外部 MCP 用戶端要重啟連線，重新取得工具。
+1. 安裝完整 0.14.8 套件後重開 Revit。開啟 AI 助手，連線／取得模型並開始新對話；既有登入資料保留。外部 MCP 用戶端要重啟連線，重新取得工具。
 2. 可先要求「使用 Study 工具讀取目前專案資訊及目前選取元素」，再測試所需功能。查詢先取得 TYBIM 的 documentId。
 3. Study 寫入使用完整參數確認卡，不冒稱已做幾何試放。每次寫入有唯一 operationId；逾時先查 `revit_upstream_operation_status`，不要盲目重做。
 4. Study 保留各命令原有交易，不強加跨文件 TransactionGroup，以支援開啟／儲存文件。失敗回傳 `failed`、`partialChangesMayRemain`；可能已有部分模型變更，檔案輸出或文件操作也無法靠目前模型 Undo 完整還原。依結果決定如何處理，不能宣稱整批都已回復。

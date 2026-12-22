@@ -68,6 +68,8 @@ foreach ($name in 'NOTICE.md','catalog.json','UPSTREAM.json') { Copy-Item -Liter
 Copy-Item -LiteralPath (Join-Path $root 'third_party/revit-mcp-study/original/README.md') -Destination (Join-Path $studyNotices 'UPSTREAM-README.md') -Force
 Copy-Item -LiteralPath (Join-Path $root 'third_party/revit-mcp-study/original/MCP-Server/package.json') -Destination (Join-Path $studyNotices 'UPSTREAM-package.json') -Force
 Copy-Item -LiteralPath (Join-Path $root 'integrations/revit-mcp-study/ezdxf_worker.py') -Destination $addin -Force
+Copy-Item -LiteralPath (Join-Path $root 'integrations/revit-mcp-study/dwg_audit_worker.py') -Destination $addin -Force
+Copy-Item -LiteralPath (Join-Path $root 'integrations/revit-mcp-study/size_table_worker.py') -Destination $addin -Force
 $privateNotice = Join-Path $root 'private/LICENSE.md'
 if (Test-Path -LiteralPath $privateNotice) {
     $personal = Join-Path $addin 'personal-features'

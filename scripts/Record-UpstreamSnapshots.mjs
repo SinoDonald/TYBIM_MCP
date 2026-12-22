@@ -14,7 +14,7 @@ async function walk(path) {
 }
 const sources = [
   { name: 'mcp-servers-for-revit', repository: 'https://github.com/mcp-servers-for-revit/mcp-servers-for-revit', commit: '86cf7057785f2423fc0d0892c9a5d9c93deb1aa3', scopes: [{ directory: 'commandset', extensions: ['.cs', '.csproj'] }, { directory: 'server/src/tools', extensions: ['.ts'] }, { directory: 'server/src/database', extensions: ['.ts'] }] },
-  { name: 'revit-mcp-study', repository: 'https://github.com/shuotao/REVIT_MCP_study', commit: '9a6ebf52958f2c5c69bcf570ca1d5ff5e2a88f68', scopes: [{ directory: 'MCP', extensions: ['.cs', '.csproj', '.png', '.json'] }, { directory: 'MCP-Server/src/tools', extensions: ['.ts'] }] }
+  { name: 'revit-mcp-study', repository: 'https://github.com/shuotao/REVIT_MCP_study', commit: '690c4c7e84ef3db6d1894d873f7a2d8270bb1150', scopes: [{ directory: 'MCP', extensions: ['.cs', '.csproj', '.png', '.json'] }, { directory: 'MCP-Server/src/tools', extensions: ['.ts'] }] }
 ];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex').toUpperCase();
 for (const source of sources) {
@@ -28,7 +28,7 @@ for (const source of sources) {
       if (sourcePath.startsWith('server/src/')) adaptedPath = 'server/src/integrations/' + source.name + '/' + sourcePath.slice(11);
     } else {
       if (sourcePath.startsWith('MCP/')) adaptedPath = 'integrations/' + source.name + '/revit/' + sourcePath.slice(4);
-      if (sourcePath.endsWith('ezdxf_worker.py')) adaptedPath = 'integrations/' + source.name + '/ezdxf_worker.py';
+      if (sourcePath.endsWith('_worker.py')) adaptedPath = 'integrations/' + source.name + '/' + sourcePath.split('/').pop();
     }
     const entry = { sourcePath, snapshotPath: 'original/' + sourcePath, originalSha256: hash(await readFile(file)) };
     if (adaptedPath) {
@@ -36,7 +36,7 @@ for (const source of sources) {
     }
     files.push(entry);
   }
-  await writeFile(join(base, 'UPSTREAM.json'), JSON.stringify({ ...source, importedOn: '2026-10-21', snapshotRoot: 'original', adaptedRoot: 'integrations/' + source.name,
+  await writeFile(join(base, 'UPSTREAM.json'), JSON.stringify({ ...source, importedOn: source.name === 'revit-mcp-study' ? '2026-12-22' : '2026-10-21', snapshotRoot: 'original', adaptedRoot: 'integrations/' + source.name,
     license: source.name === 'revit-mcp-study' ? 'MIT declared in upstream README and package.json; see NOTICE.md' : 'MIT; see LICENSE',
     updatePolicy: 'Compare against this pinned baseline, then merge adaptations deliberately. Never overwrite TYBIM or private code.', files }, null, 2) + '\n');
   console.log(source.name + ': ' + files.length + ' snapshot files recorded');

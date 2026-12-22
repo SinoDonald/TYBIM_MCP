@@ -11,7 +11,7 @@ using RevitMCPSDK.API.Base;
 
 namespace Tybim.Revit.Commands
 {
-    public sealed class UpstreamCommand : IRevitCommand
+    public sealed partial class UpstreamCommand : IRevitCommand
     {
         private readonly string command;
         public string Name => "upstream." + command;
@@ -70,6 +70,8 @@ namespace Tybim.Revit.Commands
             || (p.Value is JObject || p.Value is JArray) && Failed(p.Value))
             || token is JArray array && array.Any(Failed);
 
+        partial void PrepareCadView(UIApplication app, JObject payload);
+
         public object Execute(UIApplication app, JObject parameters)
         {
             DoorPlacement.Required(parameters, "documentId");
@@ -83,6 +85,7 @@ namespace Tybim.Revit.Commands
             payload.Remove("documentId"); payload.Remove("operationId");
             if (IsReadOnly(command))
             {
+                PrepareCadView(app, payload);
                 using (var native = Factories[command](app)) return native.Execute(payload, Guid.NewGuid().ToString("N"));
             }
             bool externalEffects = study && StudyCatalog.ExternalEffects.Contains(studyName);
@@ -96,6 +99,7 @@ namespace Tybim.Revit.Commands
                 return old.Result ?? new { operationId, documentId, status = "running" };
             }
             if (Operations.Count >= 1000) throw new InvalidOperationException("UPSTREAM_OPERATION_STORE_FULL_RESTART_SESSION");
+            PrepareCadView(app, payload);
             var state = new Operation { Command = command, Parameters = payload };
             Operations.Add(key, state);
             // Study commands manage their own transactions and may switch/open
@@ -133,7 +137,8 @@ namespace Tybim.Revit.Commands
                     e.SetProcessingResult(FailureProcessingResult.ProceedWithRollBack);
                 }
             };
-            using (var group = new TransactionGroup(doc, "TYBIM MCP - " + command))
+            string undoName = command == "private.create_walls_from_cad" ? "自動建牆" : "TYBIM MCP - " + command;
+            using (var group = new TransactionGroup(doc, undoName))
             {
                 app.Application.FailuresProcessing += onFailures;
                 try
@@ -147,7 +152,7 @@ namespace Tybim.Revit.Commands
                     if (failures.Count > 0 || Failed(json)) throw new InvalidOperationException("UPSTREAM_OPERATION_FAILED");
                     if (group.Assimilate() != TransactionStatus.Committed) throw new InvalidOperationException("TRANSACTION_GROUP_NOT_COMMITTED");
                     committed = true;
-                    state.Result = new { operationId, documentId = Context.Id(doc), status = "completed", result, undoName = "TYBIM MCP - " + command };
+                    state.Result = new { operationId, documentId = Context.Id(doc), status = "completed", result, undoName = undoName };
                 }
                 catch (Exception ex)
                 {
@@ -164,7 +169,7 @@ namespace Tybim.Revit.Commands
                 {
                     var result = afterCommit(app, payload, nativeResult);
                     state.Result = new { operationId, documentId = Context.Id(doc), status = "completed", result,
-                        modelChangesCommitted = true, undoName = "TYBIM MCP - " + command };
+                        modelChangesCommitted = true, undoName = undoName };
                 }
                 catch (Exception error)
                 {

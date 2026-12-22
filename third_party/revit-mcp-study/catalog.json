@@ -13,6 +13,18 @@
       "readOnly": false
     },
     {
+      "name": "adjust_wall_tops_to_structure",
+      "command": "adjust_wall_tops_to_structure",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "align_structural_framing",
+      "command": "align_structural_framing",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "align_titleblocks_on_sheets",
       "command": "align_titleblocks_on_sheets",
       "implemented": true,
@@ -40,7 +52,7 @@
       "name": "analyze_floor_slopes",
       "command": "analyze_floor_slopes",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
     },
     {
       "name": "analyze_smoke_detectors",
@@ -73,6 +85,18 @@
       "readOnly": false
     },
     {
+      "name": "audit_dwg_import",
+      "command": "audit_dwg_import",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "audit_room_egress",
+      "command": "audit_room_egress",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "auto_convert_rotated_viewport_patterns",
       "command": "auto_convert_rotated_viewport_patterns",
       "implemented": true,
@@ -81,6 +105,12 @@
     {
       "name": "auto_dimension_walls",
       "command": "auto_dimension_walls",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "auto_layout_sheets",
+      "command": "auto_layout_sheets",
       "implemented": true,
       "readOnly": false
     },
@@ -105,6 +135,18 @@
     {
       "name": "batch_create_wall_sections",
       "command": "batch_create_wall_sections",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "batch_modify_elements",
+      "command": "batch_modify_elements",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "batch_replace_text",
+      "command": "batch_replace_text",
       "implemented": true,
       "readOnly": false
     },
@@ -163,16 +205,34 @@
       "readOnly": false
     },
     {
+      "name": "check_area_calculation",
+      "command": "check_area_calculation",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "check_beam_clear_height",
+      "command": "check_beam_clear_height",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "check_exterior_wall_openings",
       "command": "check_exterior_wall_openings",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
     },
     {
       "name": "check_floor_effective_openings",
       "command": "check_floor_effective_openings",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
+    },
+    {
+      "name": "check_mep_spacing",
+      "command": "check_mep_spacing",
+      "implemented": true,
+      "readOnly": false
     },
     {
       "name": "check_sanitary_fixture_requirements",
@@ -184,17 +244,23 @@
       "name": "check_smoke_exhaust_windows",
       "command": "check_smoke_exhaust_windows",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
     },
     {
       "name": "check_stair_headroom",
       "command": "check_stair_headroom",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
     },
     {
       "name": "clear_element_override",
       "command": "clear_element_override",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "clear_review_markers",
+      "command": "clear_review_markers",
       "implemented": true,
       "readOnly": false
     },
@@ -229,8 +295,26 @@
       "readOnly": false
     },
     {
+      "name": "copy_link_display_settings",
+      "command": "copy_link_display_settings",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "copy_sheets_from_file",
       "command": "copy_sheets_from_file",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "copy_template_filter_overrides",
+      "command": "copy_template_filter_overrides",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_beams_between_columns",
+      "command": "create_beams_between_columns",
       "implemented": true,
       "readOnly": false
     },
@@ -313,6 +397,12 @@
       "readOnly": false
     },
     {
+      "name": "create_dimensions_from_references",
+      "command": "create_dimensions_from_references",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "create_door",
       "command": "create_door",
       "implemented": true,
@@ -361,14 +451,38 @@
       "readOnly": false
     },
     {
+      "name": "create_floor_area_formula",
+      "command": "create_floor_area_formula",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "create_floor_plans_from_template",
       "command": "create_floor_plans_from_template",
       "implemented": true,
       "readOnly": false
     },
     {
+      "name": "create_floors_from_beams",
+      "command": "create_floors_from_beams",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "create_green_material",
       "command": "create_green_material",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_grids",
+      "command": "create_grids",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_grids_from_dwg",
+      "command": "create_grids_from_dwg",
       "implemented": true,
       "readOnly": false
     },
@@ -403,6 +517,12 @@
       "readOnly": false
     },
     {
+      "name": "create_opening_types",
+      "command": "create_opening_types",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "create_parallel_section_view",
       "command": "create_parallel_section_view",
       "implemented": true,
@@ -423,6 +543,18 @@
     {
       "name": "create_section_view",
       "command": "create_section_view",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_sequence_numbers",
+      "command": "create_sequence_numbers",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_sheet_with_views",
+      "command": "create_sheet_with_views",
       "implemented": true,
       "readOnly": false
     },
@@ -451,6 +583,12 @@
       "readOnly": false
     },
     {
+      "name": "create_stair_tread_numbers",
+      "command": "create_stair_tread_numbers",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "create_text_note",
       "command": "create_text_note",
       "implemented": true,
@@ -471,6 +609,18 @@
     {
       "name": "create_wall",
       "command": "create_wall",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_wall_outline_area",
+      "command": "create_wall_outline_area",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "create_wall_sweeps",
+      "command": "create_wall_sweeps",
       "implemented": true,
       "readOnly": false
     },
@@ -559,6 +709,12 @@
       "readOnly": false
     },
     {
+      "name": "export_dwg_size_table",
+      "command": "export_dwg_size_table",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "export_families",
       "command": "export_families",
       "implemented": true,
@@ -571,8 +727,20 @@
       "readOnly": false
     },
     {
+      "name": "export_view_image",
+      "command": "export_view_image",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "flip_element",
       "command": "flip_element",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "generate_egress_sheet_note",
+      "command": "generate_egress_sheet_note",
       "implemented": true,
       "readOnly": false
     },
@@ -609,6 +777,12 @@
     {
       "name": "get_all_sheets",
       "command": "get_all_sheets",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "get_all_tags",
+      "command": "get_all_tags",
       "implemented": true,
       "readOnly": true
     },
@@ -661,6 +835,12 @@
       "readOnly": true
     },
     {
+      "name": "get_door_window_coordinates",
+      "command": "get_door_window_coordinates",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
       "name": "get_dwg_beam_layers",
       "command": "get_dwg_beam_layers",
       "implemented": true,
@@ -675,6 +855,12 @@
     {
       "name": "get_dwg_column_layers",
       "command": "get_dwg_column_layers",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "get_element_faces_in_view",
+      "command": "get_element_faces_in_view",
       "implemented": true,
       "readOnly": true
     },
@@ -727,6 +913,12 @@
       "readOnly": true
     },
     {
+      "name": "get_linked_stairs",
+      "command": "get_linked_stairs",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
       "name": "get_material_graphics",
       "command": "get_material_graphics",
       "implemented": true,
@@ -751,8 +943,26 @@
       "readOnly": true
     },
     {
+      "name": "get_model_snapshot",
+      "command": "get_model_snapshot",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "get_model_warnings",
+      "command": "get_model_warnings",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
       "name": "get_project_info",
       "command": "get_project_info",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "get_recent_changes",
+      "command": "get_recent_changes",
       "implemented": true,
       "readOnly": true
     },
@@ -778,7 +988,7 @@
       "name": "get_room_surface_areas",
       "command": "get_room_surface_areas",
       "implemented": true,
-      "readOnly": true
+      "readOnly": false
     },
     {
       "name": "get_room_window_counts",
@@ -817,6 +1027,12 @@
       "readOnly": true
     },
     {
+      "name": "get_template_filter_overrides",
+      "command": "get_template_filter_overrides",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
       "name": "get_titleblocks",
       "command": "get_titleblocks",
       "implemented": true,
@@ -825,6 +1041,12 @@
     {
       "name": "get_types_by_category",
       "command": "get_types_by_category",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "get_view_dimension_references",
+      "command": "get_view_dimension_references",
       "implemented": true,
       "readOnly": true
     },
@@ -891,6 +1113,12 @@
     {
       "name": "inject_green_material_into_family",
       "command": "inject_green_material_into_family",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "join_element_geometry",
+      "command": "join_element_geometry",
       "implemented": true,
       "readOnly": false
     },
@@ -1015,6 +1243,18 @@
       "readOnly": false
     },
     {
+      "name": "pick_elements",
+      "command": "pick_elements",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "pick_points",
+      "command": "pick_points",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
       "name": "place_family_instances",
       "command": "place_family_instances",
       "implemented": true,
@@ -1041,6 +1281,12 @@
     {
       "name": "preview_dwg_columns",
       "command": "preview_dwg_columns",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "preview_dwg_grids",
+      "command": "preview_dwg_grids",
       "implemented": true,
       "readOnly": true
     },
@@ -1099,6 +1345,12 @@
       "readOnly": false
     },
     {
+      "name": "relink_material_images",
+      "command": "relink_material_images",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "reload_links",
       "command": "reload_links",
       "implemented": true,
@@ -1123,8 +1375,80 @@
       "readOnly": false
     },
     {
+      "name": "renumber_opening_type_marks",
+      "command": "renumber_opening_type_marks",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "renumber_parking_spaces",
+      "command": "renumber_parking_spaces",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "renumber_rooms_by_level",
       "command": "renumber_rooms_by_level",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_add_parameter",
+      "command": "rfa_add_parameter",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_align_to_reference_plane",
+      "command": "rfa_align_to_reference_plane",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_blend",
+      "command": "rfa_create_blend",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_dimension",
+      "command": "rfa_create_dimension",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_extrusion",
+      "command": "rfa_create_extrusion",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_reference_line",
+      "command": "rfa_create_reference_line",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_reference_plane",
+      "command": "rfa_create_reference_plane",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_create_sweep",
+      "command": "rfa_create_sweep",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "rfa_get_document_info",
+      "command": "rfa_get_document_info",
+      "implemented": true,
+      "readOnly": true
+    },
+    {
+      "name": "rfa_set_family_type",
+      "command": "rfa_set_family_type",
       "implemented": true,
       "readOnly": false
     },
@@ -1207,6 +1531,12 @@
       "readOnly": false
     },
     {
+      "name": "set_layout_boundary",
+      "command": "set_layout_boundary",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "set_link_display_settings",
       "command": "set_link_display_settings",
       "implemented": true,
@@ -1255,6 +1585,12 @@
       "readOnly": false
     },
     {
+      "name": "set_viewport_title_position",
+      "command": "set_viewport_title_position",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
       "name": "shift_view_cropbox",
       "command": "shift_view_cropbox",
       "implemented": true,
@@ -1297,20 +1633,20 @@
       "readOnly": false
     },
     {
-      "name": "unjoin_column_joins",
-      "command": "unjoin_column_joins",
-      "implemented": true,
-      "readOnly": false
-    },
-    {
       "name": "unjoin_element_joins",
       "command": "unjoin_element_joins",
       "implemented": true,
       "readOnly": false
     },
     {
-      "name": "unjoin_wall_joins",
-      "command": "unjoin_wall_joins",
+      "name": "update_area_cut_lines",
+      "command": "update_area_cut_lines",
+      "implemented": true,
+      "readOnly": false
+    },
+    {
+      "name": "update_area_formulas",
+      "command": "update_area_formulas",
       "implemented": true,
       "readOnly": false
     },
@@ -1330,6 +1666,8 @@
   "nativeCommands": [
     "add_pipe_cap",
     "adjust_section_datums",
+    "adjust_wall_tops_to_structure",
+    "align_structural_framing",
     "align_titleblocks_on_sheets",
     "align_view_cropbox_to_element",
     "analyze_beam_penetration",
@@ -1340,12 +1678,17 @@
     "apply_panel_pattern",
     "arrange_viewports_on_sheet",
     "assign_existing_material",
+    "audit_dwg_import",
+    "audit_room_egress",
     "auto_convert_rotated_viewport_patterns",
     "auto_dimension_walls",
+    "auto_layout_sheets",
     "auto_renumber_sheets",
     "batch_apply_view_template",
     "batch_create_rc_filled_region",
     "batch_create_wall_sections",
+    "batch_modify_elements",
+    "batch_replace_text",
     "batch_set_material",
     "batch_set_room_height",
     "calculate_exterior_wall_scaffold_perimeter",
@@ -1355,18 +1698,25 @@
     "camera_version",
     "capture_view_image",
     "change_element_type",
+    "check_area_calculation",
+    "check_beam_clear_height",
     "check_exterior_wall_openings",
     "check_floor_effective_openings",
+    "check_mep_spacing",
     "check_smoke_exhaust_windows",
     "check_stair_headroom",
     "clear_element_override",
     "clear_previous_annotations",
+    "clear_review_markers",
     "close_document",
     "colorize_clashes",
     "convert_drafting_to_model_pattern",
     "copy_camera_to_level",
     "copy_detail_items_to_views",
+    "copy_link_display_settings",
     "copy_sheets_from_file",
+    "copy_template_filter_overrides",
+    "create_beams_between_columns",
     "create_beams_from_dwg",
     "create_camera_sheet",
     "create_column",
@@ -1380,6 +1730,7 @@
     "create_dimension",
     "create_dimension_by_bounding_box",
     "create_dimension_by_ray",
+    "create_dimensions_from_references",
     "create_door",
     "create_duct_system",
     "create_facade_from_analysis",
@@ -1388,25 +1739,35 @@
     "create_filled_region",
     "create_finish_legend",
     "create_floor",
+    "create_floor_area_formula",
     "create_floor_plans_from_template",
+    "create_floors_from_beams",
     "create_green_material",
+    "create_grids",
+    "create_grids_from_dwg",
     "create_legends",
     "create_level",
     "create_material",
     "create_material_by_domain",
     "create_multi_layer_type",
+    "create_opening_types",
     "create_parallel_section_view",
     "create_rc_filled_region",
     "create_room_filled_regions",
     "create_section_view",
+    "create_sequence_numbers",
+    "create_sheet_with_views",
     "create_sheets",
     "create_single_material_type",
     "create_stair_section_view",
     "create_stair_text_note_with_leader",
+    "create_stair_tread_numbers",
     "create_text_note",
     "create_view_filter",
     "create_view_schedule",
     "create_wall",
+    "create_wall_outline_area",
+    "create_wall_sweeps",
     "create_window",
     "curate_mep_sizes",
     "debug_viewport_geometry",
@@ -1420,16 +1781,21 @@
     "duplicate_element_type",
     "duplicate_type_only",
     "duplicate_views_with_detailing",
+    "execute_link_display_copy",
     "export_clash_report",
+    "export_dwg_size_table",
     "export_families",
     "export_smoke_review_excel",
+    "export_view_image",
     "flip_element",
+    "generate_egress_sheet_note",
     "get_active_schema",
     "get_active_view",
     "get_all_grids",
     "get_all_levels",
     "get_all_materials",
     "get_all_sheets",
+    "get_all_tags",
     "get_all_views",
     "get_camera_info",
     "get_category_fields",
@@ -1438,9 +1804,11 @@
     "get_curtain_panel_types",
     "get_curtain_wall_info",
     "get_detail_components",
+    "get_door_window_coordinates",
     "get_dwg_beam_layers",
     "get_dwg_block_instances",
     "get_dwg_column_layers",
+    "get_element_faces_in_view",
     "get_element_geometry",
     "get_element_info",
     "get_field_values",
@@ -1449,11 +1817,15 @@
     "get_line_styles",
     "get_link_display_settings",
     "get_linked_models",
+    "get_linked_stairs",
     "get_material_graphics",
     "get_mep_segments_and_sizes",
     "get_mep_settings",
     "get_mep_size_usage",
+    "get_model_snapshot",
+    "get_model_warnings",
     "get_project_info",
+    "get_recent_changes",
     "get_room_daylight_info",
     "get_room_door_counts",
     "get_room_info",
@@ -1464,8 +1836,10 @@
     "get_sheet_viewport_details",
     "get_space_centroid",
     "get_stair_actual_width",
+    "get_template_filter_overrides",
     "get_titleblocks",
     "get_types_by_category",
+    "get_view_dimension_references",
     "get_view_extents",
     "get_view_graphics_diagnostics",
     "get_view_range",
@@ -1477,6 +1851,7 @@
     "hide_elements",
     "import_excel_to_drafting_views",
     "inject_green_material_into_family",
+    "join_element_geometry",
     "join_wall_tops",
     "link_cad_to_view",
     "link_cads_by_floor",
@@ -1497,11 +1872,14 @@
     "move_viewport_titles",
     "open_document",
     "override_element_graphics",
+    "pick_elements",
+    "pick_points",
     "place_family_instances",
     "place_furniture",
     "position_viewports_on_sheet",
     "preview_dwg_beams",
     "preview_dwg_columns",
+    "preview_dwg_grids",
     "preview_family_instances_from_dwg_blocks",
     "query_elements",
     "query_linked_elements",
@@ -1510,11 +1888,24 @@
     "read_schedule",
     "read_source_file_sheets",
     "rejoin_wall_joins",
+    "relink_material_images",
     "reload_links",
     "remap_room_finish_codes",
     "remove_view_filter",
     "rename_view",
+    "renumber_opening_type_marks",
+    "renumber_parking_spaces",
     "renumber_rooms_by_level",
+    "rfa_add_parameter",
+    "rfa_align_to_reference_plane",
+    "rfa_create_blend",
+    "rfa_create_dimension",
+    "rfa_create_extrusion",
+    "rfa_create_reference_line",
+    "rfa_create_reference_plane",
+    "rfa_create_sweep",
+    "rfa_get_document_info",
+    "rfa_set_family_type",
     "run_camera_keyplan",
     "run_camera_overview",
     "save_document",
@@ -1528,6 +1919,7 @@
     "set_camera_pose",
     "set_category_visibility",
     "set_green_material_type_parameters",
+    "set_layout_boundary",
     "set_link_display_settings",
     "set_material_graphics",
     "set_material_surface_pattern",
@@ -1536,6 +1928,7 @@
     "set_section_box",
     "set_view_range",
     "set_view_template_controls",
+    "set_viewport_title_position",
     "shift_view_cropbox",
     "sync_detail_component_numbers",
     "sync_ifc_structural_to_native",
@@ -1546,6 +1939,8 @@
     "unjoin_column_joins",
     "unjoin_element_joins",
     "unjoin_wall_joins",
+    "update_area_cut_lines",
+    "update_area_formulas",
     "visualize_detector_results",
     "zoom_to_element"
   ]
