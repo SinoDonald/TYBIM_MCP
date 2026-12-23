@@ -90,7 +90,6 @@ namespace Tybim.Revit.Addin.Chat
             settings.Children.Add(authHint); settings.Children.Add(status);
             reopenLogin.Visibility = Visibility.Collapsed;
             settings.Children.Add(reopenLogin);
-            header.Children.Add(reset);
             header.Children.Add(turnStatus);
             reopenLogin.Click += (_, e) =>
             {
@@ -121,6 +120,7 @@ namespace Tybim.Revit.Addin.Chat
             };
             var sendButtons = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) }; sendButtons.Children.Add(send); sendButtons.Children.Add(stop); footer.Children.Add(sendButtons);
             sendButtons.Children.Add(attach);
+            sendButtons.Children.Add(reset);
             footer.Children.Add(new TextBlock { Text = "Enter 送出 · Shift+Enter 換行｜修改前顯示預覽，完成後請自行儲存模型。", FontSize = 11, TextWrapping = TextWrapping.Wrap, Foreground = Brushes.Gray });
             connect.Click += async (_, __) => await Run(Connect);
             login.Click += async (_, e) => { e.Handled = true; await Run(Login); };

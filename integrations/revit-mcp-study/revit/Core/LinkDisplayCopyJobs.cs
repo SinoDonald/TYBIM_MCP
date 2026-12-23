@@ -16,6 +16,7 @@ namespace RevitMCP.Core
 
         internal static readonly object Session = new object();
         private static FormEvent pump;
+        internal static void InitializeEvents() => pump ??= new FormEvent();
         internal static void Post(Action<UIApplication> action) => pump.Post(action);
         private sealed class FormEvent : IExternalEventHandler
         {

@@ -1,3 +1,5 @@
+import { runBatchedFrames, type WalkthroughFrameBatchArgs } from './walkthrough-batch.js';
+import { createHash } from 'node:crypto';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { AjvJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/ajv';
 import { z } from 'zod';
@@ -63,7 +65,8 @@ export function registerStudyTools(server: McpServer, bridge: RevitBridge): void
   const validator = new AjvJsonSchemaValidator();
   const slow = new Set(['read_source_file_sheets', 'copy_sheets_from_file', 'sync_sheet_parameters_from_source', 'inject_green_material_into_family',
     'open_document', 'save_document', 'reload_links', 'capture_view_image', 'run_camera_keyplan', 'list_cameras', 'run_camera_overview', 'create_camera_sheet']);
-  for (const entry of catalog.filter(entry => entry.implemented)) {
+  const experimental = process.env.REVIT_MCP_EXPERIMENTAL === '1';
+  for (const entry of catalog.filter(entry => entry.implemented && (experimental || !('experimental' in entry && entry.experimental)))) {
     const tool = columnTool(entry.tool), writes = tool.annotations?.readOnlyHint !== true;
     const validate = validator.getValidator<Record<string, unknown>>(tool.inputSchema as any);
     server.registerTool('revit_study_' + tool.name, {
@@ -77,7 +80,21 @@ export function registerStudyTools(server: McpServer, bridge: RevitBridge): void
       const checked = validate(parameters);
       if (!checked.valid) return { content: [{ type: 'text', text: checked.errorMessage }], isError: true };
       try {
-        const data: any = await bridge.call('upstream.study.' + entry.command, { ...checked.data, documentId, operationId }, slow.has(entry.command) ? 120000 : 60000);
+        const method = 'upstream.study.' + entry.command;
+        if (entry.command === 'export_walkthrough_frames' && (parameters as Record<string, unknown>).exportAll !== false) {
+          // Preserve native idempotency when a user retries an interrupted batch.
+          let first = true;
+          const result = await runBatchedFrames(async batch => {
+            const id = first ? operationId : createHash('sha256').update(operationId + ':' + batch.startIndex).digest('hex').slice(0, 32);
+            first = false;
+            const response: any = await bridge.call(method, { ...batch, documentId, operationId: id }, 180000);
+            if (response?.status !== 'completed') throw new Error(JSON.stringify(response));
+            return response.result;
+          }, checked.data as WalkthroughFrameBatchArgs);
+          return { content: [{ type: 'text', text: JSON.stringify({ operationId, status: 'completed', result }) }] };
+        }
+        const data: any = await bridge.call(method, { ...checked.data, documentId, operationId },
+          'experimental' in entry && entry.experimental ? 180000 : slow.has(entry.command) ? 120000 : 60000);
         const body = data?.result ?? data;
         if (typeof body?.ImageBase64 === 'string') {
           const { ImageBase64, ...metadata } = body;

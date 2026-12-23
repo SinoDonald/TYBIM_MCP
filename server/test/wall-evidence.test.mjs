@@ -39,13 +39,16 @@ test('generic auto join requires unambiguous scope; creation defaults to post-co
   }
   assert.equal(calls.length,0);
   await client.callTool({name:'revit_private_auto_join',arguments:{...base,hostCategory:'walls',targetCategories:['columns','floors']}});
-  assert.equal(calls[0].method,'upstream.private.auto_join');assert.equal(calls[0].args.floorPriority,'preserve');
+  assert.equal(calls[0].method,'upstream.private.auto_join');assert.equal(calls[0].args.floorPriority,undefined); // Native defaults depend on join vs unjoin.
   await client.callTool({name:'revit_private_auto_join',arguments:{...base,elementIds:['10','20'],action:'unjoin'}});
   assert.equal(calls[1].args.action,'unjoin');
   await client.callTool({name:'revit_private_create_walls_from_cad',arguments:base});
   assert.equal(calls[2].args.autoJoin,true);assert.equal(calls[2].args.placeDoors,false);assert.equal(calls[2].args.placeWindows,false);
   await client.callTool({name:'revit_private_create_walls_from_cad',arguments:{...base,autoJoin:false}});
   assert.equal(calls[3].args.autoJoin,false);
+  assert.equal(calls[1].args.floorPriority,undefined);
+  await client.callTool({name:'revit_private_auto_join',arguments:{...base,elementIds:['10','20'],floorPriority:'preserve'}});
+  assert.equal(calls[4].args.floorPriority,'preserve');
 });
 
 test('wall join schema enforces explicit scope and forwards per-pair failures without hiding partial success', { skip: !available }, async t => {

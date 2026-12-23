@@ -14,7 +14,7 @@ async function walk(path) {
 }
 const sources = [
   { name: 'mcp-servers-for-revit', repository: 'https://github.com/mcp-servers-for-revit/mcp-servers-for-revit', commit: '86cf7057785f2423fc0d0892c9a5d9c93deb1aa3', scopes: [{ directory: 'commandset', extensions: ['.cs', '.csproj'] }, { directory: 'server/src/tools', extensions: ['.ts'] }, { directory: 'server/src/database', extensions: ['.ts'] }] },
-  { name: 'revit-mcp-study', repository: 'https://github.com/shuotao/REVIT_MCP_study', commit: '690c4c7e84ef3db6d1894d873f7a2d8270bb1150', scopes: [{ directory: 'MCP', extensions: ['.cs', '.csproj', '.png', '.json'] }, { directory: 'MCP-Server/src/tools', extensions: ['.ts'] }] }
+  { name: 'revit-mcp-study', repository: 'https://github.com/shuotao/REVIT_MCP_study', commit: '031580c0385384758ea2ee803b3df2fac58dfe5f', scopes: [{ directory: 'MCP', extensions: ['.cs', '.csproj', '.png', '.json'] }, { directory: 'MCP-Server/src/tools', extensions: ['.ts'] }] }
 ];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex').toUpperCase();
 for (const source of sources) {
@@ -27,6 +27,7 @@ for (const source of sources) {
       if (sourcePath.startsWith('commandset/')) adaptedPath = 'integrations/' + source.name + '/revit/' + sourcePath.slice(11);
       if (sourcePath.startsWith('server/src/')) adaptedPath = 'server/src/integrations/' + source.name + '/' + sourcePath.slice(11);
     } else {
+      if (sourcePath === 'MCP-Server/src/tools/walkthrough-batch.ts') adaptedPath = 'server/src/integrations/revit-mcp-study/walkthrough-batch.ts';
       if (sourcePath.startsWith('MCP/')) adaptedPath = 'integrations/' + source.name + '/revit/' + sourcePath.slice(4);
       if (sourcePath.endsWith('_worker.py')) adaptedPath = 'integrations/' + source.name + '/' + sourcePath.split('/').pop();
     }

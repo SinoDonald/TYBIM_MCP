@@ -59,6 +59,7 @@ namespace Tybim.Revit.Commands
             foreach (var item in StudyCatalog.Commands)
             {
                 var name = item.Key;
+                if (!StudyCatalog.ExperimentalEnabled && StudyCatalog.Experimental.Contains(name)) continue;
                 if (!Factories.ContainsKey("study." + name)) Factories.Add("study." + name, app => new StudyCommand(app, name));
                 if (item.Value) ReadOnly.Add("study." + name);
             }

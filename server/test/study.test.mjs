@@ -93,3 +93,23 @@ test('pristine upstream snapshots match every recorded hash and do not include p
     }
   }
 });
+test('Experimental Study tools are gated and preserve write confirmation', async t => {
+  const old = process.env.REVIT_MCP_EXPERIMENTAL;
+  try {
+    delete process.env.REVIT_MCP_EXPERIMENTAL;
+    const off = await setup(t);
+    const name = 'revit_study_get_site_coordinates';
+    assert.equal((await off.client.callTool({ name, arguments: { documentId } })).isError, true);
+    assert.equal(off.calls.length, 0);
+    process.env.REVIT_MCP_EXPERIMENTAL = '1';
+    const on = await setup(t);
+    const tools = (await on.client.listTools()).tools.filter(x => x.name.startsWith('revit_study_'));
+    assert.equal(tools.length, 416);
+    assert.ok(tools.find(x=>x.name==='revit_study_update_excel_cells').inputSchema.required.includes('operationId'));
+    await on.client.callTool({ name, arguments: { documentId } });
+    assert.equal(on.calls[0].method, 'upstream.study.get_site_coordinates');
+  } finally {
+    if (old === undefined) delete process.env.REVIT_MCP_EXPERIMENTAL;
+    else process.env.REVIT_MCP_EXPERIMENTAL = old;
+  }
+});

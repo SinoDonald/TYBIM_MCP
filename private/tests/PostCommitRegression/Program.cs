@@ -61,7 +61,7 @@ namespace Tybim.Revit.Upstream
 }
 namespace Tybim.Revit.Study
 {
-    public static class StudyCatalog{public static Dictionary<string,bool> Commands=new();public static HashSet<string> ExternalEffects=new();public static bool ApplicationScoped(string n)=>false;}
+    public static class StudyCatalog{public static bool ExperimentalEnabled=false;public static HashSet<string> Experimental=new();public static Dictionary<string,bool> Commands=new();public static HashSet<string> ExternalEffects=new();public static bool ApplicationScoped(string n)=>false;}
     public sealed class StudyCommand:RevitMCPSDK.API.Base.ExternalEventCommandBase
     {public StudyCommand(UIApplication a,string n):base(null,a){}public override string CommandName=>"study";public override object Execute(JObject p,string id)=>null;}
 }

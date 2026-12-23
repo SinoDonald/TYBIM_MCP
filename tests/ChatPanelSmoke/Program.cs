@@ -86,6 +86,11 @@ reader.on('line', async line => {
                 && !LayoutVisible((TextBlock)typeof(ChatPanel).GetField("authHint", bindingFlags).GetValue(panel))
                 && LayoutVisible((Button)typeof(ChatPanel).GetField("reset", bindingFlags).GetValue(panel)),
                 "collapsed connection settings hides all provider/config/login details but retains new conversation");
+            var newChat = (Button)typeof(ChatPanel).GetField("reset", bindingFlags).GetValue(panel);
+            var attachButton = (Button)typeof(ChatPanel).GetField("attach", bindingFlags).GetValue(panel);
+            Assert(attachButton.Parent is WrapPanel actions && newChat.Parent == actions
+                && actions.Children.IndexOf(newChat) == actions.Children.IndexOf(attachButton) + 1,
+                "new conversation follows attachments in the footer");
             connectionSettings.IsExpanded = true; panel.UpdateLayout();
             var attachment = Path.Combine(state, "附件.txt"); File.WriteAllText(attachment, "柱子 FL1-FL2");
             var addAttachments = typeof(ChatPanel).GetMethod("AddAttachments", bindingFlags);

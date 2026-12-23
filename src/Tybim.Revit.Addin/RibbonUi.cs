@@ -28,6 +28,7 @@ namespace Tybim.Revit.Addin
                 // TYBIM or another add-in may already own this shared tab.
                 // GetRibbonPanels below still fails normally if the tab is absent.
             }
+            if (Tybim.Revit.Study.StudyCatalog.ExperimentalEnabled) RevitMCP.UI.ExperimentalRibbon.Create(app);
             var panel = app.GetRibbonPanels(TabName).FirstOrDefault(p => p.Name == PanelName)
                 ?? app.CreateRibbonPanel(TabName, PanelName);
             if (!panel.GetItems().Any(item => item.Name == ButtonId))

@@ -19,8 +19,8 @@ for (const file of await readdir(source)) {
   await writeFile(join(stage, 'tools', file.replace(/\.ts$/, '.js')), result.outputText);
 }
 const oldProfile = process.env.MCP_PROFILE; process.env.MCP_PROFILE = 'full';
-const { registerRevitTools } = await import(pathToFileURL(join(stage, 'tools/index.js')).href);
-const tools = registerRevitTools();
+const { registerAllRevitTools } = await import(pathToFileURL(join(stage, 'tools/index.js')).href);
+const tools = registerAllRevitTools();
 if (oldProfile === undefined) delete process.env.MCP_PROFILE; else process.env.MCP_PROFILE = oldProfile;
 const nativeSource = await readFile(join(original, 'MCP/Core/CommandExecutor.cs'), 'utf8');
 const dispatchStart = nativeSource.indexOf('switch (request.CommandName.ToLower())');
@@ -33,13 +33,18 @@ const entries = tools.map(tool => {
   const command = tool.name === 'query_elements_with_filter' ? 'query_elements' : tool.name;
   // File exports must be confirmed even when upstream calls them model-read-only.
   if (externalEffects.has(command) || command === 'import_excel_to_drafting_views') tool.annotations = { ...tool.annotations, readOnlyHint: false };
-  return { tool, command, implemented: commands.has(command), externalEffects: externalEffects.has(command) };
+  const experimental = tool._meta?.['revit-mcp/experimental'] === true;
+  if (experimental && /^(export_|rfa_save|rfa_load|rfa_import|rfa_open|rfa_new|load_family|update_excel)/.test(command)) {
+    externalEffects.add(command);
+    tool.annotations = { ...tool.annotations, readOnlyHint: false };
+  }
+  return { tool, command, implemented: commands.has(command), externalEffects: externalEffects.has(command), ...(experimental ? { experimental } : {}) };
 });
 if (new Set(entries.map(e => e.tool.name)).size !== entries.length) throw new Error('Duplicate upstream tool names');
 const dest = join(root, 'server/src/integrations/revit-mcp-study');
 await mkdir(dest, { recursive: true });
 await writeFile(join(dest, 'catalog.json'), JSON.stringify(entries, null, 2) + '\n');
-await writeFile(join(root, 'third_party/revit-mcp-study/catalog.json'), JSON.stringify({ tools: entries.map(e => ({ name: e.tool.name, command: e.command, implemented: e.implemented, readOnly: e.tool.annotations?.readOnlyHint === true })), nativeCommands: [...commands].sort() }, null, 2) + '\n');
+await writeFile(join(root, 'third_party/revit-mcp-study/catalog.json'), JSON.stringify({ tools: entries.map(e => ({ name: e.tool.name, command: e.command, implemented: e.implemented, experimental: !!e.experimental, readOnly: e.tool.annotations?.readOnlyHint === true })), nativeCommands: [...commands].sort() }, null, 2) + '\n');
 const implemented = entries.filter(e => e.implemented);
 // Multiple MCP tools can be aliases for one native command. Dictionary.Add
 // rejects duplicate keys at CLR startup, even though C# compilation succeeds.
@@ -50,7 +55,8 @@ for (const entry of implemented) {
   const readOnly = entry.tool.annotations?.readOnlyHint === true;
   nativePermissions.set(entry.command, (nativePermissions.get(entry.command) ?? true) && readOnly);
 }
+const experimental = implemented.filter(e => e.experimental).map(e => JSON.stringify(e.command)).join(", ");
 const lines = [...nativePermissions].map(([command, readOnly]) => `            { "${command}", ${readOnly} },`);
 const external = [...new Set(implemented.filter(e => e.externalEffects).map(e => e.command))].map(command => `"${command}"`).join(', ');
-await writeFile(join(root, 'src/Tybim.Revit.Study/StudyCatalog.cs'), `// Generated from the pinned upstream tool catalog. Rebuild with build-study-catalog.mjs.\nusing System.Collections.Generic;\nnamespace Tybim.Revit.Study\n{\n    public static class StudyCatalog\n    {\n        public static readonly IReadOnlyDictionary<string, bool> Commands = new Dictionary<string, bool>\n        {\n${lines.join('\n')}\n        };\n        public static readonly HashSet<string> ExternalEffects = new HashSet<string> { ${external} };\n        public static bool ApplicationScoped(string name) => name == "open_document" || name == "list_open_documents";\n    }\n}\n`);
+await writeFile(join(root, 'src/Tybim.Revit.Study/StudyCatalog.cs'), `// Generated from the pinned upstream tool catalog. Rebuild with build-study-catalog.mjs.\nusing System.Collections.Generic;\nnamespace Tybim.Revit.Study\n{\n    public static class StudyCatalog\n    {\n        public static readonly IReadOnlyDictionary<string, bool> Commands = new Dictionary<string, bool>\n        {\n${lines.join('\n')}\n        };\n        public static readonly bool ExperimentalEnabled = System.Environment.GetEnvironmentVariable("REVIT_MCP_EXPERIMENTAL") == "1";\n        public static readonly HashSet<string> Experimental = new HashSet<string> { ${experimental} };\n        public static readonly HashSet<string> ExternalEffects = new HashSet<string> { ${external} };\n        public static bool ApplicationScoped(string name) => name == "open_document" || name == "list_open_documents";\n    }\n}\n`);
 console.log(JSON.stringify({ toolDefinitions: entries.length, matchedCommands: entries.filter(e => e.implemented).length, missing: entries.filter(e => !e.implemented).map(e => e.command), nativeCommandCases: commands.size }));
